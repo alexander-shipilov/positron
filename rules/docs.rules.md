@@ -117,7 +117,8 @@ Tags within a TSDoc block MUST appear in the following order:
 
 3. `@example` — usage example (optional).
 
-4. `@typeParam` — generic parameter description (`class`, `interface`, `type`).
+4. `@typeParam` — generic parameter description (`class`, `interface`, `type`,
+   `function`, `method`, `constructor`, and call signature).
 
 5. `@param` — parameter description (`function`, `method`, `constructor`).
 
@@ -232,7 +233,8 @@ by TSDoc or API Extractor:
 
 ## 8. Tag-Specific Rules
 
-- `@typeParam`: MUST be used only on `class`, `interface`, and `type`
+- `@typeParam`: MUST be used for every generic type parameter on `class`,
+  `interface`, `type`, `function`, `method`, `constructor`, and call-signature
   declarations in the format `@typeParam TName - Brief description.`.
 
 - `@param`: MUST be used for every parameter of a `function`, `method`, or

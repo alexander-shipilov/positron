@@ -1,0 +1,53 @@
+/* W3C EBNF grammar for Jest describe() block names in *.spec.ts and *.test.ts */
+
+suite-name       ::= entity-suite
+                   | member-suite
+                   | bug-suite
+
+/* Top-level entity suite */
+entity-suite     ::= 'function' S identifier type-params? '(' params? ')'
+                   | ( 'abstract' S )? 'class' S identifier type-params?
+                   | 'interface' S identifier type-params?
+                   | 'enum' S identifier
+                   | 'constant' S identifier
+                   | 'variable' S identifier
+                   | 'type' S identifier type-params?
+
+/* Class, interface, or enum member suite */
+member-suite     ::= static-member
+                   | instance-member
+                   | constructor-sig
+                   | call-sig
+
+static-member    ::= '::' member-target
+instance-member  ::= '.' member-target
+
+member-target    ::= index-sig
+                   | symbol-key
+                   | identifier '?'? ( type-params? '(' params? ')' )?
+
+constructor-sig  ::= type-params? 'new' '(' params? ')'
+call-sig         ::= type-params? '(' params? ')'
+
+index-sig        ::= '[...' identifier ']'
+symbol-key       ::= '[' symbol-expr ']'
+symbol-expr      ::= identifier ( '.' identifier )*
+
+/* Regression / bug sub-suite inside *.test.ts */
+bug-suite        ::= ( '[' issue-id ']' ':' S )? bug-summary
+issue-id         ::= [A-Z0-9_-]+
+bug-summary      ::= [^\r\n]+
+
+/* Generic parameters and value parameters */
+type-params      ::= '<' type-param ( ',' S type-param )* '>'
+type-param       ::= identifier ( S 'extends' S type-expr )? ( S '=' S type-expr )? '?'?
+type-expr        ::= [^,>\r\n]+ ( '<' type-expr ( ',' S type-expr )* '>' [^,>\r\n]* )?
+
+params           ::= param ( ',' S param )* ( ',' S rest-param )?
+                   | rest-param
+param            ::= identifier '?'?
+rest-param       ::= '...' identifier
+
+identifier       ::= [_$\p{IDS}] [$\p{IDC}]*
+
+S                ::= #x20

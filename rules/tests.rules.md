@@ -52,6 +52,9 @@ Tests are divided into two categories:
 
 ## 4. Specification Format
 
+All `describe(...)` block titles in specifications and regression tests MUST
+conform to the W3C EBNF grammar defined in `test-name.ebnf`.
+
 ### Function Specification
 
 ```ts
@@ -65,7 +68,7 @@ describe("function <name><TParams>?(<params>)", () => {
 ### Class Specification
 
 ```ts
-describe("class <Name><TParams>?", () => {
+describe("abstract? class <Name><TParams>?", () => {
   describe("::<staticProperty>", () => {
     it("should be ... if <predicate>", () => {
       // ...
@@ -78,13 +81,13 @@ describe("class <Name><TParams>?", () => {
     });
   });
 
-  describe("new(<params>)", () => {
+  describe("<TParams>? new(<params>)", () => {
     it("should create / throw ... if <predicate>", () => {
       // ...
     });
   });
 
-  describe("(<params>)", () => {
+  describe("<TParams>? (<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
