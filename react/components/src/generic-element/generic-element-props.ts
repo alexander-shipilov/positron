@@ -1,8 +1,8 @@
-import type { Nullable, Optional } from "@positron/lang";
+import type { Nullable, Optional } from "@positron/utils";
 import type {
   ReactDomElement,
   ReactDomProps,
-  ReactRef,
+  ReactRef
 } from "@positron/react-core";
 
 import type { GenericElementTag } from "./generic-element-tag";

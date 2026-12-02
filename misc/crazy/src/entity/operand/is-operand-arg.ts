@@ -1,4 +1,4 @@
-import { isArray, isNumber } from "@positron/lang";
+import { isArray, isNumber } from "@positron/utils";
 
 import { isNaturalNumber } from "../../number";
 

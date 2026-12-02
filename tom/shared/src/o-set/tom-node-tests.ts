@@ -1,6 +1,6 @@
 import type { SpecEnv, SpecTests } from "@positron/tom-spec";
-import { assert, isIterator } from "@positron/lang";
 import { SpecMeta } from "@positron/tom-spec";
+import { assert, isIterator } from "@positron/utils";
 
 import type { TomNode } from "./tom-node";
 import type { TomNodeTreeProps } from "./tom-node-tree-props";

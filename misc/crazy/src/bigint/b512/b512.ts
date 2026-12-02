@@ -1,5 +1,5 @@
-import type { NumericLike } from "@positron/lang";
-import { isBigint, isNumber, never } from "@positron/lang";
+import type { NumericLike } from "@positron/utils";
+import { isBigint, isNumber, never } from "@positron/utils";
 
 import { debug } from "../../utils";
 

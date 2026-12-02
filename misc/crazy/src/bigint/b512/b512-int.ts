@@ -1,4 +1,4 @@
-import type { Nominal } from "@positron/lang";
+import type { Nominal } from "@positron/utils";
 
 /**
  * The {@link B512Int} type represents an integer number.

@@ -1,5 +1,5 @@
-import type { KeyOf, Optional } from "@positron/lang";
-import { assertEqual, assertType, isFunction, isSymbol } from "@positron/lang";
+import type { KeyOf, Optional } from "@positron/utils";
+import { assertEqual, assertType, isFunction, isSymbol } from "@positron/utils";
 
 import { toIdentifier } from "../identifier";
 import { toParamTokens } from "../param";
@@ -33,7 +33,7 @@ export class SpecMeta {
   }
 
   public static describeObject<TTarget extends object = object>(
-    description: ((target: TTarget) => string) | string,
+    description: string | ((target: TTarget) => string),
   ): (target: TTarget) => void {
     return (target: TTarget) => {
       Reflect.defineMetadata(
@@ -68,7 +68,7 @@ export class SpecMeta {
    * @param description - Description
    */
   public static describeProperty<TKey extends SpecMetaKey>(
-    description: ((key: TKey) => string) | string,
+    description: string | ((key: TKey) => string),
   ): <TTarget extends object>(
     target: TTarget,
     key: KeyOf<TTarget, TKey>,

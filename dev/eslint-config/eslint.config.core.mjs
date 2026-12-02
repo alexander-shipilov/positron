@@ -7,6 +7,7 @@ import ts from "typescript-eslint";
 export default defineConfig(
   globalIgnores([
     "dist/", //
+    "docs/",
     "lib/",
     "temp/",
   ]),
@@ -19,8 +20,6 @@ export default defineConfig(
       },
     },
   },
-  js.configs.recommended,
-  ts.configs.strictTypeChecked,
   {
     files: ["**/*.{cjs,js,mjs,cts,mts,ts}"],
     languageOptions: {
@@ -32,6 +31,8 @@ export default defineConfig(
       },
     },
   },
+  js.configs.recommended,
+  ts.configs.strictTypeChecked,
   {
     rules: {
       complexity: [

@@ -1,4 +1,4 @@
-import { assert, template } from "@positron/lang";
+import { assert, template } from "@positron/utils";
 
 /**
  * @public
@@ -26,6 +26,7 @@ export class QRing {
 
   /**
    * @param arg1 -
+   *
    * @param arg2 -
    */
   public add(arg1: bigint, arg2: bigint): bigint {
@@ -34,6 +35,7 @@ export class QRing {
 
   /**
    * @param arg1 -
+   *
    * @param arg2 -
    */
   public div(arg1: bigint, arg2: bigint): bigint {
@@ -82,6 +84,7 @@ export class QRing {
 
   /**
    * @param arg1 -
+   *
    * @param arg2 -
    */
   public mul(arg1: bigint, arg2: bigint): bigint {
@@ -90,6 +93,7 @@ export class QRing {
 
   /**
    * @param arg1 -
+   *
    * @param arg2 -
    */
   public sub(arg1: bigint, arg2: bigint): bigint {

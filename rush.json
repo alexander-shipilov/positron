@@ -390,9 +390,14 @@
       "projectFolder": "dev/eslint-config-react",
       "shouldPublish": false
     },
-	{
-      "packageName": "@positron/heft-rig",
-      "projectFolder": "dev/heft-rig",
+    {
+      "packageName": "@positron/heft-app-rig",
+      "projectFolder": "dev/heft-app-rig",
+      "shouldPublish": false
+    },
+    {
+      "packageName": "@positron/heft-app-react-rig",
+      "projectFolder": "dev/heft-app-react-rig",
       "shouldPublish": false
     },
     {
@@ -401,18 +406,8 @@
       "shouldPublish": false
     },
     {
-      "packageName": "@positron/heft-react-lib-rig",
-      "projectFolder": "dev/heft-react-lib-rig",
-      "shouldPublish": false
-    },
-    {
-      "packageName": "@positron/heft-app-rig",
-      "projectFolder": "dev/heft-app-rig",
-      "shouldPublish": false
-    },
-    {
-      "packageName": "@positron/heft-react-app-rig",
-      "projectFolder": "dev/heft-react-app-rig",
+      "packageName": "@positron/heft-lib-react-rig",
+      "projectFolder": "dev/heft-lib-react-rig",
       "shouldPublish": false
     },
     /** shared */
@@ -421,24 +416,34 @@
       "projectFolder": "shared/api-documenter",
       "shouldPublish": false
     },
-	/*
     {
-      "packageName": "@positron/array",
-      "projectFolder": "shared/array",
-    },
-	*/
-    {
-      "packageName": "@positron/lang",
-      "projectFolder": "shared/lang",
+      "packageName": "@positron/code-point",
+      "projectFolder": "shared/code-point",
     },
     {
-      "packageName": "@positron/lang-nominal",
-      "projectFolder": "shared/lang-nominal",
+      "packageName": "@positron/intrinsic",
+      "projectFolder": "shared/intrinsic",
     },
-//    {
-//      "packageName": "@positron/prefixed",
-//      "projectFolder": "shared/prefixed",
-//    },
+    {
+      "packageName": "@positron/prefixed",
+      "projectFolder": "shared/prefixed",
+    },
+    {
+      "packageName": "@positron/stream",
+      "projectFolder": "shared/stream",
+    },
+    {
+      "packageName": "@positron/term-set",
+      "projectFolder": "shared/term-set",
+    },
+    {
+      "packageName": "@positron/types",
+      "projectFolder": "shared/types",
+    },
+    {
+      "packageName": "@positron/utils",
+      "projectFolder": "shared/utils",
+    },
     /** react-* */
 	/*
     {
@@ -457,25 +462,32 @@
     /** css-* */
     {
       "packageName": "@positron/css-numeric",
-      "projectFolder": "css/css-numeric",
+      "projectFolder": "css/numeric",
+    },
+    {
+      "packageName": "@positron/css-numeric-types",
+      "projectFolder": "css/numeric-types",
     },
     {
       "packageName": "@positron/css-numeric-impl",
-      "projectFolder": "css/css-numeric-impl",
+      "projectFolder": "css/numeric-impl",
+    },
+    {
+      "packageName": "@positron/css-numeric-impl-types",
+      "projectFolder": "css/numeric-impl-types",
+    },
+    {
+      "packageName": "@positron/css-utils",
+      "projectFolder": "css/utils",
+    },
+    {
+      "packageName": "@positron/css-types",
+      "projectFolder": "css/types",
     },
 //    {
 //      "packageName": "@positron/css-parser",
 //      "projectFolder": "css/css-parser",
 //    },
-    {
-      "packageName": "@positron/css-unit",
-      "projectFolder": "css/css-unit",
-    },
-    /** cssom-* */
-    {
-      "packageName": "@positron/cssom-numeric",
-      "projectFolder": "cssom/numeric",
-    },
     /** misc */
 	/*
     {

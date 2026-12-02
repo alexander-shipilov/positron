@@ -31,6 +31,11 @@ declare namespace Configs {
   const jest: Config[];
 
   /**
+   * The `Configs.package` read-only property provides `package.json` rules.
+   */
+  const packageJson: Config[];
+
+  /**
    * The `Configs.perfectionist` read-only property provides deterministic AST
    * sorting rules.
    *

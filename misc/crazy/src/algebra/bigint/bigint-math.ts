@@ -1,5 +1,5 @@
-import type { NumericLike, TypeGuard } from "@positron/lang";
-import { isBigint } from "@positron/lang";
+import type { NumericLike, TypeGuard } from "@positron/utils";
+import { isBigint } from "@positron/utils";
 
 import type { Vector2 } from "../../utils";
 import type { IntegralAlgebra } from "../integral-algebra";

@@ -1,4 +1,4 @@
-import { isString } from "@positron/lang";
+import { isString } from "@positron/utils";
 
 import type { Prefix } from "./prefix";
 import type { PrefixedKey } from "./prefixed-key";
@@ -10,12 +10,22 @@ import { PREFIX_SEPARATOR } from "./prefix-separator";
  *
  * @example
  * ```ts
- *  isPrefixedKey('foo', 'foo-bar') // true
- *  isPrefixedKey('foo-bar', 'foo-bar-ted') // true
+ *  import type { isPrefixedKey } from "@positron/prefixed";
  *
- *  isPrefixedKey('baz', 'foo-bar') // false
- *  isPrefixedKey('foo', 'bar') // false
- *  isPrefixedKey('foo', 'foo') // false
+ *  isPrefixedKey('foo', 'foo-bar');
+ *  // true
+ *
+ *  isPrefixedKey('foo-bar', 'foo-bar-ted');
+ *  // true
+ *
+ *  isPrefixedKey('baz', 'foo-bar');
+ *  // false
+ *
+ *  isPrefixedKey('foo', 'bar');
+ *  // false
+ *
+ *  isPrefixedKey('foo', 'foo');
+ *  // false
  * ```
  *
  * @param prefix - The prefix.

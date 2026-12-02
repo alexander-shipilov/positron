@@ -1,4 +1,4 @@
-import type { KeyOf } from "@positron/lang";
+import type { KeyOf } from "@positron/utils";
 
 import type { SpecKey } from "./spec-key";
 

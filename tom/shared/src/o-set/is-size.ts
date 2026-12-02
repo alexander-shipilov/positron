@@ -1,4 +1,4 @@
-import { isSafeIntegerNumber } from "@positron/lang";
+import { isSafeIntegerNumber } from "@positron/utils";
 
 /**
  *

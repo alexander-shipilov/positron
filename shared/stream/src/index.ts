@@ -1,0 +1,15 @@
+/**
+ * The `@positron/stream` package provides sequential stream reader utilities
+ * with lookahead and single-item backtracking support.
+ *
+ * @packageDocumentation
+ */
+
+export type * from "./stream";
+export type * from "./stream-item";
+export type * from "./stream-next";
+export type * from "./test-stream-factory";
+
+export * from "./generic-stream";
+export * from "./stream-end";
+export * from "./test-stream";

@@ -1,4 +1,4 @@
-import type { Nominal } from "@positron/lang";
+import type { Nominal } from "@positron/utils";
 
 import type { ParamType } from "../param";
 import type { OptionalToken, RestToken } from "../token";

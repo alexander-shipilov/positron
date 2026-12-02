@@ -1,4 +1,4 @@
-import { isSymbol } from "@positron/lang";
+import { isSymbol } from "@positron/utils";
 
 import type { ExceptionType } from "./exception-type";
 

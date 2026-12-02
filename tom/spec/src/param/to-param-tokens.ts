@@ -1,4 +1,4 @@
-import { assertType, template } from "@positron/lang";
+import { assertType, template } from "@positron/utils";
 
 import type { ParamToken } from "./param-token";
 import { isParamTokens } from "./is-param-tokens";

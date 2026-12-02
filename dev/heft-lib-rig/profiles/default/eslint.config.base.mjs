@@ -5,6 +5,6 @@ export default [
   ...config.docs,
   ...config.jest,
   ...config.stylistic,
-  ...config.prettier,
   ...config.perfectionist,
+  ...config.prettier,
 ];

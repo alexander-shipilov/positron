@@ -1,4 +1,4 @@
-import { debug, isSymbol, isUndefined } from "@positron/lang";
+import { debug, isSymbol, isUndefined } from "@positron/utils";
 
 import { isIdentifier } from "../identifier";
 

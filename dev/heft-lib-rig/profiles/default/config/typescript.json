@@ -21,7 +21,7 @@
     // }
     {
       "moduleKind": "commonjs",
-      "outFolderName": "lib/cjs"
+      "outFolderName": "dist/cjs"
     }
   ],
   /**

@@ -1,4 +1,4 @@
-import { isString } from "@positron/lang";
+import { isString } from "@positron/utils";
 
 import type { Prefix } from "./prefix";
 
@@ -8,15 +8,22 @@ import type { Prefix } from "./prefix";
  *
  * @example
  * ```ts
- *  isPrefix('foo') // true
- *  isPrefix('foo-bar') // true
- *  isPrefix(1) // false
+ *  import type { isPrefix } from "@positron/prefixed";
+ *
+ *  isPrefix('foo');
+ *  // true
+ *
+ *  isPrefix('foo-bar');
+ *  // true
+ *
+ *  isPrefix(1);
+ *  // false
  * ```
  *
  * @param maybePrefix - The value to be tested for being a {@link Prefix}.
  *
  * @returns The boolean value which is `true` if the given `maybePrefix` is a
- *   {@link Prefix}. Otherwise, `false`.
+ * {@link Prefix}. Otherwise, `false`.
  *
  * @public
  */

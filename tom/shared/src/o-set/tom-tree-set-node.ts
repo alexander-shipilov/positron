@@ -1,4 +1,4 @@
-import type { Nullable } from "@positron/lang";
+import type { Nullable } from "@positron/utils";
 
 import type { TomTreeSetNodeProps } from "./tom-tree-set-node-props";
 import { assertSize } from "./assert-size";

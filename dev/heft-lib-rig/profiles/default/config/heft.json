@@ -1,5 +1,5 @@
 {
-  "$schema": "https://microsoft.com",
+  "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/heft.schema.json",
   "aliasesByName": {
     "start": {
       "actionName": "build-watch",
@@ -9,12 +9,7 @@
   "phasesByName": {
     "build": {
       "cleanFiles": [
-        {
-          "includeGlobs": [
-            "dist",
-            "lib"
-          ]
-        }
+        { "sourcePath": "dist" },
       ],
       "tasksByName": {
         "typescript": {

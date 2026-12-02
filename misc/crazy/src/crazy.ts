@@ -3,7 +3,7 @@ import { dirname } from "path";
 import Progress from "ts-progress";
 import { fileURLToPath } from "url";
 
-import { isBigint, isUndefined } from "@positron/lang";
+import { isBigint, isUndefined } from "@positron/utils";
 
 import type { Entity } from "./entity";
 import { BigintMath } from "./algebra";

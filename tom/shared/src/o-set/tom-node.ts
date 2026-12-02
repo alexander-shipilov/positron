@@ -1,5 +1,5 @@
-import type { ErrorMessage, Nullable, Nullish } from "@positron/lang";
-import { assert } from "@positron/lang";
+import type { ErrorMessage, Nullable, Nullish } from "@positron/utils";
+import { assert } from "@positron/utils";
 
 import type { TomIterator } from "../data3";
 import { TomIteratorImpl } from "../data3";

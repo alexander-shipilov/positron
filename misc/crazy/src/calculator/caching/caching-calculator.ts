@@ -1,4 +1,4 @@
-import { isUndefined } from "@positron/lang";
+import { isUndefined } from "@positron/utils";
 
 import type {
   Entity,

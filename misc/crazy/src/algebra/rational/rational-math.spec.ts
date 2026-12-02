@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import type { NumericLike } from "@positron/lang";
+import type { NumericLike } from "@positron/utils";
 
 import { Exception } from "../../exception";
 import { Integer, isIntegerNumber } from "../../number";

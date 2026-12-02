@@ -1,4 +1,4 @@
-import { assert } from "@positron/lang";
+import { assert } from "@positron/utils";
 
 import { TomTreeSet } from "./tom-tree-set";
 import { TomTreeSetNode } from "./tom-tree-set-node";

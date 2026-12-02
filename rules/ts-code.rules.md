@@ -5,11 +5,14 @@
 - All source and test code MUST be written in TypeScript with strict type
   checking enabled.
 
+- Default exports (`export default`) are prohibited; only named exports MUST
+  be used.
+
 - Direct usage of the `any` type and the empty object type `{}` is
   prohibited (use `object` or `Record<string, never>` instead of `{}`).
 
   - Where an unconstrained type is unavoidable, the `Any` alias from
-    `@positron/lang` MUST be used.
+    `@positron/types` MUST be used.
 
   - Where TypeScript syntax strictly requires `any` (such as mixin
     constructor signatures), an inline `// eslint-disable-next-line`
@@ -36,6 +39,17 @@
   access modifier (`public`, `protected`, or `private`).
 
 ## 3. Naming and Structural Constraints
+
+- Entity casing MUST follow its semantic role:
+
+  - `UPPER_SNAKE_CASE` — primitive or configuration module-level constants
+    (e.g., `const MAX_SIZE = 100`).
+
+  - `PascalCase` — classes, interfaces, type aliases, enums, namespaces, and
+    constant namespace objects (e.g., `const CssMath = { ... } as const`).
+
+  - `camelCase` — functions, methods, parameters, local variables, and
+    function-valued constants (e.g., `const parseXml = ...`).
 
 - Generic type parameters MUST begin with the uppercase prefix `T` followed by
   a descriptive name (e.g., `TValue`, `TItem`). Single-letter names (`T`,

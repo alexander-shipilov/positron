@@ -1,5 +1,5 @@
-import type { NumericLike, TypeGuard } from "@positron/lang";
-import { isNumber } from "@positron/lang";
+import type { NumericLike, TypeGuard } from "@positron/utils";
+import { isNumber } from "@positron/utils";
 
 import type { IntegerNumber } from "../../number";
 import type { Vector2 } from "../../utils";

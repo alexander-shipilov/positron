@@ -1,4 +1,4 @@
-import { hasOwnProperty } from "@positron/lang";
+import { hasOwnProperty } from "@positron/utils";
 
 import type { ClassNameProps } from "./class-name-props";
 import { CLASS_NAME_PROP } from "./class-name-prop";

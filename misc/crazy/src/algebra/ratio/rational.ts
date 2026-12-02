@@ -1,4 +1,4 @@
-import type { Nominal, NumericLike } from "@positron/lang";
+import type { Nominal, NumericLike } from "@positron/utils";
 
 import type { Vector2 } from "../../utils";
 import type { IntegralAlgebra } from "../integral-algebra";

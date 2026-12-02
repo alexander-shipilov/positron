@@ -43,7 +43,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Modular TypeScript Libraries and Type Definitions"
+      description="Modular TypeScript Libraries and TypeMap Definitions"
     >
       <HomepageHeader />
       <main>

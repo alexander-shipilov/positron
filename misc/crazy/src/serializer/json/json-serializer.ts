@@ -1,5 +1,5 @@
-import type { TypeGuard } from "@positron/lang";
-import { never } from "@positron/lang";
+import type { TypeGuard } from "@positron/utils";
+import { never } from "@positron/utils";
 
 import type { Entity } from "../../entity";
 import type { Serializer } from "../serializer";

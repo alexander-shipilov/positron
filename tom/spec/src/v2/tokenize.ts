@@ -1,4 +1,4 @@
-import type { IsAnyLike } from "@positron/lang";
+import type { IsAnyLike } from "@positron/utils";
 
 export type Tokenize<
   TArray extends readonly unknown[],

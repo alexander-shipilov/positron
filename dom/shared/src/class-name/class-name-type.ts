@@ -1,4 +1,4 @@
-import type { NominalType } from "@positron/lang";
+import type { NominalType } from "@positron/utils";
 
 /**
  * @public

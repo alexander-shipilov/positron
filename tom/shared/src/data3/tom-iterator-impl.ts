@@ -1,4 +1,4 @@
-import { assert, isIterable, template } from "@positron/lang";
+import { assert, isIterable, template } from "@positron/utils";
 
 import type { TomIterator } from "./tom-iterator";
 

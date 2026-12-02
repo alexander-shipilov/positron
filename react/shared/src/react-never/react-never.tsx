@@ -1,4 +1,4 @@
-import { never } from "@positron/lang";
+import { never } from "@positron/utils";
 
 /**
  * The {@link ReactNever} component throws exception while be rendered.

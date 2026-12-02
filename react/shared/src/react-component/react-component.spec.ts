@@ -1,7 +1,7 @@
 import { describe, it } from "@jest/globals";
 import { expectTypeOf } from "expect-type";
 
-import type { AnyObject } from "@positron/lang";
+import type { AnyObject } from "@positron/utils";
 
 import type { MockComponentProps } from "../-fixtures";
 import {

@@ -1,4 +1,4 @@
-import type { Nullish, Optional } from "@positron/lang";
+import type { Nullish, Optional } from "@positron/utils";
 
 import type { TomTreeSetNode } from "./tom-tree-set-node";
 
