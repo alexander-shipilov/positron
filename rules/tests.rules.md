@@ -9,17 +9,6 @@
 
 - Compile-time type assertions MUST use `expectTypeOf` from `"expect-type"`.
 
-## 3. Test Categories
-
-Tests are divided into two categories:
-
-- **Specifications (`*.spec.ts`):** Verify that an entity, module, or package
-  conforms to its documented contract. Specification files MUST NOT contain
-  regression tests for specific bug fixes.
-
-- **Unit / Regression Tests (`*.test.ts`):** Verify specific edge cases and
-  bug fixes.
-
 ## 2. File Organization and Naming
 
 - Every test file MUST correspond to one or more concrete entities, a module,
@@ -49,6 +38,17 @@ Tests are divided into two categories:
 - Test fixtures (`*.fixtures.*`) MUST be placed in a `__fixtures__/` directory
   located in the nearest common ancestor directory of the tests that consume
   them.
+
+## 3. Test Categories
+
+Tests are divided into two categories:
+
+- **Specifications (`*.spec.ts`):** Verify that an entity, module, or package
+  conforms to its documented contract. Specification files MUST NOT contain
+  regression tests for specific bug fixes.
+
+- **Unit / Regression Tests (`*.test.ts`):** Verify specific edge cases and
+  bug fixes.
 
 ## 4. Specification Format
 
@@ -115,6 +115,12 @@ describe("class <Name><TParams>?", () => {
   });
 });
 ```
+
+When a class implements an interface that provides a shared contract test
+suite (such as `testStream`), the class specification MUST invoke the shared
+contract suite first, followed by `describe(...)` blocks verifying additional
+behavioral guarantees specific to the class contract (e.g., caching or
+avoiding redundant reader calls).
 
 ### Interface Specification
 

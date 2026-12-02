@@ -23,10 +23,9 @@
 
 - Every publishable package `package.json` MUST define relevant `keywords`.
 
-- API Markdown documentation MUST be generated centrally at the repository
-  root (`/docs`) via the global `rush docs` command (backed by the `rush-docs`
-  autoinstaller) and `postRushBuild` hook rather than inside individual
-  packages. Individual packages MUST NOT contain a `docs/` directory.
+- API Markdown documentation MUST be generated via `api-documenter` into each
+  package's `./docs` directory (or via the workspace documentation build) so
+  published packages include their generated Markdown API reference.
 
 ## 3. Ignored Build and Tooling Artifacts
 
@@ -36,8 +35,6 @@ metadata and MUST be excluded from linting and formatting checks:
 - `coverage`
 
 - `dist`
-
-- `lib`
 
 - `logs`
 

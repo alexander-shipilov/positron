@@ -15,7 +15,9 @@
   own complete TSDoc block ending with its release tag; the implementation
   signature MUST NOT carry a TSDoc block.
 
-- Single-line doc comments (`/** @internal */`) are strictly prohibited.
+- Single-line doc comments (`/** @internal */`) are strictly prohibited. A
+  minimal multi-line block containing only the release tag (`@internal`) is
+  permitted for internal variables, constants, or symbols.
 
 - Class and interface members (including overloaded methods) MUST NOT carry
   `@public`, `@protected`, or `@private` tags (TypeScript access modifiers
@@ -36,9 +38,8 @@
 - Every bullet list item (`- ...`) MUST be separated by a blank comment line
   (` *`) before the first item, between items, and after the last item.
 
-- Continuation lines inside `@param`, `@privateRemarks`, `@remarks`,
-  `@returns`, `@throws`, and `@typeParam` tags MUST be indented by 2 spaces
-  (3 spaces after `*`).
+- Continuation lines inside `@param`, `@returns`, `@throws`, and `@typeParam`
+  tags MUST be indented by 2 spaces (3 spaces after `*`).
 
 - Text in `@remarks` and `@privateRemarks` MUST start on the line following
   the tag (a blank comment line between the tag and text is permitted):
@@ -48,8 +49,8 @@
    * The {@link Foo} class represents a sample entity.
    *
    * @remarks
-   *   Detailed remarks text starts on a new line
-   *   with a 2-space indent (3 spaces after `*`).
+   * Detailed remarks text starts on a new line without extra indentation
+   * so fenced code blocks remain valid TSDoc.
    *
    * @public
    */
@@ -185,7 +186,7 @@ Tags within a TSDoc block MUST appear in the following order:
 - Simple and qualified names: `{@link MyClass}`, `{@link \$helper_1}`,
   `{@link Namespace.Sub.MyClass.method}`.
 
-- TypeMap disambiguation selectors: `{@link (MySymbol:class)}`,
+- Type disambiguation selectors: `{@link (MySymbol:class)}`,
   `{@link (MySymbol:interface)}`, `{@link (MySymbol:enum)}`,
   `{@link (MySymbol:function)}`, `{@link (MySymbol:namespace)}`,
   `{@link (MySymbol:type)}`, `{@link (MySymbol:variable)}`.

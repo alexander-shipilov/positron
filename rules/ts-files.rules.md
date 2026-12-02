@@ -20,6 +20,9 @@
   - Test and fixture files inside `__tests__/` and `__fixtures__/` MAY export
     multiple helpers or fixtures.
 
+  - Cross-package adapter files inside `@x/` (e.g., `src/@x/css.ts`) MAY
+    re-export multiple types and values from external workspace packages.
+
 - A file MAY contain any number of non-exported (local) entities.
 
 - Subdirectories inside `src/` MAY be used freely to group related files by
@@ -67,22 +70,21 @@ File names MUST be derived from the primary exported entity name in
 
   - *Correct:* `import { StreamObject } from "../stream/stream-object";`
 
-## 4. Root `src/index.ts` Generation Rules
+## 4. Root `src/index.ts` Entry Point Rules
 
-The root `src/index.ts` file MUST be generated deterministically from the
-release tags (`@public` / `@internal`) and `_` prefixes of exported entities:
+- The root `src/index.ts` MUST begin with a `@packageDocumentation` TSDoc
+  block.
 
-| Release Tag | `_` Prefix | Exported in `src/index.ts` | Visibility |
-| :--- | :--- | :--- | :--- |
-| `@public` | No | **Yes** | Public package API. |
-| `@internal` | **Yes** (`_Foo`) | **Yes** | Internal cross-package API. |
-| `@internal` | No (`Foo`) | **No** | Package-private (direct imports). |
+- It MUST export every `@public` entity (without `_` prefix) and every
+  cross-package `@internal` entity prefixed with `_`, while excluding
+  package-private `@internal` entities without `_`:
 
-Structure of `src/index.ts`:
+  | Release Tag | `_` Prefix | Exported in `src/index.ts` | Visibility |
+  | :--- | :--- | :--- | :--- |
+  | `@public` | No | **Yes** | Public package API. |
+  | `@internal` | **Yes** (`_Foo`) | **Yes** | Internal cross-package API. |
+  | `@internal` | No (`Foo`) | **No** | Package-private (direct imports). |
 
-- First, a block of `export type * from "./<path>/<file>";` statements for
-  files exporting only types or interfaces, sorted alphabetically by path.
-
-- Second, separated by a single blank line, a block of
-  `export * from "./<path>/<file>";` statements for files exporting runtime
-  values, classes, functions, or enums, sorted alphabetically by path.
+- Type exports (`export type`) and runtime value exports (`export`) MUST be
+  separated into distinct export statements, ordered according to the project
+  ESLint configuration.

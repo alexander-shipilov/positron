@@ -5,7 +5,7 @@
 This specification defines the automated workflow and strict constraints for
 AI agents processing packages, documentation, and tests in accordance with
 `docs.rules.md`, `ts-files.rules.md`, `ts-code.rules.md`, `package.rules.md`,
-and `test.rules.md`.
+`tests.rules.md`, and `nullable.rules.md`.
 
 ## 2. Glossary
 
@@ -34,16 +34,14 @@ and `test.rules.md`.
 
 - Replacing directory imports with direct file imports.
 
-- Deleting empty files, intermediate barrel files (`src/**/index.ts`), and
-  legacy package-level `docs/` directories.
+- Deleting empty files and intermediate barrel files (`src/**/index.ts`).
 
-- Regenerating root `src/index.ts` from release tags with a top-level
-  `@packageDocumentation` comment.
+- Updating root `src/index.ts` exports to match release tags (`@public` and
+  `_`-prefixed `@internal`) with a top-level `@packageDocumentation` comment.
 
 - Migrating package configuration files (`package.json`, `tsconfig.json`,
   `config/rig.json`, `eslint.config.mjs`, `jest.config.mjs`, `README.md`)
-  to `package.rules.md` and removing legacy local `api-documenter.json` or
-  `docs/` artifacts.
+  to `package.rules.md`.
 
 - Renaming local entities and function, method, or type parameters along with
   all references.
@@ -116,7 +114,7 @@ condition triggers, processing MUST halt immediately and report the violation:
 
 ## 6. Agent Testing Rules
 
-When generating or updating tests, follow `test.rules.md` for file placement,
+When generating or updating tests, follow `tests.rules.md` for file placement,
 categories, and block naming, and strictly enforce these constraints:
 
 ### General Constraints
@@ -129,13 +127,13 @@ categories, and block naming, and strictly enforce these constraints:
   first character after the opening quote (`\` for `'...'`/`"..."`, direct
   newline for `` `...` ``).
 
-- **TypeMap-Only Imports:** Always use `import type` for interfaces, type aliases,
+- **Type-Only Imports:** Always use `import type` for interfaces, type aliases,
   and utility types.
 
 - **No Duplicate Assertions:** Never repeat the same assertion across multiple
   `it` blocks in a single file.
 
-### TypeMap-Level Testing Rules
+### Type-Level Testing Rules
 
 - **Pure TypeMap Assertions:** Do not instantiate classes, collections, or dummy
   objects (`new Map()`, `{} as ...`). Use generic type arguments directly
@@ -171,12 +169,12 @@ categories, and block naming, and strictly enforce these constraints:
 
 2. Normalize package configuration (`package.rules.md`), file names (including
    matching `*.spec.ts` / `*.test.ts` names to their target entities per
-   `test.rules.md`), remove intermediate `src/**/index.ts` files, and rewrite
+   `tests.rules.md`), remove intermediate `src/**/index.ts` files, and rewrite
    imports to direct file paths (`ts-files.rules.md`).
 
-3. Regenerate root `src/index.ts` from release tags with a top-level
-   `@packageDocumentation` comment (`ts-files.rules.md`). Re-exports in
-   `src/index.ts` MUST NOT duplicate entity TSDoc blocks.
+3. Ensure root `src/index.ts` includes a top-level `@packageDocumentation`
+   comment and exports all `@public` and `_`-prefixed `@internal` entities
+   with separate type and value export blocks (`ts-files.rules.md`).
 
 4. Document leaf entities first and proceed bottom-up through the dependency
    graph (`docs.rules.md`).
