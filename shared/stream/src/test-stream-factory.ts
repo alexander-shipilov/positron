@@ -1,4 +1,5 @@
 import type { Stream } from "./stream";
+import type { StreamItem } from "./stream-item";
 
 /**
  * The {@link TestStreamFactory} type represents a factory function that
@@ -12,6 +13,6 @@ import type { Stream } from "./stream";
  *
  * @public
  */
-export type TestStreamFactory = <TItem>(
+export type TestStreamFactory = <TItem extends StreamItem>(
   items: readonly TItem[],
 ) => Stream<TItem>;

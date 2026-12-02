@@ -163,6 +163,9 @@ importers:
 
   ../../css/parser:
     dependencies:
+      '@positron/code-point':
+        specifier: workspace:*
+        version: link:../../shared/code-point
       '@positron/stream':
         specifier: workspace:*
         version: link:../../shared/stream
@@ -629,6 +632,10 @@ importers:
         version: 6.0.3
 
   ../../shared/stream:
+    dependencies:
+      '@positron/utils':
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@jest/globals':
         specifier: ~30.5.2

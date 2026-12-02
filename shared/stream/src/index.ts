@@ -10,6 +10,6 @@ export type * from "./stream-item";
 export type * from "./stream-next";
 export type * from "./test-stream-factory";
 
+export * from "./abstract-stream";
 export * from "./generic-stream";
-export * from "./stream-end";
 export * from "./test-stream";

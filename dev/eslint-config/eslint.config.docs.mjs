@@ -37,6 +37,7 @@ export default defineConfig(
       "@typescript-eslint/no-unused-vars": "off",
       "jsdoc/require-jsdoc": "off",
       "no-unused-vars": "off",
+      "perfectionist/sort-modules": "off",
     },
   },
   jsdoc.configs["flat/recommended-tsdoc"],

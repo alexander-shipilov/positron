@@ -1,11 +1,10 @@
+import type { Nullable, Nullish } from "@positron/utils";
+
 import type { Stream } from "./stream";
 import type { StreamItem } from "./stream-item";
 import type { StreamNext } from "./stream-next";
-import { STREAM_END } from "./stream-end";
 
-const NONE = Symbol("none");
-
-type None = typeof NONE;
+const read = Symbol("read");
 
 /**
  * The {@link GenericStream} class implements the {@link Stream} interface
@@ -20,17 +19,17 @@ type None = typeof NONE;
  *
  * @public
  */
-export class GenericStream<TItem> implements Stream<TItem> {
+export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
   /**
    * The `#cache` read-only property contains cached items.
    */
-  readonly #cache: StreamItem<TItem>[] = [];
+  readonly #cache: Nullish<TItem>[] = [];
 
   /**
    * The `#consumed` property holds the most recently consumed item
-   * or {@link STREAM_END}.
+   * or `null` which means EOF reaching.
    */
-  #consumed: None | StreamItem<TItem> = NONE;
+  #consumed: Nullable<TItem> = undefined;
 
   /**
    * The `#next` read-only property holds the underlying source reader
@@ -51,10 +50,10 @@ export class GenericStream<TItem> implements Stream<TItem> {
   /**
    * {@inheritDoc Stream.consume}
    */
-  public consume(): StreamItem<TItem> {
-    let item: StreamItem<TItem> = STREAM_END;
+  public consume(): Nullish<TItem> {
+    let item: Nullish<TItem> = null;
 
-    if (this.#consumed !== STREAM_END) {
+    if (this.#consumed !== null) {
       const cache = this.#cache;
 
       if (cache.length === 0) {
@@ -71,58 +70,56 @@ export class GenericStream<TItem> implements Stream<TItem> {
   /**
    * {@inheritDoc Stream.lookahead}
    */
-  public lookahead(count: number = 1): StreamItem<TItem>[] {
-    let items: StreamItem<TItem>[];
-
-    if (!(count >= 1)) {
-      items = [];
-    } else if (this.#consumed === STREAM_END) {
-      items = [STREAM_END];
-    } else {
-      const cache = this.#cache;
-      let last = cache.length === 0 ? NONE : cache[cache.length - 1];
-
-      while (cache.length <= count - 1 && last !== STREAM_END) {
-        last = this.#next();
-        cache.push(last);
+  public lookahead(count: number = 1): Nullish<TItem>[] {
+    if (count >= 1) {
+      if (this.#consumed !== null) {
+        this[read](count);
+        // Return a shallow copy to prevent external mutation of the cache.
+        return this.#cache.slice(0, count);
       }
 
-      // Return a shallow copy to prevent external mutation of the cache.
-      items = cache.slice(0, count);
+      return [null];
     }
 
-    return items;
+    return [];
   }
 
   /**
    * {@inheritDoc Stream.peek}
    */
-  public peek(): StreamItem<TItem> {
-    let item: StreamItem<TItem> = STREAM_END;
+  public peek(nth: number = 0): Nullable<TItem> {
+    if (nth >= 0) {
+      if (this.#consumed !== null) {
+        this[read](nth + 1);
 
-    if (this.#consumed !== STREAM_END) {
-      const cache = this.#cache;
-
-      if (cache.length === 0) {
-        item = this.#next();
-        cache.push(item);
-      } else {
-        item = cache[0];
+        return nth < this.#cache.length ? this.#cache[nth] : null;
       }
+
+      return null;
     }
 
-    return item;
+    return undefined;
   }
 
   /**
    * {@inheritDoc Stream.reconsume}
    */
   public reconsume(): void {
-    const consumed = this.#consumed;
+    if (this.#consumed != undefined) {
+      this.#cache.unshift(this.#consumed);
+      this.#consumed = undefined;
+    }
+  }
 
-    if (consumed !== NONE && consumed !== STREAM_END) {
-      this.#cache.unshift(consumed);
-      this.#consumed = NONE;
+  /**
+   * Reads next `count` items.
+   */
+  private [read](count: number): void {
+    const cache = this.#cache;
+    let { length } = cache;
+
+    while (length + 1 <= count && cache[length - 1] !== null) {
+      length = cache.push(this.#next());
     }
   }
 }

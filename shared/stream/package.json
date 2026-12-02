@@ -34,6 +34,9 @@
     "build": "heft build --clean",
     "test": "heft test --clean"
   },
+  "dependencies": {
+    "@positron/utils": "workspace:*"
+  },
   "devDependencies": {
     "@jest/globals": "~30.5.2",
     "@positron/heft-lib-rig": "workspace:*",
