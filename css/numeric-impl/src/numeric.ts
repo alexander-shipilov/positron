@@ -58,57 +58,57 @@ import type { Value } from "./value/value";
  */
 export class Numeric implements ImplNumeric {
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSS}
    */
   public readonly CSS: NumNumericHelpers;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathClamp}
    */
   public readonly CSSMathClamp: NumMathClampClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathInvert}
    */
   public readonly CSSMathInvert: NumMathInvertClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathMax}
    */
   public readonly CSSMathMax: NumMathMaxClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathMin}
    */
   public readonly CSSMathMin: NumMathMinClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathNegate}
    */
   public readonly CSSMathNegate: NumMathNegateClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathProduct}
    */
   public readonly CSSMathProduct: NumMathProductClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathSum}
    */
   public readonly CSSMathSum: NumMathSumClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSMathValue}
    */
   public readonly CSSMathValue: NumMathValueClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSNumericValue}
    */
   public readonly CSSNumericValue: NumNumericValueClass;
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.CSSUnitValue}
    */
   public readonly CSSUnitValue: NumUnitValueClass;
 
@@ -193,7 +193,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.addNumericTypes}
    */
   public addNumericTypes(
     type: ImplTypeMap,
@@ -203,7 +203,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.addNumericValues}
    */
   public addNumericValues(
     $this: NumNumericValue,
@@ -213,7 +213,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.areEqualNumericValues}
    */
   public areEqualNumericValues(
     value1: NumNumericValue,
@@ -223,28 +223,28 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.createNumericTypeFromUnit}
    */
   public createNumericTypeFromUnit(unit: string, power?: number): ImplTypeMap {
     return this.Type.createNumericTypeFromUnit(unit, power);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.createNumericTypeFromUnitMap}
    */
   public createNumericTypeFromUnitMap(unitMap: ImplUnitMap): ImplTypeMap {
     return this.Type.createNumericTypeFromUnitMap(unitMap);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.createSumValue}
    */
   public createSumValue($this: NumNumericValue): ImplSumValue {
     return this.Converter.createSumValue($this);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.divNumericValues}
    */
   public divNumericValues(
     $this: NumNumericValue,
@@ -254,7 +254,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.equalsNumericValue}
    */
   public equalsNumericValue(
     $this: NumNumericValue,
@@ -264,28 +264,28 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathClampInternalSlots}
    */
   public getMathClampInternalSlots(value: NumMathClamp): ImplMathClampSlots {
     return this.Registry.getMathClampInternalSlots(value);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathUnaryInternalSlots}
    */
   public getMathUnaryInternalSlots(value: NumMathUnary): ImplMathUnarySlots {
     return this.Registry.getMathUnaryInternalSlots(value);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathValueOperator}
    */
   public getMathValueOperator($this: NumMathValue): NumMathOperator {
     return this.MathValue.getMathValueOperator($this);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathVariadicInternalSlots}
    */
   public getMathVariadicInternalSlots(
     value: NumMathVariadic,
@@ -294,7 +294,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getNumericValueInternalSlots}
    */
   public getNumericValueInternalSlots(
     value: NumNumericValue,
@@ -303,7 +303,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getNumericValueType}
    */
   public getNumericValueType($this: NumNumericValue): NumNumericType {
     return this.NumericValue.getNumericValueType($this);
@@ -329,35 +329,35 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathInvert}
    */
   public initMathInvert($this: NumMathInvert, arg: NumNumberish): void {
     this.Registry.initMathInvert($this, arg);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathMax}
    */
   public initMathMax($this: NumMathMax, args: readonly NumNumberish[]): void {
     this.Registry.initMathMax($this, args);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathMin}
    */
   public initMathMin($this: NumMathMin, args: readonly NumNumberish[]): void {
     this.Registry.initMathMin($this, args);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathNegate}
    */
   public initMathNegate($this: NumMathNegate, arg: NumNumberish): void {
     this.Registry.initMathNegate($this, arg);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathProduct}
    */
   public initMathProduct(
     $this: NumMathProduct,
@@ -367,28 +367,28 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathSum}
    */
   public initMathSum($this: NumMathSum, args: readonly NumNumberish[]): void {
     this.Registry.initMathSum($this, args);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initUnitValue}
    */
   public initUnitValue($this: NumUnitValue, value: number, unit: string): void {
     this.Registry.initUnitValue($this, value, unit);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.invNumericType}
    */
   public invNumericType(type: ImplTypeMap): ImplTypeMap {
     return this.Type.invNumericType(type);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.invNumericValue}
    */
   public invNumericValue($this: NumNumericValue): NumNumericValue {
     return this.NumericValue.invNumericValue($this);
@@ -405,7 +405,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.minNumericValues}
    */
   public minNumericValues(
     $this: NumNumericValue,
@@ -415,7 +415,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.mulNumericTypes}
    */
   public mulNumericTypes(
     type: ImplTypeMap,
@@ -425,7 +425,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.mulNumericValues}
    */
   public mulNumericValues(
     $this: NumNumericValue,
@@ -435,28 +435,28 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.negNumericValue}
    */
   public negNumericValue($this: NumNumericValue): NumNumericValue {
     return this.NumericValue.negNumericValue($this);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.parse}
    */
   public parse(textCss: string): NumNumericValue {
     return this.Parser.parse(textCss);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.rectifyNumberish}
    */
   public rectifyNumberish(num: NumNumberish, unit?: string): NumNumericValue {
     return this.Registry.rectifyNumberish(num, unit);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeMathValue}
    */
   public serializeMathValue(
     $this: NumMathValue,
@@ -466,7 +466,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeNumericValue}
    */
   public serializeNumericValue(
     $this: NumNumericValue,
@@ -476,7 +476,7 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeUnitValue}
    */
   public serializeUnitValue(
     $this: NumUnitValue,
@@ -486,14 +486,14 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.setUnitValueInternalValue}
    */
   public setUnitValueInternalValue($this: NumUnitValue, value: number): void {
     this.Registry.setUnitValueInternalValue($this, value);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.subNumericValues}
    */
   public subNumericValues(
     $this: NumNumericValue,
@@ -503,14 +503,14 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.toMathSum}
    */
   public toMathSum($this: NumNumericValue, ...units: string[]): NumMathSum {
     return this.Converter.toMathSum($this, ...units);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.toUnitValue}
    */
   public toUnitValue($this: NumNumericValue, unit: string): NumUnitValue {
     return this.Converter.toUnitValue($this, unit);

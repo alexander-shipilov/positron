@@ -6,7 +6,8 @@ import type { UnitMap } from "./unit-map";
  *
  * @remarks
  * Implements the CSS Typed OM `sum value` entry object:
- * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-sum-value
+ *
+ * {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-sum-value}
  *
  * @privateRemarks
  * For clarification purposes {@link SumValueEntry} is an object

@@ -8,7 +8,8 @@ import type { NumPercentHint, NumUnitType } from "./@x/css-numeric-types";
  *
  * @remarks
  * Implements the CSS Typed OM `type` object:
- * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-type
+ *
+ * {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-type}
  *
  * @public
  */

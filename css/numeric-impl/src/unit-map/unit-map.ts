@@ -10,7 +10,7 @@ import { toPower } from "../shared/to-power";
  * {@link @positron/css-numeric-impl-types#UnitMap} terms.
  *
  * @remarks
- * See https://www.w3.org/TR/css-typed-om-1/#sum-value-unit-map.
+ * {@link https://www.w3.org/TR/css-typed-om-1/#sum-value-unit-map}
  *
  * @public
  */
@@ -37,7 +37,7 @@ export class UnitMap extends Map<NumUnit, number> implements ImplUnitMap {
    * `units` by summing exponents of matching units.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#product-of-two-unit-maps.
+   * {@link https://www.w3.org/TR/css-typed-om-1/#product-of-two-unit-maps}
    *
    * @param units - The {@link UnitMap} to multiply with.
    *

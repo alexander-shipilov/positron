@@ -1,10 +1,14 @@
 import type { ImplNumeric } from "../@x/css-numeric-impl-types";
 
 /**
- * The {@link NumericPart} abstract class serves as a base class for modular
- * implementation segments that operate against a shared registry or facade.
+ * The {@link NumericPartClass} type represents a constructor for a
+ * {@link NumericPart} segment accepting `impl` and optional trailing arguments.
  *
- * @typeParam TImpl - The implementation contract type accessed by the segment.
+ * @typeParam TPart - The segment interface implemented by the class.
+ *
+ * @typeParam TImpl - The minimal facade slice required by the segment.
+ *
+ * @typeParam TRest - Optional additional constructor parameter types.
  *
  * @public
  */

@@ -18,7 +18,7 @@ const ZERO_POWER = toPower(0);
  * type map storing integer exponents for each base type and an optional
  * percent hint.
  *
- * @see {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-type}
+ * {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-type}
  *
  * @privateRemarks
  * For optimization purposes {@link TypeMap} is stored as a plain object

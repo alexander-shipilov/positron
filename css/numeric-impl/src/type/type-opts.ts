@@ -1,6 +1,9 @@
 import type { TypeMapClass } from "../type-map/type-map-class";
 
 /**
+ * The {@link TypeOpts} interface defines configuration options passed to a
+ * {@link TypeClass} constructor.
+ *
  * @public
  */
 export interface TypeOpts {

@@ -22,6 +22,9 @@ import { NumericPart } from "./part/numeric-part";
 import { UNIT } from "./shared/unit";
 
 /**
+ * The {@link NumericSerializer} class implements CSSOM string serialization
+ * for numeric values and math expressions.
+ *
  * @public
  */
 export class NumericSerializer
@@ -29,7 +32,7 @@ export class NumericSerializer
   implements Serializer
 {
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeMathValue}
    */
   public serializeMathValue(
     $this: NumMathValue,
@@ -57,7 +60,7 @@ export class NumericSerializer
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeNumericValue}
    */
   public serializeNumericValue(
     $this: NumNumericValue,
@@ -76,7 +79,7 @@ export class NumericSerializer
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeUnitValue}
    */
   public serializeUnitValue($this: NumUnitValue): string {
     const { impl } = this;

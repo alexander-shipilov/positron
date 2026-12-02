@@ -118,7 +118,7 @@ export interface Numeric {
    * The {@link Numeric.addNumericTypes} method implements the CSS Typed OM
    * `add two types` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-add-two-types
+   * {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-add-two-types}
    *
    * @param type - The initial numeric type.
    *
@@ -134,7 +134,7 @@ export interface Numeric {
    * The {@link Numeric.addNumericValues} method implements the CSS Typed OM
    * `add(...values)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-add
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-add}
    *
    * @param $this - The initial
    * {@link @positron/css-numeric-types#NumericValue}.
@@ -156,7 +156,7 @@ export interface Numeric {
    * The {@link Numeric.areEqualNumericValues} method implements the CSS Typed
    * OM `equal numeric values` algorithm:
    *
-   * https://www.w3.org/TR/css-typed-om-1/#equal-numeric-value
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#equal-numeric-value}
    *
    * @param value1 - The first
    * {@link @positron/css-numeric-types#NumericValue} to compare.
@@ -176,7 +176,7 @@ export interface Numeric {
    * The {@link Numeric.createNumericTypeFromUnit} method implements the CSS
    * Typed OM `create a type from a unit` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-create-a-type
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-create-a-type}
    *
    * @param unit - The numeric unit identifier.
    *
@@ -192,7 +192,7 @@ export interface Numeric {
    * The {@link Numeric.createNumericTypeFromUnitMap} method implements the CSS
    * Typed OM `create a type from a unit map` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#create-a-type-from-a-unit-map
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#create-a-type-from-a-unit-map}
    *
    * @param unitMap - The map of units to integer powers.
    *
@@ -206,7 +206,7 @@ export interface Numeric {
    * The {@link Numeric.createSumValue} method implements the CSS Typed OM
    * `create a sum value` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The {@link @positron/css-numeric-types#NumericValue} to
    * convert.
@@ -221,7 +221,7 @@ export interface Numeric {
    * The {@link Numeric.divNumericValues} method implements the CSS Typed OM
    * `div(...values)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-div
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-div}
    *
    * @param $this - The dividend
    * {@link @positron/css-numeric-types#NumericValue}.
@@ -245,7 +245,7 @@ export interface Numeric {
    * The {@link Numeric.equalsNumericValue} method implements the CSS Typed OM
    * `equals(...values)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-equals
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-equals}
    *
    * @param $this - The target
    * {@link @positron/css-numeric-types#NumericValue} instance.
@@ -293,7 +293,7 @@ export interface Numeric {
    * The {@link Numeric.getMathValueOperator} method implements the CSS Typed
    * OM `operator` attribute getter algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathvalue-operator
+   * {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathvalue-operator}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathValue}
    * instance to inspect.
@@ -320,11 +320,12 @@ export interface Numeric {
 
   /**
    * The {@link Numeric.getNumericValueInternalSlots} method returns the
-   * internal slots associated with the specified
-   * {@link @positron/css-numeric-types#NumericValueSlots} instance.
+   * internal slots associated with the specified {@link NumericValueSlots}
+   * instance.
    *
-   * @param value - The {@link @positron/css-numeric-types#NumericValueSlots}
-   * instance whose internal slots are requested.
+   * @param value - The
+   * {@link @positron/css-numeric-impl-types#NumericValueSlots} instance whose
+   * internal slots are requested.
    *
    * @returns The {@link NumericValueSlots} associated with `value`.
    *
@@ -337,7 +338,7 @@ export interface Numeric {
    * The {@link Numeric.getNumericValueType} method implements the CSS Typed OM
    * `type()` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-type
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-type}
    *
    * @param $this - The target {@link @positron/css-numeric-types#NumericValue}.
    *
@@ -364,10 +365,10 @@ export interface Numeric {
    * The {@link Numeric.initMathClamp} method implements the CSS Typed OM
    * `CSSMathClamp(lower, value, upper)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathclamp-cssmathclamp
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathclamp-cssmathclamp}
    *
-   * @param $this - The {@link @positron/css-numeric-types#MathClamp}
-   * instance being constructed.
+   * @param $this - The {@link @positron/css-numeric-types#MathClamp} instance
+   * being constructed.
    *
    * @param lower - The minimum bound value.
    *
@@ -388,7 +389,7 @@ export interface Numeric {
    * The {@link Numeric.initMathInvert} method implements the CSS Typed OM
    * `CSSMathInvert(arg)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathinvert-cssmathinvert
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathinvert-cssmathinvert}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathInvert}
    * instance being constructed.
@@ -401,7 +402,7 @@ export interface Numeric {
    * The {@link Numeric.initMathMax} method implements the CSS Typed OM
    * `CSSMathMax(...args)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathmax-cssmathmax
+   * {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathmax-cssmathmax}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathMax} instance
    * being constructed.
@@ -418,7 +419,7 @@ export interface Numeric {
    * The {@link Numeric.initMathMin} method implements the CSS Typed OM
    * `CSSMathMin(...args)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathmin-cssmathmin
+   * {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathmin-cssmathmin}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathMin} instance
    * being constructed.
@@ -435,7 +436,7 @@ export interface Numeric {
    * The {@link Numeric.initMathNegate} method implements the CSS Typed OM
    * `CSSMathNegate(arg)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathnegate-cssmathnegate
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathnegate-cssmathnegate}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathNegate}
    * instance being constructed.
@@ -448,7 +449,7 @@ export interface Numeric {
    * The {@link Numeric.initMathProduct} method implements the CSS Typed OM
    * `CSSMathProduct(...args)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathproduct-cssmathproduct
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathproduct-cssmathproduct}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathProduct}
    * instance being constructed.
@@ -465,7 +466,7 @@ export interface Numeric {
    * The {@link Numeric.initMathSum} method implements the CSS Typed OM
    * `CSSMathSum(...args)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssmathsum-cssmathsum
+   * {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssmathsum-cssmathsum}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathSum} instance
    * being constructed.
@@ -482,14 +483,14 @@ export interface Numeric {
    * The {@link Numeric.initUnitValue} method implements the CSS Typed OM
    * `CSSUnitValue(...args)` constructor algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssunitvalue-cssunitvalue
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssunitvalue-cssunitvalue}
    *
    * @param $this - The {@link @positron/css-numeric-types#UnitValue}
    * instance being constructed.
    *
    * @param value - The finite numeric value.
    *
-   * @param unit - The validated {@link @positron/css-numeric-type#Unit}
+   * @param unit - The validated {@link @positron/css-numeric-types#Unit}
    * identifier.
    *
    * @throws `TypeError` If `unit` is invalid.
@@ -502,7 +503,7 @@ export interface Numeric {
    * The {@link Numeric.invNumericType} method implements the CSS Typed OM
    * `invert a type` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-invert-a-type
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-invert-a-type}
    *
    * @param type - The numeric type to invert.
    *
@@ -514,7 +515,7 @@ export interface Numeric {
    * The {@link Numeric.invNumericValue} method implements the CSS Typed OM
    * `invert a CSSNumericValue` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#cssmath-invert-a-cssnumericvalue
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#cssmath-invert-a-cssnumericvalue}
    *
    * @param $this - The {@link @positron/css-numeric-types#NumericValue}
    * to invert.
@@ -529,7 +530,7 @@ export interface Numeric {
    * The {@link Numeric.maxNumericValues} method implements the CSS Typed
    * OM `max(...values)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-max
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-max}
    *
    * @param $this - The initial
    * {@link @positron/css-numeric-types#NumericValue}.
@@ -550,7 +551,7 @@ export interface Numeric {
    * The {@link Numeric.minNumericValues} method implements the CSS Typed
    * OM `min(...values)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-min
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-min}
    *
    * @param $this - The initial
    * {@link @positron/css-numeric-types#NumericValue}.
@@ -571,7 +572,7 @@ export interface Numeric {
    * The {@link Numeric.mulNumericTypes} method implements the CSS Typed OM
    * `multiply two types` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-multiply-two-types
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-multiply-two-types}
    *
    * @param type - The initial numeric type.
    *
@@ -586,7 +587,8 @@ export interface Numeric {
   /**
    * The {@link Numeric.mulNumericValues} method implements the CSS Typed OM
    * `mul(...values)` method algorithm:
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-mul
+   *
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-mul}
    *
    * @param $this - The initial
    * {@link @positron/css-numeric-types#NumericValue}.
@@ -609,7 +611,7 @@ export interface Numeric {
    * The {@link Numeric.negNumericValue} method implements the CSS Typed OM
    * `negate a CSSNumericValue` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#cssmath-negate-a-cssnumericvalue
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#cssmath-negate-a-cssnumericvalue}
    *
    * @param $this - The {@link @positron/css-numeric-types#NumericValue} to
    * negate.
@@ -622,7 +624,7 @@ export interface Numeric {
    * The {@link Numeric.parse} method implements the CSS Typed OM
    * `parse(cssText)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-parse
+   * {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-parse}
    *
    * @param cssText - The CSS numeric or math expression string to parse.
    *
@@ -638,7 +640,7 @@ export interface Numeric {
    * OM
    * `rectify a numberish value` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#rectify-a-numberish-value
+   * {@link https://www.w3.org/TR/css-typed-om-1/#rectify-a-numberish-value}
    *
    * @param num - A number or
    * {@link @positron/css-numeric-types#NumericValue} instance.
@@ -652,7 +654,7 @@ export interface Numeric {
    * @throws `TypeError` If `num` is a non-finite number.
    *
    * @throws `TypeError` If `num` is a number and `unit` cannot be converted to
-   * a {@link @positron/css-numeric-type#Unit}.
+   * a {@link @positron/css-numeric-types#Unit}.
    *
    * @throws `ReferenceError` If `num` is not a number and no internal slots
    * are registered for `num`.
@@ -663,7 +665,7 @@ export interface Numeric {
    * The {@link Numeric.serializeMathValue} method implements the CSS Typed OM
    * `serialize a CSSMathValue` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#calc-serialization
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#calc-serialization}
    *
    * @param $this - The {@link @positron/css-numeric-types#MathValue} to
    * serialize.
@@ -678,7 +680,7 @@ export interface Numeric {
    * The {@link Numeric.serializeNumericValue} method implements the CSS Typed
    * OM `serialize a CSSNumericValue` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#numericvalue-serialization
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#numericvalue-serialization}
    *
    * @param $this - The {@link @positron/css-numeric-types#NumericValue} to
    * serialize.
@@ -693,7 +695,7 @@ export interface Numeric {
    * The {@link Numeric.serializeUnitValue} method implements the CSS Typed OM
    * `serialize a CSSUnitValue` algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#unitvalue-serialization
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#unitvalue-serialization}
    *
    * @param $this - The {@link @positron/css-numeric-types#UnitValue} to
    * serialize.
@@ -725,7 +727,7 @@ export interface Numeric {
    * The {@link Numeric.subNumericValues} method implements the CSS Typed OM
    * `sub(...values)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-sub
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-sub}
    *
    * @param $this - The minuend
    * {@link @positron/css-numeric-types#NumericValue}.
@@ -748,7 +750,7 @@ export interface Numeric {
    * The {@link Numeric.toMathSum} method implements the CSS Typed OM
    * `toSum(...units)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-tosum
+   * {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-tosum}
    *
    * @param $this - The {@link @positron/css-numeric-types#NumericValue} to
    * convert.
@@ -768,7 +770,7 @@ export interface Numeric {
    * The {@link Numeric.toUnitValue} method implements the CSS Typed OM
    * `to(unit)` method algorithm.
    *
-   * https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-to
+   * @see {@link https://www.w3.org/TR/css-typed-om-1/#dom-cssnumericvalue-to}
    *
    * @param $this - The {@link @positron/css-numeric-types#NumericValue} to
    * convert.

@@ -17,7 +17,7 @@ export class NumericMathValue
   implements MathValue
 {
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathValueOperator}
    */
   public getMathValueOperator($this: NumMathValue): NumMathOperator {
     const { impl } = this;

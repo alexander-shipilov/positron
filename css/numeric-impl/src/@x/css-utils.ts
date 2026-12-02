@@ -7,7 +7,6 @@ export type {
   UnitEnum as CssUnitEnum,
   UnitHelper as CssUnitHelper,
   UnitMatcher as CssUnitMatcher,
-  UnitType as CssUnitType,
   UnitTypeEnum as CssUnitTypeEnum,
 } from "@positron/css-utils";
 

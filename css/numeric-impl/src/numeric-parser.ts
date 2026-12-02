@@ -13,7 +13,7 @@ import { NumericPart } from "./part/numeric-part";
  */
 export class NumericParser extends NumericPart<ParserImpl> implements Parser {
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.parse}
    */
   public parse(textCss: string): NumNumericValue {
     // Parse a component value from `textCss` and reify into a `CssNumericValue`

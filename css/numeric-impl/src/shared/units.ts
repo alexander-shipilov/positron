@@ -14,7 +14,7 @@ import { UnitsMatcher } from "./units-matcher";
 
 /**
  * The {@link Units} read-only variable represents a case-insensitive
- * dictionary containing all {@link @positron/css-numeric-impl-types#Unit}
+ * dictionary containing all {@link @positron/css-numeric-types#Unit}
  * identifiers.
  *
  * @public

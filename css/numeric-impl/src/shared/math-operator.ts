@@ -1,6 +1,9 @@
 import type { MathOperatorEnum } from "./math-operator-enum";
 
 /**
+ * The {@link MATH_OPERATOR} constant defines frozen operator name literals
+ * for all CSS Typed OM math value classes.
+ *
  * @public
  */
 export const MATH_OPERATOR: MathOperatorEnum = Object.freeze({

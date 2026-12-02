@@ -3,6 +3,9 @@ import type { NumNumericValue } from "../@x/css-numeric-types";
 import type { StorageClass } from "../storage/storage-class";
 
 /**
+ * The {@link RegistryOpts} interface defines configuration options passed to
+ * a {@link RegistryClass} constructor.
+ *
  * @public
  */
 export interface RegistryOpts {

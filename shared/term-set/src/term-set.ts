@@ -33,7 +33,7 @@ export class TermSet<TItem extends Lowercase<string>>
   readonly #terms: ReadonlySet<TItem>;
 
   /**
-   * {@inheritDoc @positron/types#SetLike.size}
+   * {@inheritDoc @positron/utils#SetLike.size}
    */
   public get size(): number {
     return this.#terms.size;
@@ -79,7 +79,7 @@ export class TermSet<TItem extends Lowercase<string>>
    */
   public has(value: string): value is TItem;
   /**
-   * {@inheritDoc @positron/types#SetLike.has}
+   * {@inheritDoc @positron/utils#SetLike.has}
    */
   public has(value: TItem): boolean;
   public has(value: string): boolean {
@@ -87,7 +87,7 @@ export class TermSet<TItem extends Lowercase<string>>
   }
 
   /**
-   * {@inheritDoc @positron/types#SetLike.keys}
+   * {@inheritDoc @positron/utils#SetLike.keys}
    */
   public keys(): IterableIterator<TItem> {
     return this.#terms.keys();

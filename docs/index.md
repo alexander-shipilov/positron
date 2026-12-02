@@ -46,6 +46,8 @@ The `@positron/code-point` provides unicode code point utilities and fast bitmas
 
 </td><td>
 
+The `@positron/css-numeric` package provides ready-to-use CSS Typed OM numeric value constructors (`CSSUnitValue`<!-- -->, `CSSMathSum`<!-- -->, `CSSMathProduct`<!-- -->, etc.) and `CSS.<unit>(value)` factory helpers.
+
 
 </td></tr>
 <tr><td>

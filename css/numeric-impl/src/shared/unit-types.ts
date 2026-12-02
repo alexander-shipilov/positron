@@ -5,7 +5,7 @@ import { UNIT_TYPE } from "./unit-type";
  * ordering of CSS Typed OM base types.
  *
  * @remarks
- * See https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-type.
+ * {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-type}
  *
  * The base types are `"length"`, `"angle"`, `"time"`, `"frequency"`,
  * `"resolution"`, `"flex"`, and `"percent"`. The ordering of a type's

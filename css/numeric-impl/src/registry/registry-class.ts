@@ -5,6 +5,9 @@ import type { RegistryImpl } from "./registry-impl";
 import type { RegistryOpts } from "./registry-opts";
 
 /**
+ * The {@link RegistryClass} type represents a constructor for a
+ * {@link Registry} segment bound to {@link RegistryImpl}.
+ *
  * @public
  */
 export type RegistryClass = NumericPartClass<

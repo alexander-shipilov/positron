@@ -7,7 +7,8 @@ import type { SumValueEntry } from "./sum-value-entry";
  *
  * @remarks
  * Implements the CSS Typed OM `sum value` object:
- * https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-sum-value
+ *
+ * {@link https://www.w3.org/TR/css-typed-om-1/#cssnumericvalue-sum-value}
  *
  * @privateRemarks
  * A sum value is always a non-empty list.

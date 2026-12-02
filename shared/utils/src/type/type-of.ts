@@ -6,7 +6,7 @@ import { Types } from "./types";
  * The {@link typeOf} function returns the type of the passed `value`.
  *
  * This function acts the same way as the `typeof` operator, except for `null`,
- * for which it returns {@link Types.Null}.
+ * for which it returns `"null"`.
  *
  * @example
  * ```ts

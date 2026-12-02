@@ -4,6 +4,9 @@ import type { RegistryInitializers } from "../registry/registry-initializers";
 import type { Value } from "../value/value";
 
 /**
+ * The {@link FactoryImpl} type defines the facade contract bound to the
+ * generated CSS Typed OM classes in {@link Factory}.
+ *
  * @public
  */
 export type FactoryImpl = Omit<

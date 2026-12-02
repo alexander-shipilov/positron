@@ -20,14 +20,14 @@ import { UNIT } from "./shared/unit";
 
 /**
  * The {@link NumericValue} class implements arithmetic, aggregation, and type
- * inspection operations for {@link @positron/css-numeric#CssNumericValue}
+ * inspection operations for {@link @positron/css-numeric-types#NumericValue}
  * instances.
  *
  * @public
  */
 export class NumericValue extends NumericPart<ValueImpl> implements Value {
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.addNumericValues}
    */
   public addNumericValues(
     $this: NumNumericValue,
@@ -40,7 +40,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.divNumericValues}
    */
   public divNumericValues(
     $this: NumNumericValue,
@@ -57,7 +57,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getNumericValueType}
    */
   public getNumericValueType($this: NumNumericValue): NumNumericType {
     const { type } = this.impl.getNumericValueInternalSlots($this);
@@ -78,7 +78,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.invNumericValue}
    */
   public invNumericValue($this: NumNumericValue): NumNumericValue {
     const { impl } = this;
@@ -101,7 +101,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.maxNumericValues}
    */
   public maxNumericValues(
     $this: NumNumericValue,
@@ -115,7 +115,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.minNumericValues}
    */
   public minNumericValues(
     $this: NumNumericValue,
@@ -129,7 +129,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.mulNumericValues}
    */
   public mulNumericValues(
     $this: NumNumericValue,
@@ -143,7 +143,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.negNumericValue}
    */
   public negNumericValue($this: NumNumericValue): NumNumericValue {
     const { impl } = this;
@@ -162,7 +162,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.subNumericValues}
    */
   public subNumericValues(
     $this: NumNumericValue,
@@ -180,13 +180,13 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
 
   /**
    * The {@link NumericValue.collapseMathAddArgs} method collapses `values`
-   * into a single {@link @positron/css-numeric#CssUnitValue} when all items
+   * into a single {@link @positron/css-numeric-types#UnitValue} when all items
    * share the same unit.
    *
    * @param values - The rectified operands to sum.
    *
-   * @returns A combined {@link @positron/css-numeric#CssUnitValue}, or `null`
-   * if not collapsible.
+   * @returns A combined {@link @positron/css-numeric-types#UnitValue}, or
+   * `null` if not collapsible.
    */
   protected collapseMathAddArgs(
     values: readonly [NumNumericValue, ...NumNumericValue[]],
@@ -196,13 +196,13 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
 
   /**
    * The {@link NumericValue.collapseMathMaxArgs} method collapses `values`
-   * into a single {@link @positron/css-numeric#CssUnitValue} when all items
+   * into a single {@link @positron/css-numeric-types#UnitValue} when all items
    * share the same unit.
    *
    * @param values - The rectified operands to compare.
    *
-   * @returns The maximum {@link @positron/css-numeric#CssUnitValue}, or `null`
-   * if not collapsible.
+   * @returns The maximum {@link @positron/css-numeric-types#UnitValue}, or
+   * `null` if not collapsible.
    */
   protected collapseMathMaxArgs(
     values: readonly [NumNumericValue, ...NumNumericValue[]],
@@ -212,13 +212,13 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
 
   /**
    * The {@link NumericValue.collapseMathMinArgs} method collapses `values`
-   * into a single {@link @positron/css-numeric#CssUnitValue} when all items
+   * into a single {@link @positron/css-numeric-types#UnitValue} when all items
    * share the same unit.
    *
    * @param values - The rectified operands to compare.
    *
-   * @returns The minimum {@link @positron/css-numeric#CssUnitValue}, or `null`
-   * if not collapsible.
+   * @returns The minimum {@link @positron/css-numeric-types#UnitValue}, or
+   * `null` if not collapsible.
    */
   protected collapseMathMinArgs(
     values: readonly [NumNumericValue, ...NumNumericValue[]],
@@ -228,13 +228,13 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
 
   /**
    * The {@link NumericValue.collapseMulArgs} method collapses `values`
-   * into a single {@link @positron/css-numeric#CssUnitValue} when at most one
-   * operand has a unit.
+   * into a single {@link @positron/css-numeric-types#UnitValue} when at most
+   * one operand has a unit.
    *
    * @param values - The rectified operands to multiply.
    *
-   * @returns The product {@link @positron/css-numeric#CssUnitValue}, or `null`
-   * if not collapsible.
+   * @returns The product {@link @positron/css-numeric-types#UnitValue}, or
+   * `null` if not collapsible.
    */
   protected collapseMulArgs(
     values: readonly [NumNumericValue, ...NumNumericValue[]],
@@ -269,15 +269,15 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
 
   /**
    * The {@link NumericValue.collapseSameUnitArgs} method reduces `values` with
-   * `reducer` when every item is a {@link @positron/css-numeric#CssUnitValue}
-   * with the same unit.
+   * `reducer` when every item is a {@link
+   * @positron/css-numeric-types#UnitValue} with the same unit.
    *
    * @param values - The rectified operands to reduce.
    *
    * @param reducer - The left-to-right numeric reduction function.
    *
-   * @returns The reduced {@link @positron/css-numeric#CssUnitValue}, or `null`
-   * if units differ.
+   * @returns The reduced {@link @positron/css-numeric-types#UnitValue}, or
+   * `null` if units differ.
    */
   protected collapseSameUnitArgs(
     values: readonly [NumNumericValue, ...NumNumericValue[]],
@@ -324,7 +324,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
    * @param nums - Additional numberish arguments.
    *
    * @returns A non-empty tuple of rectified
-   * {@link @positron/css-numeric#CssNumericValue} items.
+   * {@link @positron/css-numeric-types#NumericValue} items.
    */
   protected rectifyMathVariadicArgs(
     MathVariadic: Instantiable<NumMathVariadic>,

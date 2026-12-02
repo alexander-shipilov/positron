@@ -24,7 +24,7 @@ export class NumericComparer
   implements Comparer
 {
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.areEqualNumericValues}
    */
   public areEqualNumericValues(
     value1: NumNumericValue,
@@ -55,7 +55,7 @@ export class NumericComparer
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.equalsNumericValue}
    */
   public equalsNumericValue(
     $this: NumNumericValue,

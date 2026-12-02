@@ -1,6 +1,9 @@
 import type { UNIT_TYPE } from "../shared/unit-type";
 
 /**
+ * The {@link TypeMapEntries} interface defines optional integer exponents for
+ * each CSS Typed OM base type.
+ *
  * @public
  */
 export interface TypeMapEntries {

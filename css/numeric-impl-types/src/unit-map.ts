@@ -25,7 +25,8 @@ export interface UnitMap extends ReadonlyMap<NumUnit, number> {
    *
    * @remarks
    * Implements the CSS Typed OM `product of two unit maps` algorithm:
-   * https://www.w3.org/TR/css-typed-om-1/#product-of-two-unit-maps.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#product-of-two-unit-maps}
    *
    * @param units - The {@link UnitMap} to multiply with.
    *

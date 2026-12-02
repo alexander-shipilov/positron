@@ -3,7 +3,7 @@ import type { NumericValueSlots } from "./numeric-value-slots";
 
 /**
  * The {@link MathUnarySlots} interface represents the internal slots
- * of {@link @positron/css-numeric-types#MathValue} instances that accept
+ * of {@link @positron/css-numeric-types#MathUnary} instances that accept
  * single operand.
  *
  * @public

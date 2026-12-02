@@ -39,6 +39,9 @@ import { UNIT } from "./shared/unit";
 import { Units } from "./shared/units";
 
 /**
+ * The {@link NumericRegistry} class manages `WeakMap`-backed internal slots
+ * and value rectification for CSS Typed OM numeric instances.
+ *
  * @public
  */
 export class NumericRegistry
@@ -46,30 +49,32 @@ export class NumericRegistry
   implements Registry
 {
   /**
-   *
+   * Bound reducer delegating to {@link NumericRegistry.initMathVariadic}.
    */
   protected addNumericTypes = (type1: ImplTypeMap, type2: ImplTypeMap) =>
     this.impl.addNumericTypes(type1, type2);
 
   /**
-   *
+   * Bound reducer delegating to {@link NumericRegistry.initMathUnary}.
    */
   protected invNumericType = (type: ImplTypeMap) =>
     this.impl.invNumericType(type);
 
   /**
-   *
+   * Bound reducer delegating to {@link NumericRegistry.initMathVariadic}.
    */
   protected mulNumericTypes = (type1: ImplTypeMap, type2: ImplTypeMap) =>
     this.impl.mulNumericTypes(type1, type2);
 
-  /**
-   *
-   */
   readonly #storage: Storage<NumNumericValue, ImplNumericValueSlots>;
 
   /**
+   * The {@link NumericRegistry} constructor initializes the registry segment
+   * with the provided implementation facade and slot storage options.
    *
+   * @param impl - The implementation instance to bind.
+   *
+   * @param opts - Configuration options providing `Storage`.
    */
   public constructor(impl: RegistryImpl, opts: RegistryOpts) {
     super(impl);
@@ -78,21 +83,21 @@ export class NumericRegistry
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathClampInternalSlots}
    */
   public getMathClampInternalSlots(value: NumMathClamp): ImplMathClampSlots {
     return this.getInternalSlots(value);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathUnaryInternalSlots}
    */
   public getMathUnaryInternalSlots(value: NumMathUnary): ImplMathUnarySlots {
     return this.getInternalSlots(value);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getMathVariadicInternalSlots}
    */
   public getMathVariadicInternalSlots(
     value: NumMathVariadic,
@@ -101,7 +106,7 @@ export class NumericRegistry
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getNumericValueInternalSlots}
    */
   public getNumericValueInternalSlots(
     value: NumNumericValue,
@@ -110,14 +115,14 @@ export class NumericRegistry
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.getUnitValueInternalSlots}
    */
   public getUnitValueInternalSlots(value: NumUnitValue): ImplUnitValueSlots {
     return this.getInternalSlots(value);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathClamp}
    */
   public initMathClamp(
     $this: NumMathClamp,
@@ -139,35 +144,35 @@ export class NumericRegistry
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathInvert}
    */
   public initMathInvert($this: NumMathInvert, arg: NumNumberish): void {
     this.initMathUnary($this, arg, this.invNumericType);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathMax}
    */
   public initMathMax($this: NumMathMax, args: readonly NumNumberish[]): void {
     this.initMathVariadic($this, args, this.addNumericTypes);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathMin}
    */
   public initMathMin($this: NumMathMin, args: readonly NumNumberish[]): void {
     this.initMathVariadic($this, args, this.addNumericTypes);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathNegate}
    */
   public initMathNegate($this: NumMathNegate, arg: NumNumberish): void {
     this.initMathUnary($this, arg);
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathProduct}
    */
   public initMathProduct(
     $this: NumMathProduct,
@@ -177,14 +182,16 @@ export class NumericRegistry
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initMathSum}
    */
   public initMathSum($this: MathSum, args: readonly NumNumberish[]): void {
     this.initMathVariadic($this, args, this.addNumericTypes);
   }
 
   /**
-   *
+   * The {@link NumericRegistry.initMathUnary} method rectifies `arg`, computes
+   * its resulting type via `typeReducer`, and registers the internal slots of
+   * `$this`.
    */
   public initMathUnary(
     $this: NumMathUnary,
@@ -201,7 +208,9 @@ export class NumericRegistry
   }
 
   /**
-   *
+   * The {@link NumericRegistry.initMathVariadic} method validates that `args`
+   * is non-empty, rectifies each operand, reduces their types via
+   * `typeReducer`, and registers the internal slots of `$this`.
    */
   public initMathVariadic(
     $this: NumMathVariadic,
@@ -228,6 +237,9 @@ export class NumericRegistry
     this.setInternalSlots($this, { type, values: Object.freeze(values) });
   }
 
+  /**
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.initUnitValue}
+   */
   public initUnitValue(
     $this: NumUnitValue,
     value: number,
@@ -244,6 +256,9 @@ export class NumericRegistry
     });
   }
 
+  /**
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.rectifyNumberish}
+   */
   public rectifyNumberish(
     num: NumNumberish,
     unit: string = UNIT.Number,
@@ -257,6 +272,9 @@ export class NumericRegistry
       : never(error("Invalid implementation", ReferenceError));
   }
 
+  /**
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.setUnitValueInternalValue}
+   */
   public setUnitValueInternalValue($this: NumUnitValue, value: number): void {
     this.getInternalSlots($this).value = toDouble(value);
   }

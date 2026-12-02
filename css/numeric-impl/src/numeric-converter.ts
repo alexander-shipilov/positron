@@ -45,6 +45,14 @@ export class NumericConverter
 {
   protected readonly UnitMap: UnitMapClass;
 
+  /**
+   * The {@link NumericConverter} constructor initializes the converter segment
+   * with the provided implementation facade and options.
+   *
+   * @param impl - The implementation instance to bind.
+   *
+   * @param opts - Configuration options providing `UnitMap`.
+   */
   public constructor(impl: ConverterImpl, opts: ConverterOpts) {
     super(impl);
 
@@ -52,7 +60,7 @@ export class NumericConverter
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.createSumValue}
    */
   public createSumValue($this: NumNumericValue): ImplSumValue {
     const { impl } = this;
@@ -80,7 +88,7 @@ export class NumericConverter
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.toMathSum}
    */
   public toMathSum($this: NumNumericValue, ...units: string[]): NumMathSum {
     const { CSSMathSum } = this.impl;
@@ -100,7 +108,7 @@ export class NumericConverter
   }
 
   /**
-   *
+   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.toUnitValue}
    */
   public toUnitValue($this: NumNumericValue, unit: string): NumUnitValue {
     const targetUnit = this.parseNumericUnit(unit);
@@ -114,14 +122,15 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.collectMathSumValues} method accumulates
-   * `values` into `CssUnitValue` instances matching `targetUnits`.
+   * `values` into {@link @positron/css-numeric-types#UnitValue} instances
+   * matching `targetUnits`.
    *
    * @param values - The materialized canonical unit values from `$this`.
    *
    * @param targetUnits - The ordered list of requested target units.
    *
-   * @returns An array of `CssUnitValue` objects corresponding to
-   * `targetUnits`.
+   * @returns An array of {@link @positron/css-numeric-types#UnitValue} objects
+   * corresponding to `targetUnits`.
    *
    * @throws `TypeError` If any term in `values` is incompatible with all
    * `targetUnits`.
@@ -164,14 +173,15 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.convertUnitValue} method converts a single
-   * `CssUnitValue` into `targetUnit`.
+   * {@link @positron/css-numeric-types#UnitValue} into `targetUnit`.
    *
-   * @param item - The source `CssUnitValue`.
+   * @param item - The source {@link @positron/css-numeric-types#UnitValue}.
    *
    * @param targetUnit - The target
-   * {@link @positron/css-numeric-impl-types#NumUnit}.
+   * {@link @positron/css-numeric-types#Unit}.
    *
-   * @returns A new `CssUnitValue` expressed in `targetUnit`.
+   * @returns A new {@link @positron/css-numeric-types#UnitValue} expressed in
+   * `targetUnit`.
    *
    * @throws `TypeError` If `item` cannot be converted to `targetUnit`.
    */
@@ -199,20 +209,21 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueFromMathClamp} method converts a
-   * {@link @positron/css-numeric#CssMathClamp} node into a
-   * {@link @positron/css-numeric-impl-types#NumericSum} by evaluating
+   * {@link @positron/css-numeric-types#MathClamp} node into a
+   * {@link @positron/css-numeric-impl-types#SumValue} by evaluating
    * `max(lower, min(value, upper))`.
    *
    * @remarks
    * CSS Typed OM Level 1 does not define a `CSSMathClamp` branch in
    * {@link https://w3.org}.
+   *
    * Per CSS Values 4 (`clamp(min, val, max) = max(min, min(val, max))`), all
    * three operands must resolve to single-item sum values with identical
    * unit maps.
    *
    * @param $this - The clamp expression to convert.
    *
-   * @returns A single-item {@link @positron/css-numeric-impl-types#NumericSum}.
+   * @returns A single-item {@link @positron/css-numeric-impl-types#SumValue}.
    *
    * @throws `TypeError` If any operand cannot resolve to a single sum item or
    * if the operands have incompatible unit maps.
@@ -241,14 +252,15 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueFromMathInvert} method creates a
-   * sum value from a `CssMathInvert` expression.
+   * sum value from a {@link @positron/css-numeric-types#MathInvert} expression.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The invert expression to convert.
    *
-   * @returns A {@link @positron/css-numeric-impl-types#NumericSum} with
+   * @returns A {@link @positron/css-numeric-impl-types#SumValue} with
    * inverted value and negated unit powers.
    *
    * @throws `TypeError` If the inner sum value has more than one term.
@@ -274,17 +286,19 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueFromMathMaxMin} method creates a
-   * sum value from a `CssMathMax` or `CssMathMin` expressions.
+   * sum value from a {@link @positron/css-numeric-types#MathMax} or
+   * {@link @positron/css-numeric-types#MathMin} expressions.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The `max()` or `min()` expression to convert.
    *
    * @param maxmin - The max/min function: `Math.max()` or `Math.min()`
    *
-   * @returns A {@link @positron/css-numeric-impl-types#NumericSum} containing
-   * the maximum / minimum single-term entry.
+   * @returns A {@link @positron/css-numeric-impl-types#SumValue}
+   * containing the maximum / minimum single-term entry.
    *
    * @throws `TypeError` If operands have multiple terms or mismatched unit
    * maps.
@@ -309,14 +323,15 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueFromMathNegate} method creates a
-   * sum value from a `CssMathNegate` expression.
+   * sum value from a {@link @positron/css-numeric-types#MathNegate} expression.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The negate expression to convert.
    *
-   * @returns A {@link @positron/css-numeric-impl-types#NumericSum} with
+   * @returns A {@link @positron/css-numeric-impl-types#SumValue} with
    * negated item values.
    */
   protected createSumValueFromMathNegate($this: NumMathNegate): ImplSumValue {
@@ -330,15 +345,17 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueFromMathProduct} method creates
-   * a sum value from a `CssMathProduct` expression.
+   * a sum value from a {@link @positron/css-numeric-types#MathProduct}
+   * expression.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The product expression to convert.
    *
-   * @returns A {@link @positron/css-numeric-impl-types#NumericSum} expanded
-   * across all product operands.
+   * @returns A {@link @positron/css-numeric-impl-types#SumValue}
+   * expanded across all product operands.
    */
   protected createSumValueFromMathProduct($this: NumMathProduct): ImplSumValue {
     const { values } = this.impl.getMathVariadicInternalSlots($this);
@@ -369,15 +386,16 @@ export class NumericConverter
   /**
    * The {@link NumericConverter.createSumValueFromMathSum} method creates a
    * sum
-   * value from a `CssMathSum` expression.
+   * value from a {@link @positron/css-numeric-types#MathSum} expression.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The sum expression to convert.
    *
-   * @returns A {@link @positron/css-numeric-impl-types#NumericSum} with like
-   * unit maps combined.
+   * @returns A {@link @positron/css-numeric-impl-types#SumValue} with
+   * like unit maps combined.
    *
    * @throws `TypeError` If the combined terms do not form a valid numeric
    * type.
@@ -418,15 +436,16 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueFromUnitValue} method creates a
-   * sum value from a `CssUnitValue` object.
+   * sum value from a {@link @positron/css-numeric-types#UnitValue} object.
    *
    * @remarks
-   * See https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-sum-value}
    *
    * @param $this - The unit value to convert.
    *
    * @returns A single-element
-   * {@link @positron/css-numeric-impl-types#NumericSum} normalized to its
+   * {@link @positron/css-numeric-impl-types#SumValue} normalized to its
    * canonical unit when compatible.
    */
   protected createSumValueFromUnitValue($this: NumUnitValue): ImplSumValue {
@@ -444,12 +463,12 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createSumValueItem} method converts `$this`
-   * into a {@link @positron/css-numeric-impl-types#NumericSum} and asserts
+   * into a {@link @positron/css-numeric-impl-types#SumValue} and asserts
    * that it contains a single item.
    *
    * @param $this - The numeric value to convert.
    *
-   * @returns The sole {@link @positron/css-numeric-link#ImplSumValueEntry}.
+   * @returns The sole {@link @positron/css-numeric-impl-types#SumValueEntry}.
    *
    * @throws `TypeError` If the resulting sum contains more than one item.
    */
@@ -463,7 +482,8 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createUnitValueFromPair} method creates a
-   * `CssUnitValue` from a numeric value and unit tuple.
+   * {@link @positron/css-numeric-types#UnitValue} from a numeric value and
+   * unit tuple.
    *
    * @remarks
    * See
@@ -471,7 +491,7 @@ export class NumericConverter
    *
    * @param pair - A tuple `[num, unit]` specifying value and unit identifier.
    *
-   * @returns A new `CssUnitValue` instance.
+   * @returns A new {@link @positron/css-numeric-types#UnitValue} instance.
    */
   protected createUnitValueFromPair(
     pair: [num: number, unit: NumUnit],
@@ -481,16 +501,16 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.createUnitValueFromSumItem} method creates a
-   * `CssUnitValue` from a single
-   * {@link @positron/css-numeric-impl-types#ImplSumValueEntry} .
+   * {@link @positron/css-numeric-types#UnitValue} from a single
+   * {@link @positron/css-numeric-impl-types#SumValueEntry} .
    *
    * @remarks
-   * See
-   * https://www.w3.org/TR/css-typed-om-1/#create-a-cssunitvalue-from-a-sum-value-item.
+   *
+   * {@link https://www.w3.org/TR/css-typed-om-1/#create-a-cssunitvalue-from-a-sum-value-item}
    *
    * @param item - The sum item to materialize as a unit value.
    *
-   * @returns A new `CssUnitValue` instance.
+   * @returns A new {@link @positron/css-numeric-types#UnitValue} instance.
    *
    * @throws `TypeError` If `item.units` has more than one entry or an
    * exponent other than `1`.
@@ -516,7 +536,7 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.getMaxMinSumItem} method selects the
-   * winning {@link @positron/css-numeric-impl-types#ImplSumValueEntry} using
+   * winning {@link @positron/css-numeric-impl-types#SumValueEntry} using
    * `maxmin`, propagating `NaN` when present.
    *
    * @param item1 - The candidate sum item.
@@ -526,7 +546,7 @@ export class NumericConverter
    * @param maxmin - The comparison function (`Math.max` or `Math.min`).
    *
    * @returns The selected
-   * {@link @positron/css-numeric-impl-types#ImplSumValueEntry}.
+   * {@link @positron/css-numeric-impl-types#SumValueEntry}.
    */
   protected getMaxMinSumItem(
     item1: ImplSumValueEntry,
@@ -542,11 +562,11 @@ export class NumericConverter
 
   /**
    * The {@link NumericConverter.parseNumericUnit} method normalizes a unit
-   * string into a {@link @positron/css-numeric-impl-types#NumUnit}.
+   * string into a {@link @positron/css-numeric-types#Unit}.
    *
    * @param unitLike - The raw unit identifier or `"%"`.
    *
-   * @returns The normalized {@link @positron/css-numeric-impl-types#NumUnit}.
+   * @returns The normalized {@link @positron/css-numeric-types#Unit}.
    *
    * @throws `SyntaxError` If `unitLike` is not a valid unit identifier.
    */
