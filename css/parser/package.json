@@ -31,7 +31,8 @@
     "test": "heft test --clean"
   },
   "dependencies": {
-    "@positron/utils": "workspace:*"
+    "@positron/utils": "workspace:*",
+    "@positron/stream": "workspace:*"
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",

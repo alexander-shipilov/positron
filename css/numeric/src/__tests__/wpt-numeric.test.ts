@@ -1,5 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
+import type { UnitValue } from "@positron/css-numeric-types";
+
 import {
   CSS,
   CSSMathClamp,
@@ -206,8 +208,8 @@ describe("WPT css-typed-om/stylevalue-subclasses/numeric-objects", () => {
       const sum = expr.toSum("cm", "em", "px");
 
       expect(sum.values.length).toBe(3);
-      expect((sum.values[0] as CSSUnitValue).unit).toBe("cm");
-      expect((sum.values[0] as CSSUnitValue).value).toBeCloseTo(5.08, 6);
+      expect((sum.values[0] as UnitValue).unit).toBe("cm");
+      expect((sum.values[0] as UnitValue).value).toBeCloseTo(5.08, 6);
       assertStyleValueEquals(sum.values[1], CSS.em(3));
       assertStyleValueEquals(sum.values[2], CSS.px(0));
     });
