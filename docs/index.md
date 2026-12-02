@@ -30,6 +30,17 @@ The `@positron/api-documenter` package provides a plugin-friendly architecture f
 </td></tr>
 <tr><td>
 
+[@positron/api-documenter-docusaurus-plugin](./api-documenter-docusaurus-plugin.md)
+
+
+</td><td>
+
+The `@positron/docusaurus-api-documenter-plugin` package provides a Docusaurus Markdown formatter, sidebar builder, and `@microsoft/api-documenter` plugin manifest.
+
+
+</td></tr>
+<tr><td>
+
 [@positron/code-point](./code-point.md)
 
 

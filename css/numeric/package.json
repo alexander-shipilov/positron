@@ -33,7 +33,8 @@
     "test": "heft test --clean"
   },
   "dependencies": {
-    "@positron/css-numeric-impl": "workspace:*"
+    "@positron/css-numeric-impl": "workspace:*",
+    "@positron/css-numeric-types": "workspace:*"
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",

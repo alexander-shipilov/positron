@@ -33,9 +33,9 @@
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",
-    "@microsoft/api-documenter": "~7.30.18",
-    "@microsoft/api-extractor": "~7.59.4",
-    "@microsoft/api-extractor-model": "~7.33.15",
+    "@microsoft/api-documenter": "7.30.18",
+    "@microsoft/api-extractor": "7.60.2",
+    "@microsoft/api-extractor-model": "7.33.15",
     "@positron/heft-lib-rig": "workspace:*",
     "@rushstack/heft": "~1.3.3",
     "eslint": "^10.13.0",

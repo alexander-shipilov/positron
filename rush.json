@@ -484,10 +484,10 @@
       "packageName": "@positron/css-types",
       "projectFolder": "css/types",
     },
-//    {
-//      "packageName": "@positron/css-parser",
-//      "projectFolder": "css/css-parser",
-//    },
+    {
+      "packageName": "@positron/css-parser",
+      "projectFolder": "css/parser",
+    },
     /** misc */
 	/*
     {
@@ -536,6 +536,11 @@
     {
       "packageName": "@positron/docs-website",
       "projectFolder": "web/docs",
+      "shouldPublish": false
+    },
+    {
+      "packageName": "@positron/api-documenter-docusaurus-plugin",
+      "projectFolder": "web/api-documenter-docusaurus-plugin",
       "shouldPublish": false
     }
   ],

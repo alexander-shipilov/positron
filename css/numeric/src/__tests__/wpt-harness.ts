@@ -65,9 +65,7 @@ export const WPT_UNIT_GROUPS: Readonly<Record<string, readonly string[]>> = {
   ],
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 export const WPT_ALL_UNITS: readonly string[] =
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call,@typescript-eslint/no-unsafe-member-access
   Object.values(WPT_UNIT_GROUPS).flat();
 
 // eslint-disable-next-line complexity
