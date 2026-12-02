@@ -35,6 +35,8 @@ metadata and MUST be excluded from linting and formatting checks:
 - `coverage`
 
 - `dist`
+ 
+- `docs`
 
 - `logs`
 
@@ -142,10 +144,10 @@ following standard header:
 
   - `"module": "./dist/esm/index.js"`
 
-  - `"types": "./dist/dts/index.d.ts"`
+  - `"types": "./dist/index.d.ts"`
 
 - `exports` MUST encapsulate package internals by exposing only `"."` with
-  explicit `import`, `node`, `require`, and `types` conditions (unless
+  explicit `types` (first), `import`, `node`, and `require` conditions (unless
   additional subpaths are explicitly part of the public contract).
 
 ### Standard Scripts
