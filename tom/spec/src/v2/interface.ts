@@ -1,4 +1,4 @@
-import type { Any, IsIndexerKey, KeyOf } from "@positron/lang";
+import type { Any, IsIndexerKey, KeyOf } from "@positron/utils";
 
 import type { Callable } from "../callable";
 import type { Identifier } from "../identifier";

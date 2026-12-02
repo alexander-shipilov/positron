@@ -1,4 +1,4 @@
-import type { Any } from "@positron/lang";
+import type { Any } from "@positron/utils";
 
 export type Instantiable<
   TArgs extends Any[] = Any[],

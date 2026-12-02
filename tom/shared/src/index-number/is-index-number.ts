@@ -1,4 +1,4 @@
-import { isIntegerNumber, MAX_LENGTH } from "@positron/lang";
+import { isIntegerNumber, MAX_LENGTH } from "@positron/utils";
 
 import type { IndexNumber } from "./index-number";
 

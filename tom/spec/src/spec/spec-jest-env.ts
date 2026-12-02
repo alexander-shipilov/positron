@@ -1,6 +1,6 @@
 import type { describe, expect, it } from "@jest/globals";
 
-import type { Nominal } from "@positron/lang";
+import type { Nominal } from "@positron/utils";
 
 import type { Identifier } from "../identifier";
 import type { OptionalParamToken, RestParamToken } from "../param";
@@ -16,9 +16,9 @@ declare function param<TName extends string>(
 ): TName extends OptionalParamToken<string> & RestParamToken<string>
   ? Invalid<TName>
   : TName extends OptionalParamToken<string>
-    ? OptionalParamToken<Identifier>
+    ? OptionalParamToken
     : TName extends RestParamToken<string>
-      ? RestParamToken<Identifier>
+      ? RestParamToken
       : Identifier;
 
 type Args<TFunc extends SpecFunction> = Params<Parameters<TFunc>>;
@@ -37,12 +37,12 @@ type Params<TParams extends readonly unknown[]> = TParams extends readonly []
     ? [Identifier, ...Params<Rest>]
     : TParams extends readonly [(infer First)?, ...infer Rest]
       ? Rest extends readonly []
-        ? [OptionalParamToken<Identifier>]
+        ? [OptionalParamToken]
         : Rest[number] extends First
           ? First extends Rest[number]
-            ? [...OptionalParamToken<Identifier>[], RestParamToken<Identifier>]
-            : [OptionalParamToken<Identifier>, ...Params<Rest>]
-          : [OptionalParamToken<Identifier>, ...Params<Rest>]
+            ? [...OptionalParamToken[], RestParamToken]
+            : [OptionalParamToken, ...Params<Rest>]
+          : [OptionalParamToken, ...Params<Rest>]
       : never;
 
 const a1: Args<(foo: number) => void> = [];
@@ -54,11 +54,11 @@ const a5: Args<(...ted: number[]) => void> = [];
 func<(foo: number) => void>(param("foo"));
 func<(foo: number, ...bar: number[]) => void>(param("foo"), param("...bar"));
 
-func<((foo: number) => void) | ((foo: number, bar?: string) => void)>(
+func<((foo: number, bar?: string) => void) | ((foo: number) => void)>(
   param("foo"),
 );
 
-func<((foo: number) => void) | ((foo: number, bar?: string) => void)>(
+func<((foo: number, bar?: string) => void) | ((foo: number) => void)>(
   param("foo"),
   param("bar?"),
 );

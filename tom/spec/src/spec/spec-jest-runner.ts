@@ -1,4 +1,4 @@
-import { getOwnKeys } from "@positron/lang";
+import { getOwnKeys } from "@positron/utils";
 
 import type { SpecJestEnv } from "./spec-jest-env";
 import type { SpecMetaKey } from "./spec-meta-key";

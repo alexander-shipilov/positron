@@ -1,4 +1,4 @@
-import type { TypeGuard } from "@positron/lang";
+import type { TypeGuard } from "@positron/utils";
 
 import type { TomEntryTest } from "./tom-entry-test";
 

@@ -1,4 +1,4 @@
-import { getOwnNamedKeys } from "@positron/lang";
+import { getOwnNamedKeys } from "@positron/utils";
 
 import type { OmitPrefixed } from "./omit-prefixed";
 import type { PickPrefixed } from "./pick-prefixed";
@@ -11,6 +11,8 @@ import { isPrefixedKey } from "./is-prefixed-key";
  *
  * @example
  * ```ts
+ *  import type { extractPrefixed } from "@positron/prefixed";
+ *
  *  const props = { foo: 1, "ted-bar": 2 }
  *
  *  console.log(extractPrefixed('ted', props))
@@ -21,15 +23,16 @@ import { isPrefixedKey } from "./is-prefixed-key";
  * ```
  *
  * @param prefix - The prefix.
+ *
  * @param target - The object to extract the properties prefixed by the
- *   `prefix` from.
+ * `prefix` from.
  *
  * @returns A tuple consisting of:
  *
- *  - properties of the given `target`, excluding properties that have the
+ *   - properties of the given `target`, excluding properties that have the
  *    specified `prefix`;
  *
- *  - properties of the given `target` that originally had the specified
+ *   - properties of the given `target` that originally had the specified
  *    `prefix`, but from which that prefix has been removed.
  *
  * @public

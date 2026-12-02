@@ -11,10 +11,15 @@
 - Every top-level entity with a contract MUST have a multi-line TSDoc block
   containing either `@public` or `@internal`.
 
+- For overloaded top-level functions, each overload signature MUST have its
+  own complete TSDoc block ending with its release tag; the implementation
+  signature MUST NOT carry a TSDoc block.
+
 - Single-line doc comments (`/** @internal */`) are strictly prohibited.
 
-- Class and interface members MUST NOT carry `@public`, `@protected`, or
-  `@private` tags (TypeScript access modifiers MUST be used instead).
+- Class and interface members (including overloaded methods) MUST NOT carry
+  `@public`, `@protected`, or `@private` tags (TypeScript access modifiers
+  MUST be used instead).
 
 - Only standard `@microsoft/tsdoc` tags are permitted. Legacy JSDoc tags
   (such as `@property`, `@typedef`, `@callback`, `@template`, `@type`,
@@ -52,7 +57,8 @@
 
 ## 3. Summary Opening Line
 
-Every TSDoc block MUST open with a standardized summary sentence:
+Every TSDoc block (except pure `{@inheritDoc ...}` blocks) MUST open with a
+standardized summary sentence:
 
 `The {@link <full-name>} <modifier*> <type> represents / returns / ...`
 
@@ -65,26 +71,38 @@ Where:
   `constructor`.
 
 - `<modifier*>` is zero or more modifiers matching the declaration order in
-  code (enforced by `@positron/eslint-config`):
+  code:
 
   - `abstract` — for an `abstract class`.
 
   - `async` — for an `async` `function` or `method`.
 
-  - `override` — for an overridden `method` or `property` (`override`).
-
   - `read-only` — for a `const` `variable` or a `readonly` `property` /
     `index property`.
 
   - `type-guard` — for a `function` or `method` whose return type is a type
-    predicate (`x is T` or `asserts x is T`).
+    predicate (`x is T`).
 
-Example:
+  - `assertion` — for a `function` or `method` whose return type is an
+    assertion predicate (`asserts x` or `asserts x is T`).
+
+- Overridden members that alter or extend base behavior MUST NOT use an
+  `override` modifier noun phrase; instead, they MUST state the override
+  explicitly in the verb phrase (e.g., ``The {@link Sub.bar} method overrides
+  {@link Base.bar} by ...``). Members that preserve the base contract unchanged
+  MUST use `{@inheritDoc Base.bar}`.
+
+Examples:
 
 ```ts
 /**
- * The {@link CssMathSum.values} read-only property returns the list of
+ * The {@link MathSum.values} read-only property returns the list of
  * operands.
+ */
+
+/**
+ * The {@link assertPositive} assertion function verifies that `value` is
+ * greater than zero.
  */
 ```
 
@@ -122,14 +140,16 @@ Tags within a TSDoc block MUST appear in the following order:
 - Parameter names MUST be enclosed in backticks: `` `count` `` (`{@link count}`
   is prohibited).
 
-- Use `{@link ...}` only when the target entity can be resolved by TSDoc
-  (same-package entities via `{@link Entity}` or documented workspace
-  packages via `{@link @positron/pkg#Entity}` matching the `import` path).
-  Bare `{@link ImportedEntity}` for external imports MUST NOT be used;
-  enclose unresolvable or external symbols in backticks (`` `Entity` ``).
+- Declaration references MUST use `{@link <link-ref>}` conforming strictly to
+  the W3C EBNF grammar defined in `docs-link.ebnf`.
 
-- References to entities within the same package MUST use `{@link <link-ref>}`
-  conforming strictly to the W3C EBNF grammar defined in `docs-link.ebnf`.
+- References to entities in external packages MUST use the full qualified
+  package-path syntax `{@link package/path#Entity.member}` matching the
+  package export path. Bare `{@link ExternalEntity}` for external imports is
+  prohibited.
+
+- Unresolvable or undocumented external symbols MUST be enclosed in backticks
+  (`` `ExternalEntity` ``) instead of `{@link}`.
 
 - Custom link display text using `|` (`{@link Foo | label}`) is prohibited
   because IDEs do not track or refactor aliased links reliably.
@@ -165,7 +185,7 @@ Tags within a TSDoc block MUST appear in the following order:
 - Simple and qualified names: `{@link MyClass}`, `{@link \$helper_1}`,
   `{@link Namespace.Sub.MyClass.method}`.
 
-- Type disambiguation selectors: `{@link (MySymbol:class)}`,
+- TypeMap disambiguation selectors: `{@link (MySymbol:class)}`,
   `{@link (MySymbol:interface)}`, `{@link (MySymbol:enum)}`,
   `{@link (MySymbol:function)}`, `{@link (MySymbol:namespace)}`,
   `{@link (MySymbol:type)}`, `{@link (MySymbol:variable)}`.
@@ -175,7 +195,7 @@ Tags within a TSDoc block MUST appear in the following order:
   `{@link App.(MyNamespace:namespace).(MyClass:class).init}`,
   `{@link (MyClass:class).(overloadedMethod:2)}`, `{@link (overloadedFn:1)}`.
 
-- Cross-package paths (when `tsdocMetadata` resolution is enabled):
+- Cross-package paths:
   `{@link my-package#MyClass}`,
   `{@link @org/my-pkg/utils/helpers#(Parser:class).(parse:1)}`.
 
@@ -226,8 +246,9 @@ by TSDoc or API Extractor:
   The description MUST start with `If`.
 
 - `@inheritDoc`: MUST be used on members implementing an interface or
-  overriding a base class method: `{@inheritDoc Foo.bar}`. When used, it
-  MUST be the sole content of the TSDoc block (no summary or other tags).
+  overriding a base class method unchanged: `{@inheritDoc Foo.bar}`. When
+  used, it MUST be the sole content of the TSDoc block (no summary or other
+  tags).
 
 - `@example`: Optional. Every fenced TypeScript block (```` ```ts ```` or
   ```` ```tsx ````) inside `@example` MUST be a self-contained, runnable ES
@@ -237,9 +258,9 @@ by TSDoc or API Extractor:
     imported at the top of the block (using `import type` for type-only
     imports and separate `import` statements for values).
 
-  - All example code MUST comply with `@positron/eslint-config` (line length
-    limit of 80 characters, import sorting, explicit access modifiers, no
-    undefined globals; unused variables in examples are permitted).
+  - All example code MUST comply with project ESLint rules (line length limit
+    of 80 characters, import sorting, explicit access modifiers, no undefined
+    globals; unused variables in examples are permitted).
 
-  - Output of `console.log(...)` MUST be annotated with `// >> <output>` only
+  - Output of console.log(...) MUST be annotated with // >> <output> only
     when the output is deterministic and obvious.

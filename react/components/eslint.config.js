@@ -1,3 +1,3 @@
-import config from "@positron/heft-rig/profiles/default/eslint.config.react.js";
+import config from "@positron/heft-lib-rig/profiles/default/eslint.config.react.js";
 
 export default config;

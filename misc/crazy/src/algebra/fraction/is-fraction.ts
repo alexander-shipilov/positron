@@ -1,5 +1,5 @@
-import type { TypeGuard } from "@positron/lang";
-import { isArrayOf } from "@positron/lang";
+import type { TypeGuard } from "@positron/utils";
+import { isArrayOf } from "@positron/utils";
 
 import { isVector2 } from "../../utils";
 

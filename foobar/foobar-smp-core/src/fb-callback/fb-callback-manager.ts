@@ -1,4 +1,4 @@
-import type { Optional } from "@positron/lang";
+import type { Optional } from "@positron/utils";
 import { global } from "@positron/foobar-smp/global";
 
 import { Emitter } from "../emitter";

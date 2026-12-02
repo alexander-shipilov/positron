@@ -1,4 +1,4 @@
-import type { Nullish } from "@positron/lang";
+import type { Nullish } from "@positron/utils";
 
 import type { TomCollection } from "./tom-collection";
 import type { TomElement } from "./tom-element";

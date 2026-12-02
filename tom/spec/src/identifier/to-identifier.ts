@@ -1,4 +1,4 @@
-import { assertType, debug, template } from "@positron/lang";
+import { assertType, debug, template } from "@positron/utils";
 
 import type { Identifier } from "./identifier";
 import { isIdentifier } from "./is-identifier";

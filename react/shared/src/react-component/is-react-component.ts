@@ -1,4 +1,4 @@
-import { isFunction } from "@positron/lang";
+import { isFunction } from "@positron/utils";
 
 import type { ReactComponent } from "./react-component";
 

@@ -1,4 +1,4 @@
-import type { NumericLike } from "@positron/lang";
+import type { NumericLike } from "@positron/utils";
 
 import type { IntegralAlgebra } from "../integral-algebra";
 import { Fraction } from "../fraction";

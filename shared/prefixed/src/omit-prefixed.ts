@@ -7,13 +7,16 @@ import type { PrefixedKey } from "./prefixed-key";
  *
  * @example
  * ```ts
- *  type Props = { foo: unknown; "foo-bar": unknown, bar: unknown };
+ *  import type { OmitPrefixed } from "@positron/prefixed";
+ *
+ *  type Props = { bar: unknown, foo: unknown; "foo-bar": unknown };
  *
  *  type PropsWithoutPrefixedByFoo = OmitPrefixed<"foo", Props>;
  *  // { foo: unknown, bar: unknown }
  * ```
  *
  * @typeParam TPrefix - The prefix.
+ *
  * @typeParam TProps - The type to exclude prefixed by `TPrefix` props from.
  *
  * @public

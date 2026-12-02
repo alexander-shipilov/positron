@@ -1,4 +1,4 @@
-import { assertType, debug, template } from "@positron/lang";
+import { assertType, debug, template } from "@positron/utils";
 
 import type { IndexNumber } from "./index-number";
 import { isIndexNumber } from "./is-index-number";

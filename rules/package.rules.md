@@ -64,7 +64,6 @@ following standard header:
 
 # Use negative patterns to bring back the specific things we want to publish.
 !/bin/**
-!/lib/**
 !/dist/**
 
 !CHANGELOG.md
@@ -72,8 +71,8 @@ following standard header:
 
 # Ignore certain patterns that should not get published.
 /dist/*.stats.*
-/lib/**/*.test.js
-/lib/**/*.spec.js
+/dist/**/*.test.js
+/dist/**/*.spec.js
 
 # NOTE: These don't need to be specified, because NPM includes them automatically.
 #
@@ -118,7 +117,7 @@ following standard header:
 
 - **Singleton / Nominal Packages:** Packages providing global unique symbols
   or nominal type tags across dependency trees (e.g.,
-  `@positron/lang-nominal`) MUST start at `1.0.0` and MUST NOT increment
+  `@positron/intrinsic`) MUST start at `1.0.0` and MUST NOT increment
   `MAJOR` (`2.0.0+` is prohibited).
 
 ## 6. `package.json` Specification
@@ -139,14 +138,14 @@ following standard header:
 ### Entry Points and Module Exports
 
 - Library packages built with `@positron/heft-lib-rig` (or
-  `@positron/heft-react-lib-rig`) MUST declare standard dual-package entry
+  `@positron/heft-lib-react-rig`) MUST declare standard dual-package entry
   points:
 
-  - `"main": "./lib/cjs/index.js"`
+  - `"main": "./dist/cjs/index.js"`
 
-  - `"module": "./lib/esm/index.js"`
+  - `"module": "./dist/esm/index.js"`
 
-  - `"types": "./lib/dts/index.d.ts"`
+  - `"types": "./dist/dts/index.d.ts"`
 
 - `exports` MUST encapsulate package internals by exposing only `"."` with
   explicit `import`, `node`, `require`, and `types` conditions (unless

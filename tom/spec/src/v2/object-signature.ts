@@ -1,4 +1,4 @@
-import type { IsAny, IsIndexerKey, KeyOf } from "@positron/lang";
+import type { IsAny, IsIndexerKey, KeyOf } from "@positron/utils";
 
 import type { KeyedSignature } from "./keyed-signature";
 import type { SignatureIndex } from "./signature-index";

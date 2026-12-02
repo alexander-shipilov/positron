@@ -1,4 +1,4 @@
-import { isNumber } from "@positron/lang";
+import { isNumber } from "@positron/utils";
 
 import type { Entity } from "../entity";
 

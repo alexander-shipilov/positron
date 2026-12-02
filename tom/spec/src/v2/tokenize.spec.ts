@@ -1,7 +1,7 @@
 import { describe, it } from "@jest/globals";
 import { expectTypeOf } from "expect-type";
 
-import type { Any, Nullish, Optional } from "@positron/lang";
+import type { Any, Nullish, Optional } from "@positron/utils";
 
 import type { Multiplicity } from "./multiplicity";
 import type { Tokenize } from "./tokenize";

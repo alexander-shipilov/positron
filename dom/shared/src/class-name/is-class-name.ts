@@ -1,4 +1,4 @@
-import { isString } from "@positron/lang";
+import { isString } from "@positron/utils";
 
 import type { ClassName } from "./class-name";
 

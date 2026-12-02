@@ -6,6 +6,13 @@ import ts, { parser as tsParser } from "typescript-eslint";
 export default defineConfig(
   {
     files: ["**/*.{cts,mts,ts,tsx}"],
+    plugins: { tsdoc },
+    rules: {
+      "tsdoc/syntax": "error",
+    },
+  },
+  {
+    files: ["**/*.{cts,mts,ts}"],
     name: "tsdoc/examples/processor",
     plugins: {
       examples: getJsdocProcessorPlugin({
@@ -19,7 +26,7 @@ export default defineConfig(
     processor: "examples/examples",
   },
   {
-    files: ["**/*.tsdoc"],
+    files: ["**/*.{cts,mts,ts}/*.tsdoc"],
     languageOptions: {
       parser: tsParser,
     },
@@ -35,19 +42,20 @@ export default defineConfig(
   jsdoc.configs["flat/recommended-tsdoc"],
   {
     rules: {
+      "jsdoc/check-alignment": "error",
       "jsdoc/check-line-alignment": [
         "error", //
         "never",
         {
           tags: [
-            "param", //
+            "param",
             "privateRemarks",
             "remarks",
             "returns",
             "throws",
             "typeParam",
           ],
-          wrapIndent: "  ",
+          wrapIndent: "",
         },
       ],
       "jsdoc/check-tag-names": [
@@ -96,15 +104,6 @@ export default defineConfig(
           template: "typeParam",
         },
       },
-    },
-  },
-  {
-    files: ["**/*.{cts,mts,ts,tsx}"],
-    plugins: {
-      tsdoc: tsdoc,
-    },
-    rules: {
-      "tsdoc/syntax": "error",
     },
   },
 );

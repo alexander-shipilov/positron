@@ -66,7 +66,7 @@ export abstract class MarkdownFeature extends MarkdownDocumenterFeature {
    * @param featureName - The unique name of the feature.
    *
    * @param featureConfig - The configuration object containing lifecycle
-   *   handlers.
+   * handlers.
    *
    * @returns The plugin feature definition object.
    */
@@ -100,7 +100,7 @@ export abstract class MarkdownFeature extends MarkdownDocumenterFeature {
    * ```
    *
    * @param featureConfig - The configuration object containing lifecycle
-   *   handlers.
+   * handlers.
    *
    * @returns A constructor for the configured feature subclass.
    */
@@ -130,7 +130,7 @@ export abstract class MarkdownFeature extends MarkdownDocumenterFeature {
    * content of the file.
    *
    * @param pageArgs - The event arguments containing the page content and
-   *   output path.
+   * output path.
    */
   public override onBeforeWritePage(
     pageArgs: IMarkdownDocumenterFeatureOnBeforeWritePageArgs,

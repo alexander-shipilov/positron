@@ -5,31 +5,9 @@
 - Tests MUST be written in TypeScript using Jest.
 
 - Test primitives (`describe`, `it`, `expect`, `jest`) MUST be imported from
-  `@jest/globals`.
+  `"@jest/globals"`.
 
-- Compile-time type assertions MUST use `expectTypeOf` from `expect-type`.
-
-## 2. File Organization and Naming
-
-- Every test file MUST correspond to one or more concrete entities, a module,
-  or a package; abstract or orphan test suites are prohibited.
-
-- A test file for a single entity MUST reside in the same directory as the
-  entity file and share its base name.
-
-- A test file covering multiple entities MUST reside in their nearest common
-  ancestor directory.
-
-- A test or specification file covering an entire package or module (or a
-  subset thereof) MUST be named after the package or module and reside in its
-  root directory (`src/` for a package, or the module directory for a module).
-
-- Shared test helpers used by multiple test files MUST be placed in a `-tests/`
-  directory located in their nearest common ancestor directory.
-
-- Test fixtures (`*.fixtures.*`) MUST be placed in a `-fixtures/` directory
-  located in the nearest common ancestor directory of the tests that consume
-  them.
+- Compile-time type assertions MUST use `expectTypeOf` from `"expect-type"`.
 
 ## 3. Test Categories
 
@@ -42,14 +20,42 @@ Tests are divided into two categories:
 - **Unit / Regression Tests (`*.test.ts`):** Verify specific edge cases and
   bug fixes.
 
-- Every `it(...)` description SHOULD begin with the word `"should"`.
+## 2. File Organization and Naming
+
+- Every test file MUST correspond to one or more concrete entities, a module,
+  or a package; abstract or orphan test suites are prohibited.
+
+- A specification file (`*.spec.ts`) for a single entity MUST reside in the
+  same directory as the entity file and share its base name.
+
+- A specification file covering multiple entities MUST reside in their nearest
+  common ancestor directory.
+
+- A specification or test file covering an entire package or module (or a
+  subset thereof) MUST be named after the package or module and reside in its
+  root directory (`src/` for a package, or the module directory for a module).
+
+- Every specification `it(...)` description SHOULD begin with the word
+  `"should"`.
+
+- Regression / bug test files (`*.test.ts`) MUST NOT pollute source
+  directories; they MUST be placed in a `__tests__/` directory located in the
+  nearest ancestor directory of the target entity (or the nearest common
+  ancestor directory if multiple entities are covered).
+
+- Shared test helpers used by multiple test files MUST be placed in a
+  `__tests__/` directory located in their nearest common ancestor directory.
+
+- Test fixtures (`*.fixtures.*`) MUST be placed in a `__fixtures__/` directory
+  located in the nearest common ancestor directory of the tests that consume
+  them.
 
 ## 4. Specification Format
 
 ### Function Specification
 
 ```ts
-describe(`function <name>(<params>)`, () => {
+describe("function <name><TParams>?(<params>)", () => {
   it("should return / throw / do something if <predicate>", () => {
     // ...
   });
@@ -59,33 +65,99 @@ describe(`function <name>(<params>)`, () => {
 ### Class Specification
 
 ```ts
-describe(`class <Name>`, () => {
-  describe(`new(<params>)`, () => {
-    it("should create / throw ... if <predicate>", () => {
-      // ...
-    });
-  });
-
-  describe(`.<property>`, () => {
+describe("class <Name><TParams>?", () => {
+  describe("::<staticProperty>", () => {
     it("should be ... if <predicate>", () => {
       // ...
     });
   });
 
-  describe(`#<staticMethod>(<params>)`, () => {
+  describe("::<staticMethod><TParams>?(<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
   });
 
-  describe(`.<instanceMethod>(<params>)`, () => {
+  describe("new(<params>)", () => {
+    it("should create / throw ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe("(<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
   });
 
-  describe(`[Symbol.iterator](<params>)`, () => {
+  describe(".[...<indexKey>]", () => {
+    it("should be ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe(".<property>", () => {
+    it("should be ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe(".<instanceMethod><TParams>?(<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe(".[Symbol.iterator](<params>)", () => {
+    it("should return / throw ... if <predicate>", () => {
+      // ...
+    });
+  });
+});
+```
+
+### Interface Specification
+
+```ts
+describe("interface <Name><TParams>?", () => {
+  describe("new(<params>)", () => {
+    it("should construct ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe("(<params>)", () => {
+    it("should return / throw ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe(".[...<indexKey>]", () => {
+    it("should be ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe(".<property>", () => {
+    it("should be ... if <predicate>", () => {
+      // ...
+    });
+  });
+
+  describe(".<method><TParams>?(<params>)", () => {
+    it("should return / throw ... if <predicate>", () => {
+      // ...
+    });
+  });
+});
+```
+
+### Enum Specification
+
+```ts
+describe("enum <Name>", () => {
+  describe(".<Member>", () => {
+    it("should equal <value>", () => {
       // ...
     });
   });
@@ -95,45 +167,52 @@ describe(`class <Name>`, () => {
 ### Constant or Variable Specification
 
 ```ts
-describe(`constant <NAME>`, () => {
+describe("constant <NAME>", () => {
+  it("should be / contain ...", () => {
+    // ...
+  });
+});
+
+describe("variable <name>", () => {
   it("should be / contain ...", () => {
     // ...
   });
 });
 ```
 
-### Type Specification
+### TypeMap Specification
 
 ```ts
-describe(`type <Name>`, () => {
-  it("should be / construct ...", () => {
-    // ...
-  });
-});
-
-describe(`type <Name><TParams>`, () => {
+describe("type <Name><TParams>?", () => {
   it("should be / construct ...", () => {
     // ...
   });
 });
 ```
 
-### Signature Notation
+### Signature & Ordering Notation
 
 - `<params>`: comma-separated list of parameters (`a, b?, ...rest`).
 
-- `<TParams>`: comma-separated list of generic type parameters enclosed in
-  `<...>` with the same syntax as `<params>`, except that rest parameters
-  are omitted (e.g., `type Foo<T, U?>`).
+- `<TParams>?`: optional generic parameter list enclosed in `<...>` with the
+  same syntax as `<params>`, except rest parameters are omitted (e.g.,
+  `<T, U?>`).
 
 - Required parameter: `<name>`; optional parameter: `<name>?`; rest
   parameter: `...<name>`.
 
-- Static member prefix: `#<name>`; instance member prefix: `.<name>`;
-  computed or symbol key: `[<symbol>](<params>)` (without a leading dot).
+- Static member prefix: `::<name>`; instance member prefix: `.<name>`;
+  optional member suffix: `?` (e.g., `.prop?`, `.method?()`, `::prop?`);
+  index signature: `.[...<key>]` / `::[...<key>]`; computed or symbol key:
+  `.[<symbol>]` / `::[<symbol>]`.
 
-- `<predicate>`: concise condition using backticks for parameter names and
-  literals (e.g., ``"`count` is equal to `0`"``, ``"`count` is omitted"``).
+- Member sub-blocks MUST follow this order: entity-level assertions -> static
+  properties -> static methods -> `new(...)` -> `(...)` -> index signatures ->
+  instance properties -> instance methods.
+
+- `<predicate>`: concise condition using backticks for parameter names,
+  external types, code snippets, and literals (e.g., ``"`count` is equal to
+  `0`"``, ``"`count` is omitted"``).
 
 ## 5. Regression / Bug Test Format (`*.test.ts`)
 
@@ -147,7 +226,7 @@ describe(`type <Name><TParams>`, () => {
   the format `[ID]: short problem description`.
 
 ```ts
-describe(`function <name>(<params>)`, () => {
+describe("function <name>(<params>)", () => {
   describe("[ISSUE-42]: handle negative zero input", () => {
     it("should return `0` when `-0` is passed", () => {
       // ...
@@ -159,13 +238,14 @@ describe(`function <name>(<params>)`, () => {
 ## 6. Long Description Formatting
 
 Long test descriptions MAY be wrapped across multiple lines using escaped
-newlines in string literals (without string concatenation) or template helpers:
+newlines in string literals (without string concatenation) or template
+literals, aligned to the first character after the opening quote:
 
 ```ts
 describe("Long suite description wrapped \
           across lines", () => {
-  it("should behave as expected when \
-      condition holds", () => {
+  it(`should behave as expected when
+      condition holds`, () => {
     // ...
   });
 });

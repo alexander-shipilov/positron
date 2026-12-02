@@ -1,10 +1,19 @@
 {
   "extends": "@rushstack/heft-jest-plugin/includes/jest-shared.config.json",
   "collectCoverage": false,
+  "collectCoverageFrom": [
+    "dist/cjs/**/*.{cjs,js}",
+    "!dist/cjs/**/*.test.{cjs,js}",
+    "!dist/cjs/**/*.spec.{cjs,js}",
+    "!dist/cjs/**/__tests__/**",
+    "!dist/cjs/**/__fixtures__/**",
+    "!dist/cjs/**/__mocks__/**"
+  ],
   "coverageDirectory": "<rootDir>/coverage",
   "coverageReporters": ["clover", "json", "lcov", "text"],
-  "rootDir": "<rootDir>/lib/cjs",
+  "roots": ["<rootDir>/dist/cjs"],
   "testMatch": [
-    "<rootDir>/lib/cjs/**/*.{spec,test}.{cjs,js}"
-  ]
+    "<rootDir>/dist/cjs/**/*.{spec,test}.{cjs,js}"
+  ],
+  "testRunner": "@positron/heft-lib-rig/profiles/default/jest.runner.cjs"
 }

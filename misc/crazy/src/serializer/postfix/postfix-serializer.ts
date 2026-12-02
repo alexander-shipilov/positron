@@ -1,4 +1,4 @@
-import { assert, assertType, isNonOptional } from "@positron/lang";
+import { assert, assertType, isNonOptional } from "@positron/utils";
 
 import type { Entity } from "../../entity";
 import type { Serializer } from "../serializer";

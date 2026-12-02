@@ -7,11 +7,14 @@ import type { PrefixSeparator } from "./prefix-separator";
  *
  * @example
  * ```ts
+ *  import type { PrefixedKey } from "@positron/prefixed";
+ *
  *  type BarKey = PrefixedKey<"bar", "foo">
  *  // "bar-foo"
  * ```
  *
  * @typeParam TPrefix - The prefix.
+ *
  * @typeParam TKey - The key to add prefix.
  *
  * @public

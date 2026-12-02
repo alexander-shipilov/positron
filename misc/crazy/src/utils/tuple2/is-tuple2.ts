@@ -1,4 +1,4 @@
-import { isArray } from "@positron/lang";
+import { isArray } from "@positron/utils";
 
 import type { Tuple2 } from "./tuple2";
 

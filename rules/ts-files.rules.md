@@ -5,12 +5,20 @@
 - Each source file in `src/` MUST contain at most one exported entity
   (`export`).
 
-- **Exception:** A single file MAY export multiple entities that share the
-  exact same base name across different declaration spaces (value space and
-  type space).
+- **Exceptions:**
 
-  - *Example:* `export type Foo` and `export const FOO` (or
-    `export const Foo`) MAY coexist in `foo.ts`.
+  - The root package entry point `src/index.ts` re-exports all public and
+    cross-package internal entities.
+
+  - A single file MAY export multiple entities that share the exact same base
+    name across different declaration spaces (value space and type space),
+    such as `export type Foo` and `export const FOO` in `foo.ts`.
+
+  - Overloaded function declarations (`export function parse(...)`) MAY share
+    a single file.
+
+  - Test and fixture files inside `__tests__/` and `__fixtures__/` MAY export
+    multiple helpers or fixtures.
 
 - A file MAY contain any number of non-exported (local) entities.
 
@@ -55,10 +63,9 @@ File names MUST be derived from the primary exported entity name in
 - All internal imports across source and test files MUST specify the direct
   relative path to the target file rather than a directory path:
 
-  - *Incorrect:* `import { LookaheadStreamObject } from "../stream";`
+  - *Incorrect:* `import { StreamObject } from "../stream";`
 
-  - *Correct:*
-    `import { LookaheadStreamObject } from "../stream/lookahead-stream-object";`
+  - *Correct:* `import { StreamObject } from "../stream/stream-object";`
 
 ## 4. Root `src/index.ts` Generation Rules
 

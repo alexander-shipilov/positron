@@ -1,0 +1,15 @@
+export type {
+  MathClampSlots as ImplMathClampSlots,
+  MathUnarySlots as ImplMathUnarySlots,
+  MathVariadicSlots as ImplMathVariadicSlots,
+  Numeric as ImplNumeric,
+  NumericValueSlots as ImplNumericValueSlots,
+  SerializeMathOpts as ImplSerializeMathOpts,
+  SerializeOpts as ImplSerializeOpts,
+  SerializeUnitOpts as ImplSerializeUnitOpts,
+  SumValue as ImplSumValue,
+  SumValueEntry as ImplSumValueEntry,
+  TypeMap as ImplTypeMap,
+  UnitMap as ImplUnitMap,
+  UnitValueSlots as ImplUnitValueSlots,
+} from "@positron/css-numeric-impl-types";

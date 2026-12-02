@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import { isBigint } from "@positron/lang";
+import { isBigint } from "@positron/utils";
 
 import { Exception } from "../../exception";
 

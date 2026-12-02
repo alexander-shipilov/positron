@@ -35,7 +35,7 @@ export interface MarkdownFeatureConfig {
    * output markdown files have been written.
    *
    * @param itemPages - A read-only map associating each API item with its
-   *   corresponding {@link MarkdownPage}.
+   * corresponding {@link MarkdownPage}.
    *
    * @param context - The documenter feature execution context.
    */

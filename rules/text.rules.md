@@ -1,9 +1,12 @@
 # Text File Formatting Rules
 
-## 1. Scope and Line Length
+## 1. Scope, Encoding, and Line Length
 
 - These rules apply to all text-based files in the repository, including
   source code, configuration files, documentation, and Markdown files.
+
+- All text files MUST use UTF-8 encoding without BOM and `LF` (`\n`) line
+  endings.
 
 - Every line in a text file MUST NOT exceed **80 characters**.
 
@@ -29,13 +32,17 @@
 ## 3. Human-Readable Text Formatting
 
 This section applies to prose blocks in Markdown files, plain text files, and
-documentation comments.
+documentation comments. Source code line wrapping is managed by the project
+linter and formatter.
 
 - A line MUST NOT begin with a punctuation mark (`.`, `,`, `:`, `;`, `(`,
   `)`, `"`, `'`).
 
-- **Exception:** A line MAY begin with `-` when it introduces a bullet list
-  item.
+- **Exceptions:**
+
+  - A line MAY begin with `-` when it introduces a bullet list item.
+
+  - A line MAY begin with `|` when it defines a Markdown table row.
 
 - If an indivisible inline token starts with punctuation and exceeds the
   80-character limit when combined with the preceding word, the preceding word
@@ -68,7 +75,7 @@ documentation comments.
 - If a backtick appears inside an inline code fragment and no context-specific
   escaping rule is defined, it MUST be escaped as `` \` ``.
 
-- CssNumeric values MUST be enclosed in backticks when used as language literals
+- Numeric values MUST be enclosed in backticks when used as language literals
   (e.g., `` `value` is equal to `0` ``) and written as plain text when used
   as natural-language quantities (e.g., `repeat 5 times`).
 

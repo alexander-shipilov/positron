@@ -1,4 +1,4 @@
-import type { Nullable } from "@positron/lang";
+import type { Nullable } from "@positron/utils";
 
 import type { TomAvlNodeProps } from "./tom-avl-node-props";
 import { assertHeight } from "./assert-height";

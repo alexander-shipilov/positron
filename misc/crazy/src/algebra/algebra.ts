@@ -1,4 +1,4 @@
-import type { NumericLike } from "@positron/lang";
+import type { NumericLike } from "@positron/utils";
 
 /**
  * The {@link Algebra} interface represents an object to perform possible

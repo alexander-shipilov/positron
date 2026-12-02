@@ -1,4 +1,4 @@
-import type { Optional } from "@positron/lang";
+import type { Optional } from "@positron/utils";
 
 import type { EmitterListeners } from "./emitter-listeners";
 

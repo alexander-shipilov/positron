@@ -1,4 +1,4 @@
-import type { PartialOptional } from "@positron/lang";
+import type { PartialOptional } from "@positron/utils";
 
 import type {
   ReactComponent

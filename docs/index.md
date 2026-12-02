@@ -30,12 +30,23 @@ The `@positron/api-documenter` package provides a plugin-friendly architecture f
 </td></tr>
 <tr><td>
 
+[@positron/code-point](./code-point.md)
+
+
+</td><td>
+
+The `@positron/code-point` provides unicode code point utilities and fast bitmask-based character classification table builders for lexers and parsers.
+
+
+</td></tr>
+<tr><td>
+
 [@positron/css-numeric](./css-numeric.md)
 
 
 </td><td>
 
-The `@positron/css-numeric` package provides TypeScript interfaces and contracts representing the CSS Typed OM numeric value hierarchy.
+The `@positron/css-numeric` package provides ready-to-use CSS Typed OM numeric value constructors (`CSSUnitValue`<!-- -->, `CSSMathSum`<!-- -->, `CSSMathProduct`<!-- -->, etc.) and `CSS.<unit>(value)` factory helpers.
 
 
 </td></tr>
@@ -46,51 +57,115 @@ The `@positron/css-numeric` package provides TypeScript interfaces and contracts
 
 </td><td>
 
-The `@positron/css-numeric-impl` package provides implementation contracts, internal slot interfaces, unit map structures, and numeric validation helpers for CSS Typed OM engines.
+The `@positron/css-numeric-impl` package provides a modular implementation of the CSS Typed OM numeric value hierarchy.
 
 
 </td></tr>
 <tr><td>
 
-[@positron/css-unit](./css-unit.md)
+[@positron/css-numeric-impl-types](./css-numeric-impl-types.md)
 
 
 </td><td>
 
-The `@positron/css-unit` package provides CSS unit identifiers, categorized unit sets, canonical conversion ratios, and dimension utilities.
+The `@positron/css-numeric-impl-types` package defines internal TypeScript contracts, slot layouts, type-algebra interfaces, and runtime abstractions for implementing a W3C CSS Typed OM Level 1 numeric engine.
 
 
 </td></tr>
 <tr><td>
 
-[@positron/cssom-numeric](./cssom-numeric.md)
+[@positron/css-numeric-types](./css-numeric-types.md)
 
 
 </td><td>
 
-The `@positron/cssom-numeric` package provides a modular implementation of the CSS Typed OM numeric value hierarchy.
+The `@positron/css-numeric` package provides TypeScript interfaces and contracts representing the CSS Typed OM numeric value hierarchy.
 
 
 </td></tr>
 <tr><td>
 
-[@positron/lang](./lang.md)
+[@positron/css-types](./css-types.md)
 
 
 </td><td>
 
-The `@positron/lang` package provides core TypeScript type guards, runtime assertions, nominal type helpers, and language-level utilities.
+The `@positron/css-types` package provides types for CSS unit identifiers—including both canonical and compatible units—as well as types for categories such as `<angle>`<!-- -->, `<length>`<!-- -->, and others.
 
 
 </td></tr>
 <tr><td>
 
-[@positron/lang-nominal](./lang-nominal.md)
+[@positron/css-utils](./css-utils.md)
 
 
 </td><td>
 
-The `@positron/lang-nominal` package provides internal types for storing nominal types metadata and is used by the `@positron/lang` package.
+The `@positron/css-utils` package provides CSS unit identifiers, categorized unit sets, canonical conversion ratios, and dimension utilities.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/intrinsic](./intrinsic.md)
+
+
+</td><td>
+
+The `@positron/intrinsic` package provides internal types for storing nominal types metadata and is used by the `@positron/utils` package.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/prefixed](./prefixed.md)
+
+
+</td><td>
+
+
+</td></tr>
+<tr><td>
+
+[@positron/stream](./stream.md)
+
+
+</td><td>
+
+The `@positron/stream` package provides sequential stream reader utilities with lookahead and single-item backtracking support.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/term-set](./term-set.md)
+
+
+</td><td>
+
+The `@positron/term-set` package contains normalized, case-insensitive term dictionary (`TermSet`<!-- -->) and string term validation helpers.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/types](./types.md)
+
+
+</td><td>
+
+The `@positron/types` package provides foundational TypeScript utility types, type-level predicates, and nominal type helpers.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/utils](./utils.md)
+
+
+</td><td>
+
+The `@positron/utils` package provides core TypeScript type guards, runtime assertions, type conversions, and language-level utilities.
 
 
 </td></tr>

@@ -1,4 +1,4 @@
-import type { NumericLike } from "@positron/lang";
+import type { NumericLike } from "@positron/utils";
 
 import type { Vector2 } from "../../utils";
 

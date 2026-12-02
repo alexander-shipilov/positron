@@ -1,4 +1,0 @@
-{
-  "$schema": "https://schemastore.org",
-  "extends": "@positron/heft-react-lib-rig/profiles/default/tsconfig.base.json"
-}

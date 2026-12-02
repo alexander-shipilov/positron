@@ -1,4 +1,4 @@
-import type { Nullable } from "@positron/lang";
+import type { Nullable } from "@positron/utils";
 
 export interface TomNodeTreeProps {
   /**

@@ -1,4 +1,4 @@
-import type { KeyOf } from "@positron/lang";
+import type { KeyOf } from "@positron/utils";
 
 import type { Prefix } from "./prefix";
 import type { PrefixedKey } from "./prefixed-key";
@@ -9,6 +9,8 @@ import type { PrefixedKey } from "./prefixed-key";
  *
  * @example
  * ```ts
+ *  import type { Prefixed } from "@positron/prefixed";
+ *
  *  type Props = { bar: unknown, baz: unknown }
  *
  *  type PropsPrefixedByBaz = Prefixed<"foo", Props>
@@ -16,6 +18,7 @@ import type { PrefixedKey } from "./prefixed-key";
  * ```
  *
  * @typeParam TPrefix - The prefix.
+ *
  * @typeParam TTarget - The type to add prefix to.
  *
  * @public
