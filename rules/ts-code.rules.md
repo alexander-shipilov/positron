@@ -73,8 +73,9 @@
   a descriptive name (e.g., `TValue`, `TItem`). Single-letter names (`T`,
   `U`, `V`) are permitted but discouraged.
 
-- The inspected target parameter of a type-guard function or method MUST begin
-  with the `maybe` prefix (e.g., `maybeString`, `maybeArray`).
+- The inspected target parameter of a type-guard function or method MAY have
+  any input type (`unknown` or a narrower domain type) and MUST begin with
+  the `maybe` prefix (e.g., `maybeString`, `maybeIdentifier`).
 
 - Acronyms and initialisms in identifiers MUST be treated as regular words
   and formatted in standard `camelCase` or `PascalCase` (e.g., `CssUnit`,

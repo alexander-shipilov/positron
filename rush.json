@@ -425,6 +425,10 @@
       "projectFolder": "shared/code-point-classifier"
     },
     {
+      "packageName": "@positron/identifier",
+      "projectFolder": "shared/identifier",
+    },
+    {
       "packageName": "@positron/intrinsic",
       "projectFolder": "shared/intrinsic",
     },
@@ -447,6 +451,11 @@
     {
       "packageName": "@positron/utils",
       "projectFolder": "shared/utils",
+    },
+    /** spec */
+    {
+      "packageName": "@positron/spec-types",
+      "projectFolder": "spec/types",
     },
     /** react-* */
 	/*
@@ -492,6 +501,12 @@
       "packageName": "@positron/css-parser",
       "projectFolder": "css/parser",
     },
+    /*
+    {
+      "packageName": "@positron/css-parser-types",
+      "projectFolder": "css/parser-types",
+    },
+    */
     /** misc */
 	/*
     {

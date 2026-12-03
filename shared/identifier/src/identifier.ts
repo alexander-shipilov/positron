@@ -6,9 +6,9 @@ import type { Nominal } from "@positron/utils";
  * or property.
  *
  * @remarks
- *   Identifiers can contain Unicode letters, "$", "_", and digits (0-9), but
- *   may not start with a digit.
+ * Identifiers can contain Unicode letters, "$", "_", and digits (0-9), but
+ * may not start with a digit.
  *
  * @public
  */
-export type Identifier = Nominal<string, "Identifier">;
+export type Identifier = Nominal<string, { readonly 0: unique symbol }[0]>;
