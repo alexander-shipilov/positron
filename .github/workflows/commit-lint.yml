@@ -1,0 +1,45 @@
+name: Commit Lint
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  validate-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate commit messages
+        run: |
+          PATTERN='^(feat|fix|refactor|docs|test|chore)(\([a-z0-9-]+(,[a-z0-9-]+)*\))?: [a-z0-9].*[^.]$'
+          FAILED=0
+
+          for SHA in $(git rev-list "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
+            HEADER=$(git log -n 1 --format=%s "$SHA")
+
+            if printf '%s' "$HEADER" | grep -Eq '^(Merge |Revert ")'; then
+              continue
+            fi
+
+            if [ "${#HEADER}" -gt 80 ] || ! printf '%s' "$HEADER" | grep -Eq "$PATTERN"; then
+              echo "::error::Invalid commit header ($SHA): $HEADER"
+              FAILED=1
+            fi
+
+            BODY=$(git log -n 1 --format=%b "$SHA")
+            if [ -n "$BODY" ]; then
+              LINE_NUM=2
+              while IFS= read -r LINE; do
+                LINE_NUM=$((LINE_NUM + 1))
+                if [ "${#LINE}" -gt 80 ]; then
+                  echo "::error::Commit $SHA body line $LINE_NUM exceeds 80 characters (${#LINE}): $LINE"
+                  FAILED=1
+                fi
+              done <<< "$BODY"
+            fi
+          done
+
+          exit "$FAILED"
