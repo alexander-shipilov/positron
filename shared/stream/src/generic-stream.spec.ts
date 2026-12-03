@@ -5,7 +5,10 @@ import { GenericStream } from "./generic-stream";
 import { testStream } from "./test-stream";
 
 describe(`class ${GenericStream.name}`, () => {
-  testStream((items) => new GenericStream(createNext(items)));
+  testStream(
+    (items) => new GenericStream(createNext(items)),
+    (count) => Array.from({ length: count }, (_, index) => index),
+  );
 
   describe(".consume()", () => {
     it("should not call `next` again if called repeatedly after `null`", () => {

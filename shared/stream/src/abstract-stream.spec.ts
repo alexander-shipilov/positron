@@ -25,7 +25,10 @@ class ArrayStream<TItem extends StreamItem> extends AbstractStream<TItem> {
 }
 
 describe(`class ${AbstractStream.name}`, () => {
-  testStream((items) => new ArrayStream(items));
+  testStream(
+    (items) => new ArrayStream(items),
+    (count) => Array.from({ length: count }, (_, index) => index),
+  );
 
   it("should delegate sequential reads to subclass `.next()`", () => {
     const stream = new ArrayStream([10, 20]);
