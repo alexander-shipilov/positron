@@ -8,15 +8,32 @@
 - Default exports (`export default`) are prohibited; only named exports MUST
   be used.
 
-- Direct usage of the `any` type and the empty object type `{}` is
-  prohibited (use `object` or `Record<string, never>` instead of `{}`).
+- Direct usage of the `any` type is prohibited; use `unknown`, well-defined
+  generic constraints, or the `Any` alias from `@positron/types` when an
+  unconstrained type is unavoidable.
 
-  - Where an unconstrained type is unavoidable, the `Any` alias from
-    `@positron/types` MUST be used.
+- Direct usage of the empty object type `{}` is prohibited; use `object` or
+  `Record<string, never>` instead.
 
-  - Where TypeScript syntax strictly requires `any` (such as mixin
-    constructor signatures), an inline `// eslint-disable-next-line`
-    comment with justification MUST be present.
+- Where TypeScript syntax strictly requires `any` (such as mixin constructor
+  signatures), an inline `// eslint-disable-next-line` comment with
+  justification MUST be present.
+
+- TypeScript `enum` declarations are prohibited because they restrict values
+  to narrow primitives, prevent dynamic computation and object spread
+  composition, emit runtime code that cannot be exported via `export type`,
+  and do not structurally match plain literal variables without casts; define
+  a literal union type (`<Name>`) paired with a pluralized frozen lookup
+  object (`<Name>s = Object.freeze({ ... } as const)`) instead:
+
+  ```ts
+  export type HashType = "id" | "unrestricted";
+
+  export const HashTypes = Object.freeze({
+    Id: "id",
+    Unrestricted: "unrestricted",
+  } as const satisfies Record<string, HashType>);
+  ```
 
 - TypeScript `namespace` declarations are prohibited in source code (only ES
   modules MUST be used); `namespace` is permitted solely in ambient
@@ -45,8 +62,9 @@
   - `UPPER_SNAKE_CASE` — primitive or configuration module-level constants
     (e.g., `const MAX_SIZE = 100`).
 
-  - `PascalCase` — classes, interfaces, type aliases, enums, namespaces, and
-    constant namespace objects (e.g., `const CssMath = { ... } as const`).
+  - `PascalCase` — classes, interfaces, type aliases, ambient namespaces, and
+    constant lookup/namespace objects (e.g.,
+    `const CssMath = Object.freeze({ ... } as const)`).
 
   - `camelCase` — functions, methods, parameters, local variables, and
     function-valued constants (e.g., `const parseXml = ...`).
