@@ -5,7 +5,7 @@ import {
   CODE_POINT_BMP_LIMIT,
   CODE_POINT_LIMIT,
   toCodePoint,
-} from "@positron/unicode-code-point";
+} from "@positron/code-point";
 import { stringify } from "@positron/utils";
 
 import type { CodePointRange } from "./code-point-range";

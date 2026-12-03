@@ -1,4 +1,4 @@
-import { CODE_POINT_LIMIT } from "@positron/unicode-code-point";
+import { CODE_POINT_LIMIT } from "@positron/code-point";
 
 import type { CodePointRange } from "../code-point-range";
 import type { CodePointRangeMap } from "../code-point-range-map";

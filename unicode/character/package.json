@@ -35,7 +35,7 @@
     "test": "heft test --clean"
   },
   "dependencies": {
-    "@positron/unicode-code-point": "workspace:*"
+    "@positron/code-point": "workspace:*"
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",

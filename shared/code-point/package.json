@@ -1,6 +1,6 @@
 {
   "private": false,
-  "name": "@positron/unicode-code-point",
+  "name": "@positron/code-point",
   "version": "0.0.1",
   "description": "Unicode code point nominal types, UTF-16 utilities, and sequential code point stream",
   "license": "MIT",

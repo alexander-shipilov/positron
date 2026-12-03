@@ -1,12 +1,12 @@
 # `@positron/unicode-character`
 
 Unicode `Character` interface and `AbstractCharacter` base class backed by
-`@positron/unicode-code-point`.
+`@positron/code-point`.
 
 ## Usage
 
 ```ts
-import { toCodePoint } from "@positron/unicode-code-point";
+import { toCodePoint } from "@positron/code-point";
 import { AbstractCharacter } from "@positron/unicode-character";
 
 class CustomCharacter extends AbstractCharacter {}

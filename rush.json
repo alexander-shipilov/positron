@@ -417,6 +417,14 @@
       "shouldPublish": false
     },
     {
+      "packageName": "@positron/code-point",
+      "projectFolder": "shared/code-point"
+    },
+    {
+      "packageName": "@positron/code-point-classifier",
+      "projectFolder": "shared/code-point-classifier"
+    },
+    {
       "packageName": "@positron/intrinsic",
       "projectFolder": "shared/intrinsic",
     },
@@ -480,12 +488,10 @@
       "packageName": "@positron/css-types",
       "projectFolder": "css/types",
     },
-    /*
     {
       "packageName": "@positron/css-parser",
       "projectFolder": "css/parser",
     },
-    */
     /** misc */
 	/*
     {
@@ -531,14 +537,6 @@
     }
     */
     /** unicode */
-    {
-      "packageName": "@positron/unicode-code-point",
-      "projectFolder": "unicode/code-point"
-    },
-    {
-      "packageName": "@positron/unicode-code-point-classifier",
-      "projectFolder": "unicode/code-point-classifier"
-    },
     {
       "packageName": "@positron/unicode-character",
       "projectFolder": "unicode/character"

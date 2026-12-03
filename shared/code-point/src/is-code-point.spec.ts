@@ -6,8 +6,8 @@ import { CODE_POINT_LIMIT } from "./code-point-limit";
 import { isCodePoint } from "./is-code-point";
 
 describe(`function ${isCodePoint.name}(maybeCodePoint)`, () => {
-  it("should return `true` if `maybeCodePoint` is an integer within \
-      `[0, 0x10FFFF]`", () => {
+  it("should return `true` if `maybeCodePoint` is an integer \
+      within `[0, 0x10FFFF]`", () => {
     expect(isCodePoint(0)).toBe(true);
     expect(isCodePoint(-0)).toBe(true);
     expect(isCodePoint(0x41)).toBe(true);

@@ -1,4 +1,4 @@
-# `@positron/unicode-code-point-classifier`
+# `@positron/code-point-classifier`
 
 Fast bitmask-based Unicode `CodePoint` classification tables for lexers and
 parsers.
@@ -14,9 +14,9 @@ parsers.
 ## Usage
 
 ```ts
-import type { CodePointRange } from "@positron/unicode-code-point-classifier";
-import { toCodePoint } from "@positron/unicode-code-point";
-import { CodePointClassifier } from "@positron/unicode-code-point-classifier";
+import type { CodePointRange } from "@positron/code-point-classifier";
+import { toCodePoint } from "@positron/code-point";
+import { CodePointClassifier } from "@positron/code-point-classifier";
 
 const DIGIT: CodePointRange[] = [[0x0030, 0x0039]];
 const LETTER: CodePointRange[] = [

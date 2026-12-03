@@ -1,5 +1,5 @@
-import type { CodePoint } from "@positron/unicode-code-point";
-import { getCodePointLength } from "@positron/unicode-code-point";
+import type { CodePoint } from "@positron/code-point";
+import { getCodePointLength } from "@positron/code-point";
 
 import type { Character } from "./character";
 
@@ -25,7 +25,7 @@ export abstract class AbstractCharacter implements Character {
   /**
    * The {@link AbstractCharacter} constructor initializes a new
    * {@link AbstractCharacter} instance for the given Unicode
-   * {@link @positron/unicode-code-point#CodePoint}.
+   * {@link @positron/code-point#CodePoint}.
    *
    * @param value - The Unicode code point value.
    */

@@ -1,14 +1,15 @@
-import type { CodePoint } from "@positron/unicode-code-point";
+import type { CodePoint } from "@positron/code-point";
 import {
   CODE_POINT_ASCII_LIMIT,
   CODE_POINT_LIMIT,
   toCodePoint,
-} from "@positron/unicode-code-point";
+} from "@positron/code-point";
 import { assert, error, isNumber, never, template } from "@positron/utils";
 
 import type { CodePointMasks } from "./code-point-masks";
 import type { CodePointRange } from "./code-point-range";
 import type { CodePointRangeMap } from "./code-point-range-map";
+import { isValidRangeMap } from "./internal/is-valid-range-map";
 
 /**
  * The {@link CodePointClassifier} class compiles a {@link CodePointRangeMap}
@@ -37,26 +38,25 @@ export class CodePointClassifier<TKey extends string> {
   readonly #nonAscii: Int32Array;
 
   /**
-   * The {@link CodePointClassifier} constructor compiles `ranges` into
+   * The {@link CodePointClassifier} constructor compiles `rangeMap` into
    * internal ASCII and non-ASCII bitmask lookup tables.
    *
-   * @param ranges - A map of category keys to their code point ranges.
+   * @param rangeMap - A map of category keys to their code point ranges.
    *
-   * @throws `RangeError` If `ranges` contains more than `32` entries or any
+   * @throws `RangeError` If `rangeMap` contains more than `32` entries or any
    * range bound is invalid.
    */
-  public constructor(ranges: Readonly<CodePointRangeMap<TKey>>) {
-    assert(
-      ranges,
-      (map) => map.size <= 32,
-      () =>
-        error(
-          template`Expected at most 32 entries, got ${0}`(ranges.size),
-          RangeError,
-        ),
+  public constructor(rangeMap: Readonly<CodePointRangeMap<TKey>>) {
+    assert(rangeMap, isValidRangeMap, () =>
+      error(
+        template`Expected at most 32 entries, got ${0}`(rangeMap.size),
+        RangeError,
+      ),
     );
 
-    const { ascii, masks, nonAscii } = this.compileRanges(ranges);
+    const [masks, pointMap] = this.buildMasksAndPointMap(rangeMap);
+    const [ascii, asciiEndMask] = this.buildAsciiLookupTable(pointMap);
+    const nonAscii = this.buildNonAsciiLookupTable(pointMap, asciiEndMask);
 
     this.#ascii = ascii;
     this.#nonAscii = nonAscii;
@@ -68,7 +68,7 @@ export class CodePointClassifier<TKey extends string> {
    * bitmask of all categories that contain `codePoint`.
    *
    * @param codePoint - The Unicode
-   * {@link @positron/unicode-code-point#CodePoint} to classify.
+   * {@link @positron/code-point#CodePoint} to classify.
    *
    * @returns The combined 32-bit integer mask active at `codePoint`.
    */
@@ -83,7 +83,7 @@ export class CodePointClassifier<TKey extends string> {
    * belongs to the category identified by `key`.
    *
    * @param codePoint - The Unicode
-   * {@link @positron/unicode-code-point#CodePoint} to check.
+   * {@link @positron/code-point#CodePoint} to check.
    *
    * @param key - The classification category key.
    *
@@ -98,7 +98,7 @@ export class CodePointClassifier<TKey extends string> {
    * `codePoint` matches at least one bit in `mask`.
    *
    * @param codePoint - The Unicode
-   * {@link @positron/unicode-code-point#CodePoint} to check.
+   * {@link @positron/code-point#CodePoint} to check.
    *
    * @param mask - A single or combined bitmask from
    * {@link CodePointClassifier.masks}.
@@ -110,61 +110,44 @@ export class CodePointClassifier<TKey extends string> {
     return (this.getMask(codePoint) & mask) !== 0;
   }
 
-  protected buildLookupTables(deltaMap: ReadonlyMap<number, number>): {
-    ascii: Int32Array;
-    nonAscii: Int32Array;
-  } {
+  /**
+   * Builds the direct-indexed ASCII lookup table (`0x00..0x7F`) and returns it
+   * paired with the active mask at `0x7F`.
+   */
+  protected buildAsciiLookupTable(
+    pointMap: ReadonlyMap<number, number>,
+  ): [table: Int32Array, endMask: number] {
     const ascii = new Int32Array(CODE_POINT_ASCII_LIMIT);
-    const points = new Map<number, number>();
 
     let currentMask = 0;
 
-    for (const [code, delta] of [...deltaMap].sort(([c1], [c2]) => c1 - c2)) {
-      currentMask += delta;
-      points.set(code, currentMask);
-    }
-
-    currentMask = 0;
-
     for (let index = 0; index < CODE_POINT_ASCII_LIMIT; index++) {
-      const indexMask = points.get(index);
+      const indexMask = pointMap.get(index);
 
-      if (indexMask !== undefined) {
+      if (indexMask != null) {
         currentMask = indexMask;
-        points.delete(index);
       }
 
       ascii[index] = currentMask;
     }
 
-    points.delete(CODE_POINT_LIMIT);
-
-    const nonAscii = new Int32Array((points.size + 2) * 2);
-    let offset = 0;
-
-    nonAscii[offset++] = CODE_POINT_ASCII_LIMIT;
-    nonAscii[offset++] = currentMask;
-
-    for (const [point, pointMask] of points) {
-      nonAscii[offset++] = point;
-      nonAscii[offset++] = pointMask;
-    }
-
-    nonAscii[offset++] = CODE_POINT_LIMIT;
-    nonAscii[offset] = 0;
-
-    return { ascii, nonAscii };
+    return [ascii, currentMask];
   }
 
-  protected compileRanges(ranges: Readonly<CodePointRangeMap<TKey>>): {
-    ascii: Int32Array;
-    masks: CodePointMasks<TKey>;
-    nonAscii: Int32Array;
-  } {
+  /**
+   * Assigns a single-bit mask to each key in `rangeMap` and accumulates range
+   * boundary transitions into a sorted point map.
+   */
+  protected buildMasksAndPointMap(
+    rangeMap: Readonly<CodePointRangeMap<TKey>>,
+  ): [
+    masks: Readonly<{ [Key in TKey]: number }>,
+    pointMap: ReadonlyMap<number, number>,
+  ] {
     const masks = {} as { [Key in TKey]: number };
     const deltaMap = new Map<number, number>();
 
-    for (const [index, [key, itemRanges]] of [...ranges].entries()) {
+    for (const [index, [key, itemRanges]] of [...rangeMap].entries()) {
       const mask = 1 << index;
 
       masks[key] = mask;
@@ -177,9 +160,57 @@ export class CodePointClassifier<TKey extends string> {
       }
     }
 
-    return { ...this.buildLookupTables(deltaMap), masks };
+    return [masks, this.buildPointMap(deltaMap)];
   }
 
+  /**
+   * Builds a flat sorted typed array of `[point, mask]` boundary pairs for
+   * non-ASCII code points (`>= 0x80`).
+   */
+  protected buildNonAsciiLookupTable(
+    pointMap: ReadonlyMap<number, number>,
+    startMask: number,
+  ): Int32Array {
+    const nonAscii: number[] = [];
+
+    for (const [point, pointMask] of pointMap) {
+      if (point >= CODE_POINT_ASCII_LIMIT && point < CODE_POINT_LIMIT) {
+        nonAscii.push(point, pointMask);
+      }
+    }
+
+    if (nonAscii[0] !== CODE_POINT_ASCII_LIMIT) {
+      nonAscii.unshift(CODE_POINT_ASCII_LIMIT, startMask);
+    }
+
+    nonAscii.push(CODE_POINT_LIMIT, 0);
+
+    return new Int32Array(nonAscii);
+  }
+
+  /**
+   * Computes cumulative active bitmasks at every sorted boundary transition
+   * in `deltaMap`.
+   */
+  protected buildPointMap(
+    deltaMap: ReadonlyMap<number, number>,
+  ): ReadonlyMap<number, number> {
+    const pointMap = new Map<number, number>();
+
+    let currentMask = 0;
+
+    for (const [code, delta] of [...deltaMap].sort(([c1], [c2]) => c1 - c2)) {
+      currentMask += delta;
+      pointMap.set(code, currentMask);
+    }
+
+    return pointMap;
+  }
+
+  /**
+   * Resolves the combined bitmask for a non-ASCII code point (`>= 0x80`) via
+   * binary search over `#nonAscii`.
+   */
   protected lookupNonAscii(codePoint: CodePoint): number {
     const nonAscii = this.#nonAscii;
     let mask = 0;
@@ -201,6 +232,10 @@ export class CodePointClassifier<TKey extends string> {
     return mask;
   }
 
+  /**
+   * Normalizes a single code point or `[start, end]` tuple into a validated
+   * `[start, end]` pair where `start <= end`.
+   */
   protected normalizeRange(range: CodePointRange): [CodePoint, CodePoint] {
     const start = toCodePoint(isNumber(range) ? range : range[0]);
     const end = toCodePoint(isNumber(range) ? range : range[1]);

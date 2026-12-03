@@ -1,0 +1,10 @@
+--- a/rules/docs.rules.md
++++ b/rules/docs.rules.md
+@@ -22,6 +22,10 @@
+ - Class and interface members (including overloaded methods) MUST NOT carry
+   `@public`, `@protected`, or `@private` tags (TypeScript access modifiers
+   already convey member visibility).
++
++- `protected` and `private` class members MAY omit `@param`, `@returns`, and
++  `@throws` tags and use a concise multi-line summary comment to visually
++  separate internal members.

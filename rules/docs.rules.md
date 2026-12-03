@@ -23,6 +23,10 @@
   `@public`, `@protected`, or `@private` tags (TypeScript access modifiers
   MUST be used instead).
 
+- `protected` and `private` class members MAY omit `@param`, `@returns`, and
+  `@throws` tags and use a concise multi-line summary comment to visually
+  separate internal members.
+
 - Only standard `@microsoft/tsdoc` tags are permitted. Legacy JSDoc tags
   (such as `@property`, `@typedef`, `@callback`, `@template`, `@type`,
   `@augments`, `@implements`, `@author`, `@since`, `@todo`) are prohibited.
