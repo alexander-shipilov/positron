@@ -1,15 +1,76 @@
 /**
- * The `@positron/utils` package provides core TypeScript type guards,
+ * The `@positron/utils` package provides core TypeScript utility
+ * types, type-level predicates, nominal type helpers, type guards,
  * runtime assertions, type conversions, and language-level utilities.
  *
  * @packageDocumentation
  */
 
+export type * from "./any/any";
+export type * from "./any/is-any";
+export type * from "./any/is-any-like";
 export type * from "./assert/assert-message";
+export type * from "./bigint/is-bigint-literal";
+export type * from "./error/error-class";
+export type * from "./error/error-class-params";
 export type * from "./error/error-like";
 export type * from "./error/error-message";
-// re-export @positron/types
-export type * from "@positron/types";
+export type * from "./falsy/falsy-literal";
+export type * from "./falsy/non-falsy";
+export type * from "./function/tag-function";
+export type * from "./indexed/index-key-like";
+export type * from "./indexed/indexed";
+export type * from "./indexed/is-index";
+export type * from "./iterable/iterable-collection";
+export type * from "./key/is-index-key";
+export type * from "./key/key-of";
+export type * from "./never/is-never";
+export type * from "./nominal/exclude-nominal";
+export type * from "./nominal/nominal";
+export type * from "./null/non-nullish";
+export type * from "./null/null-like";
+export type * from "./null/nullable";
+export type * from "./null/nullish";
+export type * from "./number/is-number-literal";
+export type * from "./number/number-negative-infinity";
+export type * from "./number/number-positive-infinity";
+export type * from "./numeric/numeric";
+export type * from "./numeric/numeric-like";
+export type * from "./object/empty-object";
+export type * from "./primitive/primitive";
+export type * from "./reference/reference";
+export type * from "./set/set-like";
+export type * from "./string/is-string-literal";
+export type * from "./string/string-like";
+export type * from "./symbol/is-unique-symbol";
+export type * from "./type/type";
+export type * from "./type/type-bigint";
+export type * from "./type/type-boolean";
+export type * from "./type/type-function";
+export type * from "./type/type-guard";
+export type * from "./type/type-null";
+export type * from "./type/type-number";
+export type * from "./type/type-object";
+export type * from "./type/type-string";
+export type * from "./type/type-symbol";
+export type * from "./type/type-undefined";
+export type * from "./utility/abstract";
+export type * from "./utility/callable";
+export type * from "./utility/callable-overloads";
+export type * from "./utility/extract-all";
+export type * from "./utility/extract-one";
+export type * from "./utility/instantiable";
+export type * from "./utility/intersection";
+export type * from "./utility/is-overloaded-callable";
+export type * from "./utility/is-overloaded-newable";
+export type * from "./utility/is-union";
+export type * from "./utility/newable";
+export type * from "./utility/newable-overloads";
+export type * from "./utility/non-abstract";
+export type * from "./utility/non-optional";
+export type * from "./utility/optional";
+export type * from "./utility/partial-optional";
+export type * from "./utility/required-non-optional";
 
 export * from "./array/is-array";
 export * from "./array/is-array-like";
@@ -33,6 +94,7 @@ export * from "./bigint/is-bigint";
 export * from "./bigint/to-bigint";
 export * from "./boolean/is-boolean";
 export * from "./error/error";
+export * from "./error/to-error-like";
 export * from "./exception/exception";
 export * from "./falsy/is-falsy";
 export * from "./falsy/is-non-falsy";

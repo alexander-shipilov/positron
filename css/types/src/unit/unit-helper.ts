@@ -1,4 +1,4 @@
-import type { Nullish } from "@positron/types";
+import type { Nullish } from "@positron/utils";
 
 import type { CanonicalUnit } from "../canonical/canonical-unit";
 import type { CompatibleUnit } from "../compatible/compatible-unit";

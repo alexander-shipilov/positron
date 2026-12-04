@@ -1,17 +1,17 @@
-import type { Primitive } from "@positron/types";
-
 import { typeOf } from "../type/type-of";
 import { Types } from "../type/types";
 
+import type { Primitive } from "./primitive";
+
 /**
  * The {@link isPrimitive} function determines whether the passed
- * `maybePrimitive` is a {@link @positron/types#Primitive}.
+ * `maybePrimitive` is a {@link Primitive}.
  *
  * @param maybePrimitive - The value to be tested for being a
- * {@link @positron/types#Primitive}.
+ * {@link Primitive}.
  *
  * @returns The boolean value `true` if the given `maybePrimitive` is a
- * {@link @positron/types#Primitive}. Otherwise, `false`.
+ * {@link Primitive}. Otherwise, `false`.
  *
  * @public
  */

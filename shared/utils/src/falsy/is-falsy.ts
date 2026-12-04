@@ -1,11 +1,11 @@
-import type { FalsyLiteral } from "@positron/types";
+import type { FalsyLiteral } from "./falsy-literal";
 
 /**
  * The {@link isFalsy} type-guard function determines whether the passed
- * `maybeFalsy` is a {@link @positron/types#FalsyLiteral} value.
+ * `maybeFalsy` is a {@link FalsyLiteral} value.
  *
  * @param maybeFalsy - The value to be tested for being a
- * {@link @positron/types#FalsyLiteral}.
+ * {@link FalsyLiteral}.
  *
  * @returns The boolean value `true` if the given `maybeFalsy` is a falsy
  * value; otherwise, `false`.

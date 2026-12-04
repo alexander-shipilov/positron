@@ -1,9 +1,9 @@
-import type { NumericLike } from "@positron/types";
+import type { NumericLike } from "../numeric/numeric-like";
 
 import { isNumber } from "./is-number";
 
 /**
- * The {@link toNumber} function converts the passed {@link @positron/types#NumericLike}
+ * The {@link toNumber} function converts the passed {@link NumericLike}
  * `value` to the `number` type.
  *
  * @param value - The value to be converted.

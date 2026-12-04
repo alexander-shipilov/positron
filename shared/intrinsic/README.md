@@ -1,10 +1,10 @@
 The `@positron/intrinsic` package provides internal types for storing
-nominal types metadata and is used by the `@positron/types` package.
+nominal types metadata and is used by the `@positron/utils` package.
 
 It serves to prevent the duplication of classes and symbols in situations where
-different versions of the `@positron/types` package coexist in the
+different versions of the `@positron/utils` package coexist in the
 project's dependency tree. Such duplication would lead to ambiguity when 
-using the `@positron/types:Nominal` type.
+using the `@positron/utils:Nominal` type.
 
 For this reason, this package will never have a new major version.
 

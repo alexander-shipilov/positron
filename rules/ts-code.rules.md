@@ -9,7 +9,7 @@
   be used.
 
 - Direct usage of the `any` type is prohibited; use `unknown`, well-defined
-  generic constraints, or the `Any` alias from `@positron/types` when an
+  generic constraints, or the `Any` alias from `@positron/utils` when an
   unconstrained type is unavoidable.
 
 - Direct usage of the empty object type `{}` is prohibited; use `object` or

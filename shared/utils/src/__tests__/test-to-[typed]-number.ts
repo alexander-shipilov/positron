@@ -1,7 +1,6 @@
 import { expect, it } from "@jest/globals";
 
-import type { NumericLike } from "@positron/types";
-
+import type { NumericLike } from "../numeric/numeric-like";
 import { toBigint } from "../bigint/to-bigint";
 import { isIntegerNumber } from "../number/is-integer-number";
 import { stringify } from "../string/stringify";

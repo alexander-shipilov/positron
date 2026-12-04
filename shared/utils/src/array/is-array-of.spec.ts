@@ -1,6 +1,6 @@
 import { describe, expect, it, jest } from "@jest/globals";
 
-import type { TypeGuard } from "@positron/types";
+import type { TypeGuard } from "../type/type-guard";
 
 import { isArrayOf } from "./is-array-of";
 

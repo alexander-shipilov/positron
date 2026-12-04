@@ -1,4 +1,4 @@
-import type { Nullish } from "@positron/types";
+import type { Nullish } from "@positron/utils";
 
 import type { NumPercentHint, NumUnitType } from "./@x/css-numeric-types";
 

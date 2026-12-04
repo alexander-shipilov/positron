@@ -1,5 +1,5 @@
-import type { Nullable, NullLike } from "@positron/types";
-
+import type { NullLike } from "../null/null-like";
+import type { Nullable } from "../null/nullable";
 import { isNullLike } from "../null/is-null-like";
 
 import type { AssertMessage } from "./assert-message";
@@ -15,8 +15,8 @@ export const ASSERT_NULL_LIKE_MESSAGE = "Null-like assertion failed";
 
 /**
  * The {@link assertNullLike} function asserts whether the provided `value` is
- * a {@link @positron/types#NullLike} value. Returns the `value` if the
- * assertion passes, or throws an exception if it fails.
+ * a {@link NullLike} value. Returns the `value` if the assertion passes, or
+ * throws an exception if it fails.
  *
  * @example
  * ```ts

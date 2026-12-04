@@ -1,10 +1,10 @@
-import type { NumericLike } from "@positron/types";
+import type { NumericLike } from "../numeric/numeric-like";
 
 import { isBigint } from "./is-bigint";
 
 /**
  * The {@link toBigint} function converts the passed
- * {@link @positron/types#NumericLike} `value` to the `bigint` type.
+ * {@link NumericLike} `value` to the `bigint` type.
  *
  * @param value - The value to be converted.
  *

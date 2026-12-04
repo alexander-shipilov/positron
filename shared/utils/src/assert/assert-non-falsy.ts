@@ -1,5 +1,4 @@
-import type { NonFalsy } from "@positron/types";
-
+import type { NonFalsy } from "../falsy/non-falsy";
 import { isNonFalsy } from "../falsy/is-non-falsy";
 
 import type { AssertMessage } from "./assert-message";
@@ -15,7 +14,7 @@ export const ASSERT_NON_FALSY_MESSAGE = "Non-falsy assertion failed";
 
 /**
  * The {@link assertNonFalsy} function asserts whether the provided `value` is
- * {@link @positron/types#NonFalsy}. Returns the `value` if the assertion
+ * {@link NonFalsy}. Returns the `value` if the assertion
  * passes, or throws an exception if it fails.
  *
  * @example

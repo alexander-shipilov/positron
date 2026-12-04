@@ -445,17 +445,25 @@
       "projectFolder": "shared/term-set",
     },
     {
-      "packageName": "@positron/types",
-      "projectFolder": "shared/types",
-    },
-    {
       "packageName": "@positron/utils",
       "projectFolder": "shared/utils",
     },
     /** spec */
     {
+      "packageName": "@positron/spec-formatter",
+      "projectFolder": "spec/formatter",
+    },
+    {
+      "packageName": "@positron/spec-signature",
+      "projectFolder": "spec/signature",
+    },
+    {
       "packageName": "@positron/spec-types",
       "projectFolder": "spec/types",
+    },
+    {
+      "packageName": "@positron/spec-utils",
+      "projectFolder": "spec/utils",
     },
     /** react-* */
 	/*

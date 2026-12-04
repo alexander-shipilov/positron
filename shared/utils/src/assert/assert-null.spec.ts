@@ -1,7 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import type { Nullish } from "@positron/types";
-
+import type { Nullish } from "../null/nullish";
 import { testAssertLike } from "../__tests__/test-assert-like";
 
 import { ASSERT_NULL_MESSAGE, assertNull } from "./assert-null";

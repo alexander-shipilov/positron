@@ -1,10 +1,9 @@
-import type { StringLike } from "@positron/types";
-
+import type { StringLike } from "./string-like";
 import { isString } from "./is-string";
 
 /**
  * The {@link stringify} function converts the passed
- * {@link @positron/types#StringLike} `stringLike` to the `string` type.
+ * {@link StringLike} `stringLike` to the `string` type.
  *
  * @param stringLike - The value to be converted.
  *

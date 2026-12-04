@@ -12,6 +12,8 @@ import type { ErrorMessage } from "./error-message";
  * @param args - Arguments to pass to `message()`
  *
  * @returns string or `Error` object.
+ *
+ * @public
  */
 export function toErrorLike<TArgs extends readonly unknown[] = []>(
   message: ErrorMessage<TArgs>,

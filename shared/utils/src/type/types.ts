@@ -1,3 +1,5 @@
+import type { Type } from "./type";
+
 /**
  * The {@link Types} enumeration specifies strings representing the name of the
  * built-in types.
@@ -14,4 +16,4 @@ export const Types = Object.freeze({
   String: "string",
   Symbol: "symbol",
   Undefined: "undefined",
-} as const);
+} as const satisfies { [Key in Type as Capitalize<Key>]: Key });

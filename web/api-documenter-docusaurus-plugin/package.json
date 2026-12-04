@@ -23,6 +23,7 @@
   "main": "./dist/cjs/index.js",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/esm/index.js",
       "node": "./dist/cjs/index.js",
@@ -39,7 +40,6 @@
     "@microsoft/api-documenter": "7.30.18",
     "@microsoft/api-extractor": "7.60.2",
     "@positron/api-documenter": "workspace:*",
-    "@positron/types": "workspace:*",
     "@positron/utils": "workspace:*"
   },
   "devDependencies": {

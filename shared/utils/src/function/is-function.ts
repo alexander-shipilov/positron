@@ -1,5 +1,4 @@
-import type { Callable } from "@positron/types";
-
+import type { Callable } from "../utility/callable";
 import { typeOf } from "../type/type-of";
 import { Types } from "../type/types";
 

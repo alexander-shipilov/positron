@@ -1,17 +1,17 @@
-import type { Numeric } from "@positron/types";
-
 import { typeOf } from "../type/type-of";
 import { Types } from "../type/types";
 
+import type { Numeric } from "./numeric";
+
 /**
  * The {@link isNumeric} function determines whether the passed `maybeNumeric`
- * is a {@link @positron/types#Numeric}.
+ * is a {@link Numeric}.
  *
  * @param maybeNumeric - The value to be tested for being a
- * {@link @positron/types#Numeric}.
+ * {@link Numeric}.
  *
  * @returns The boolean value `true` if the given `maybeNumeric` is a
- * {@link @positron/types#Numeric}. Otherwise, `false`.
+ * {@link Numeric}. Otherwise, `false`.
  *
  * @public
  */

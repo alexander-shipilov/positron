@@ -1,4 +1,4 @@
-import type { TypeGuard } from "@positron/types";
+import type { TypeGuard } from "../type/type-guard";
 
 /**
  * The {@link isArrayOf} type-guard function determines whether the passed

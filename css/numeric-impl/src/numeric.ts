@@ -51,7 +51,7 @@ import type { Type } from "./type/type";
 import type { Value } from "./value/value";
 
 /**
- * The {@link @positron/types#Numeric} class is the main facade assembling CSS
+ * The {@link @positron/utils#Numeric} class is the main facade assembling CSS
  * Typed OM constructors, unit helpers, and operation segments.
  *
  * @public
@@ -161,8 +161,8 @@ export class Numeric implements ImplNumeric {
   protected readonly Type: Type;
 
   /**
-   * The {@link @positron/types#Numeric} constructor initializes a new
-   * {@link @positron/types#Numeric} facade from the provided `opts`.
+   * The {@link @positron/utils#Numeric} constructor initializes a new
+   * {@link @positron/utils#Numeric} facade from the provided `opts`.
    *
    * @param opts - The dependency injection options for segments and factories.
    */
@@ -213,7 +213,8 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.areEqualNumericValues}
+   * {@inheritDoc
+   * @positron/css-numeric-impl-types#Numeric.areEqualNumericValues}
    */
   public areEqualNumericValues(
     value1: NumNumericValue,
@@ -466,7 +467,8 @@ export class Numeric implements ImplNumeric {
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Numeric.serializeNumericValue}
+   * {@inheritDoc
+   * @positron/css-numeric-impl-types#Numeric.serializeNumericValue}
    */
   public serializeNumericValue(
     $this: NumNumericValue,

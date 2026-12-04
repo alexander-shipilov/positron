@@ -1,17 +1,17 @@
-import type { Reference } from "@positron/types";
-
 import { typeOf } from "../type/type-of";
 import { Types } from "../type/types";
 
+import type { Reference } from "./reference";
+
 /**
  * The {@link isReference} function determines whether the passed
- * `maybeReference` is a {@link @positron/types#Reference}.
+ * `maybeReference` is a {@link Reference}.
  *
  * @param maybeReference - The value to be tested for being a
- * {@link @positron/types#Reference}.
+ * {@link Reference}.
  *
  * @returns The boolean value `true` if the given `maybeReference` is a
- * {@link @positron/types#Reference}. Otherwise, `false`.
+ * {@link Reference}. Otherwise, `false`.
  *
  * @public
  */

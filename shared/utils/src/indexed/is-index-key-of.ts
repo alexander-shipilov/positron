@@ -1,10 +1,12 @@
-import type { Indexed, IndexKeyLike, KeyOf } from "@positron/types";
+import type { KeyOf } from "../key/key-of";
 
+import type { IndexKeyLike } from "./index-key-like";
+import type { Indexed } from "./indexed";
 import { isIndexKey } from "./is-index-key";
 
 /**
  * The {@link isIndexKeyOf} type-guard function returns `true` if the specified
- * {@link @positron/types#Indexed} object has the passed `maybeIndexKeyOf`
+ * {@link Indexed} object has the passed `maybeIndexKeyOf`
  * among its indices.
  *
  * @param maybeIndexKeyOf - The key to check.

@@ -1,4 +1,4 @@
-import type { Nullish } from "@positron/types";
+import type { Nullish } from "@positron/utils";
 
 /**
  * The {@link UnitMatcher} interface represents a case-insensitive matcher and

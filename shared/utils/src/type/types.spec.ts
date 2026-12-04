@@ -1,11 +1,10 @@
 import { describe, expect, it } from "@jest/globals";
 import { expectTypeOf } from "expect-type";
 
-import type { Type } from "@positron/types";
-
+import type { Type } from "./type";
 import { Types } from "./types";
 
-describe("enum Types", () => {
+describe("constant Types", () => {
   it("should contain the same types as those described by the `Type` \
       type", () => {
     type T = typeof Types;

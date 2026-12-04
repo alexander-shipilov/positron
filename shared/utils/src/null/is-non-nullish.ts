@@ -1,8 +1,8 @@
-import type { NonNullish } from "@positron/types";
+import type { NonNullish } from "./non-nullish";
 
 /**
  * The {@link isNonNullish} function determines whether the passed
- * `maybeNonNullish` is a {@link @positron/types#NonNullish}.
+ * `maybeNonNullish` is a {@link NonNullish}.
  *
  * @param maybeNonNullish - The value to be tested for being a non-nullish.
  *

@@ -1,5 +1,4 @@
-import type { TypeGuard } from "@positron/types";
-
+import type { TypeGuard } from "../type/type-guard";
 import { error } from "../error/error";
 import { toErrorLike } from "../error/to-error-like";
 import { never } from "../never/never";

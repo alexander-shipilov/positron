@@ -1,5 +1,4 @@
-import type { NonNullish } from "@positron/types";
-
+import type { NonNullish } from "../null/non-nullish";
 import { isNonNullish } from "../null/is-non-nullish";
 
 import type { AssertMessage } from "./assert-message";
@@ -15,7 +14,7 @@ export const ASSERT_NON_NULLISH_MESSAGE = "Non-nullish assertion failed";
 
 /**
  * The {@link assertNonNullish} function asserts whether the provided `value`
- * is a {@link @positron/types#NonNullish} value (strictly not equal to
+ * is a {@link NonNullish} value (strictly not equal to
  * `null`). Returns the `value` if the assertion passes, or throws an exception
  * if it fails.
  *
