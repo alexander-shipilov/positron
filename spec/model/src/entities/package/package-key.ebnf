@@ -1,0 +1,15 @@
+package_name = [ scope , "/" ] , name ;
+
+scope        = "@" , identifier ;
+name         = identifier ;
+
+identifier   = start_char , { body_char } ;
+
+start_char   = lower_alpha | digit | "-" ;
+body_char    = lower_alpha | digit | "-" | "_" | "." ;
+
+lower_alpha  = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+             | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+             | "u" | "v" | "w" | "x" | "y" | "z" ;
+
+digit        = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;

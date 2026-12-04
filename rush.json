@@ -454,16 +454,12 @@
       "projectFolder": "spec/formatter",
     },
     {
+      "packageName": "@positron/spec-model",
+      "projectFolder": "spec/model",
+    },
+    {
       "packageName": "@positron/spec-signature",
       "projectFolder": "spec/signature",
-    },
-    {
-      "packageName": "@positron/spec-types",
-      "projectFolder": "spec/types",
-    },
-    {
-      "packageName": "@positron/spec-utils",
-      "projectFolder": "spec/utils",
     },
     /** react-* */
 	/*

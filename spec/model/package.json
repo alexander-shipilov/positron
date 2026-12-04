@@ -1,27 +1,26 @@
 {
   "private": false,
-  "name": "@positron/types",
+  "name": "@positron/spec-model",
   "version": "0.0.1",
-  "description": "Foundational TypeScript utility types, type-level predicates, and nominal type helpers",
+  "description": "Structural AST model types and quantifier constants for TypeScript API specifications",
   "license": "MIT",
   "author": "Alexander Shipilov <alexander.shipilov@gmail.com>",
   "repository": "git@github.com:alexander-shipilov/positron.git",
   "keywords": [
-    "javascript",
-    "lang",
-    "nominal",
+    "ast",
+    "model",
     "positron",
-    "type-level",
-    "types",
-    "typescript",
-    "utility-types"
+    "reflection",
+    "specification",
+    "typescript"
   ],
   "sideEffects": false,
-  "module": "./dist/esm/index.js",
   "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/esm/index.js",
       "node": "./dist/cjs/index.js",
@@ -35,7 +34,8 @@
     "test": "heft test --clean"
   },
   "dependencies": {
-    "@positron/intrinsic": "workspace:*"
+    "@positron/identifier": "workspace:*",
+    "@positron/utils": "workspace:*"
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",

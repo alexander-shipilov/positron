@@ -1,0 +1,32 @@
+import type { Call } from "./entities/call/call";
+import type { Func } from "./entities/func/func";
+import type { Indexer } from "./entities/indexer/indexer";
+import type { Interface } from "./entities/interface/interface";
+import type { Method } from "./entities/method/method";
+import type { New } from "./entities/new/new";
+import type { Package } from "./entities/package/package";
+import type { Param } from "./entities/param/param";
+import type { Property } from "./entities/property/property";
+import type { TypeParam } from "./entities/type-param/type-param";
+import type { Type } from "./entities/type/type";
+import type { Variable } from "./entities/variable/variable";
+
+/**
+ * The {@link Entity} type represents the discriminated union of all
+ * specification AST entities.
+ *
+ * @public
+ */
+export type Entity =
+  | Call
+  | Func
+  | Indexer
+  | Interface
+  | Method
+  | New
+  | Package
+  | Param
+  | Property
+  | Type
+  | TypeParam
+  | Variable;
