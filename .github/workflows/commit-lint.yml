@@ -24,7 +24,7 @@ jobs:
               continue
             fi
 
-            if [ "${#HEADER}" -gt 80 ] || ! printf '%s' "$HEADER" | grep -Eq "$PATTERN"; then
+            if ! printf '%s' "$HEADER" | grep -Eq "$PATTERN"; then
               echo "::error::Invalid commit header ($SHA): $HEADER"
               FAILED=1
             fi

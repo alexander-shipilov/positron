@@ -2,7 +2,7 @@
 
 COMMIT_MSG_FILE="$1"
 
-# Strip Git comment lines (starting with '#') and trailing blank lines
+# Strip Git comment lines (starting with '#')
 CLEAN_MSG=$(grep -v '^#' "$COMMIT_MSG_FILE")
 HEADER=$(printf '%s\n' "$CLEAN_MSG" | sed -n '1p')
 
@@ -11,15 +11,7 @@ if printf '%s' "$HEADER" | grep -Eq '^(Merge |Revert ")'; then
   exit 0
 fi
 
-# 1. Enforce header length <= 80 characters
-HEADER_LEN=$(printf '%s' "$HEADER" | wc -c | tr -d ' ')
-if [ "$HEADER_LEN" -gt 80 ]; then
-  echo "ERROR: Commit header exceeds 80 characters ($HEADER_LEN chars):" >&2
-  echo "  $HEADER" >&2
-  exit 1
-fi
-
-# 2. Enforce Conventional Commits header format
+# 1. Enforce Conventional Commits header format (no length limit on header)
 PATTERN='^(feat|fix|refactor|docs|test|chore)(\([a-z0-9-]+(,[a-z0-9-]+)*\))?: [a-z0-9].*[^.]$'
 
 if ! printf '%s' "$HEADER" | grep -Eq "$PATTERN"; then
@@ -33,7 +25,7 @@ if ! printf '%s' "$HEADER" | grep -Eq "$PATTERN"; then
   exit 1
 fi
 
-# 3. Check blank second line and body line lengths (<= 80 chars) if body exists
+# 2. Check blank second line and body line lengths (<= 80 chars) if body exists
 LINE_COUNT=$(printf '%s\n' "$CLEAN_MSG" | wc -l | tr -d ' ')
 
 if [ "$LINE_COUNT" -gt 1 ]; then

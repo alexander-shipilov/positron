@@ -17,9 +17,9 @@ All commit messages MUST conform to the Conventional Commits specification:
   scopes (e.g., `rules,eslint-config`). Omit `<scope>` only for global
   monorepo changes affecting the root configuration.
 - `<subject>` MUST be written in English, lowercase, imperative mood (e.g.,
-  `add`, `fix`, `update`, `refactor`, `remove`), without a trailing period,
-  and MUST keep the entire header line (`<type>(<scope>): <subject>`) within
-  **80 characters**.
+  `add`, `fix`, `update`, `refactor`, `remove`), without a trailing period.
+  The header line (`<type>(<scope>): <subject>`) SHOULD stay within
+  **80 characters** so it renders cleanly in `git log` and `CHANGELOG.md`.
 
 ## 2. Allowed Types
 
