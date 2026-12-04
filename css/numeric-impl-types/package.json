@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@positron/css-numeric-types": "workspace:*",
-    "@positron/css-types": "workspace:*",
+    "@positron/css-unit": "workspace:*",
     "@positron/utils": "workspace:*"
   },
   "devDependencies": {

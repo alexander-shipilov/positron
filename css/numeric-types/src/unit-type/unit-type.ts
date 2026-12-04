@@ -1,4 +1,4 @@
-import type { CssUnitType } from "../@x/css-types";
+import type { CssUnitType } from "../@x/css-unit";
 
 import type { PercentUnitType } from "./percent-unit-type";
 

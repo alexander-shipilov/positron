@@ -7,12 +7,12 @@ import { UnitsMatcher } from "./units-matcher";
 
 /**
  * The {@link getUnitType} function returns the unit category
- * ({@link @positron/css-types#UnitType}) associated with the provided
+ * ({@link @positron/css-unit#UnitType}) associated with the provided
  * `unitLike` argument, or `null` if `unitLike` is not a recognized unit.
  *
  * @param unitLike - The unit identifier to resolve.
  *
- * @returns The corresponding {@link @positron/css-types#UnitType}, or `null`
+ * @returns The corresponding {@link @positron/css-unit#UnitType}, or `null`
  * if `unitLike` is not recognized.
  *
  * @internal

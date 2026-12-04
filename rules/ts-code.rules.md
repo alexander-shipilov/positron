@@ -23,13 +23,13 @@
   to narrow primitives, prevent dynamic computation and object spread
   composition, emit runtime code that cannot be exported via `export type`,
   and do not structurally match plain literal variables without casts; define
-  a literal union type (`<Name>`) paired with a pluralized frozen lookup
-  object (`<Name>s = Object.freeze({ ... } as const)`) instead:
+  a literal union type (`<Name>`) paired with a frozen `UPPER_SNAKE_CASE`
+  lookup constant (`<NAME> = Object.freeze({ ... } as const)`) instead:
 
   ```ts
   export type HashType = "id" | "unrestricted";
 
-  export const HashTypes = Object.freeze({
+  export const HASH_TYPE = Object.freeze({
     Id: "id",
     Unrestricted: "unrestricted",
   } as const satisfies Record<string, HashType>);
@@ -131,12 +131,12 @@
 
 - Entity casing MUST follow its semantic role:
 
-  - `UPPER_SNAKE_CASE` — primitive or configuration module-level constants
-    (e.g., `const MAX_SIZE = 100`).
+  - `UPPER_SNAKE_CASE` — primitive constants and pure key/value lookup
+    objects without methods or logic (e.g., `const MAX_SIZE = 100`,
+    `const UNIT = Object.freeze({ ... } as const)`).
 
-  - `PascalCase` — classes, interfaces, type aliases, ambient namespaces, and
-    constant lookup/namespace objects (e.g.,
-    `const CssMath = Object.freeze({ ... } as const)`).
+  - `PascalCase` — classes, interfaces, type aliases, ambient namespaces,
+    and constant objects containing methods or behavior (e.g., `Units`).
 
   - `camelCase` — functions, methods, parameters, local variables, and
     function-valued constants (e.g., `const parseXml = ...`).

@@ -498,12 +498,8 @@
       "projectFolder": "css/numeric-impl-types",
     },
     {
-      "packageName": "@positron/css-utils",
-      "projectFolder": "css/utils",
-    },
-    {
-      "packageName": "@positron/css-types",
-      "projectFolder": "css/types",
+      "packageName": "@positron/css-unit",
+      "projectFolder": "css/unit",
     },
     {
       "packageName": "@positron/css-parser",

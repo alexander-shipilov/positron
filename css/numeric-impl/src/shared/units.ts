@@ -1,13 +1,14 @@
 import type { Nullish } from "@positron/utils";
 
-import type { NumUnit, NumUnitType } from "../@x/css-numeric-types";
+import type { NumUnitType } from "../@x/css-numeric-types";
+import type { NumUnit } from "../@x/css-numeric-types";
 import type {
   CssCanonicalUnit,
   CssCompatibleUnit,
   CssDimension,
   CssUnitHelper,
-} from "../@x/css-utils";
-import { CssUnits } from "../@x/css-utils";
+} from "../@x/css-unit";
+import { CssUnits } from "../@x/css-unit";
 
 import { getUnitType } from "./get-unit-type";
 import { UnitsMatcher } from "./units-matcher";
