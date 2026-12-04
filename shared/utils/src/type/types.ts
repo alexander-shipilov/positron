@@ -1,8 +1,8 @@
 import type { Type } from "./type";
 
 /**
- * The {@link Types} enumeration specifies strings representing the name of the
- * built-in types.
+ * The {@link Types} constant defines a frozen lookup object mapping
+ * capitalized type names to their corresponding {@link Type} string literals.
  *
  * @public
  */

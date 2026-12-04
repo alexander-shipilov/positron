@@ -5,7 +5,7 @@ import { isNonNullable } from "../null/is-non-nullable";
  * `value` has the own property keyed by the given `key`.
  *
  * @remarks
- *   {@link hasOwnKey} determines whether the provided `value` conforms to the
+ * {@link hasOwnKey} determines whether the provided `value` conforms to the
  * type `Record<TKey, unknown>`.
  *
  * @example

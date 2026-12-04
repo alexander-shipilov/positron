@@ -1,10 +1,15 @@
 import type { Callable } from "./callable";
 
 /**
+ * The {@link CallableOverloads} type decomposes an overloaded callable
+ * signature `TCallable` into a union of individual {@link Callable}
+ * signatures (up to 10 overloads).
  *
  * @remarks
- * Recent versions of TypeScript matches any function against a generic
+ * Recent versions of TypeScript match any function against a generic
  * 10-overload type.
+ *
+ * @typeParam TCallable - The callable type to extract overload signatures from.
  *
  * @public
  */

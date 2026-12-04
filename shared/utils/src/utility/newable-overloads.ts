@@ -1,9 +1,17 @@
 import type { Newable } from "./newable";
 
 /**
+ * The {@link NewableOverloads} type decomposes an overloaded constructor
+ * signature `TNewable` into a union of individual {@link Newable}
+ * signatures (up to 10 overloads).
+ *
  * @remarks
  * Recent versions of TypeScript matches any function against a generic
+ * Recent versions of TypeScript match any function against a generic
  * 10-overload type.
+ *
+ * @typeParam TNewable - The constructor type to extract overload signatures
+ * from.
  *
  * @public
  */
