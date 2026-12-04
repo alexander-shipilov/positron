@@ -1,4 +1,4 @@
-# Package Structure Rules
+# PackageRef Structure Rules
 
 ## 1. Repository Layout
 
@@ -16,7 +16,7 @@
   `@positron/eslint-config` (or `@positron/eslint-config-react` for React
   packages) for linting, import sorting, and modifier ordering.
 
-## 2. Package Metadata and Documentation
+## 2. PackageRef Metadata and Documentation
 
 - Every package MUST contain a clear, descriptive `README.md` file in its root
   directory, regardless of whether the package is published.

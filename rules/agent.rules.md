@@ -46,6 +46,12 @@ AI agents processing packages, documentation, and tests in accordance with
 - Renaming local entities and function, method, or type parameters along with
   all references.
 
+- Formatting block layout when writing or updating code: placing variable
+  declarations at the top of their enclosing block followed by a blank line,
+  placing a blank line before `return` statements (when not alone in a block),
+  collapsing consecutive blank lines to one, and structuring conditional
+  branches as a `return` ladder (`ts-code.rules.md`).
+
 ### Prohibited
 
 - Altering runtime behavior or program logic.

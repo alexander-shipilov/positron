@@ -55,7 +55,79 @@
 - Every class property, method, and constructor MUST specify an explicit
   access modifier (`public`, `protected`, or `private`).
 
-## 3. Naming and Structural Constraints
+## 3. Block Structure and Control Flow
+
+- All local variable declarations (`const`, `let`) MUST be placed at the very
+  beginning of their enclosing block, followed by a single blank line before
+  subsequent statements.
+
+- A `return` statement MUST be the last statement in its block and MUST be
+  preceded by a single blank line (unless it is the sole statement in the
+  block).
+
+- Multiple consecutive blank lines MUST be collapsed into a single blank line.
+
+- Flat early `return` statements are permitted for simple guard checks or
+  case dispatching. However, when the primary path performs multi-line work
+  (such as loops or accumulation) while the fallback path returns a simple
+  default value, prefer structuring the conditional as a descending `return`
+  ladder:
+
+  ```ts
+  // Flat dispatch ladder (early returns for independent cases):
+  public negNumericValue($this: NumNumericValue): NumNumericValue {
+    const { impl } = this;
+
+    if ($this instanceof impl.CSSMathNegate) {
+      return impl.getMathUnaryInternalSlots($this).value;
+    }
+
+    if ($this instanceof impl.CSSUnitValue) {
+      const slots = impl.getUnitValueInternalSlots($this);
+
+      return new impl.CSSUnitValue(-slots.value, slots.unit);
+    }
+
+    return new impl.CSSMathNegate($this);
+  }
+
+  // Nested return ladder (positive branches with fallback returns):
+  protected collapseSameUnitArgs(
+    values: readonly [NumNumericValue, ...NumNumericValue[]],
+    reducer: (acc: number, value: number) => number,
+  ): Nullish<NumUnitValue> {
+    const { impl } = this;
+    const { CSSUnitValue } = impl;
+
+    if (values[0] instanceof CSSUnitValue) {
+      let { unit, value: result } = impl.getUnitValueInternalSlots(values[0]);
+
+      for (let i = 1; i < values.length; i++) {
+        const item = values[i];
+
+        if (item instanceof CSSUnitValue) {
+          const { unit: itemUnit, value: itemValue } =
+            impl.getUnitValueInternalSlots(item);
+
+          if (itemUnit === unit) {
+            result = reducer(result, itemValue);
+            unit = itemUnit;
+
+            continue;
+          }
+        }
+
+        return null;
+      }
+
+      return new CSSUnitValue(result, unit);
+    }
+
+    return null;
+  }
+  ```
+
+## 4. Naming and Structural Constraints
 
 - Entity casing MUST follow its semantic role:
 

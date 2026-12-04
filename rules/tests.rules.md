@@ -81,13 +81,13 @@ describe("abstract? class <Name><TParams>?", () => {
     });
   });
 
-  describe("<TParams>? new(<params>)", () => {
+  describe("new <TParams>?(<params>)", () => {
     it("should create / throw ... if <predicate>", () => {
       // ...
     });
   });
 
-  describe("<TParams>? (<params>)", () => {
+  describe("<TParams>?(<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
@@ -111,7 +111,7 @@ describe("abstract? class <Name><TParams>?", () => {
     });
   });
 
-  describe(".[Symbol.iterator](<params>)", () => {
+  describe(".[Symbols.iterator](<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
@@ -165,7 +165,7 @@ describe("interface <Name><TParams>?", () => {
 
 ```ts
 describe("enum <Name>", () => {
-  describe(".<Member>", () => {
+  describe(".<Symbols>", () => {
     it("should equal <value>", () => {
       // ...
     });
@@ -215,7 +215,7 @@ describe("type <Name><TParams>?", () => {
   index signature: `.[...<key>]` / `::[...<key>]`; computed or symbol key:
   `.[<symbol>]` / `::[<symbol>]`.
 
-- Member sub-blocks MUST follow this order: entity-level assertions -> static
+- Symbols sub-blocks MUST follow this order: entity-level assertions -> static
   properties -> static methods -> `new(...)` -> `(...)` -> index signatures ->
   instance properties -> instance methods.
 

@@ -205,7 +205,7 @@ Tags within a TSDoc block MUST appear in the following order:
   `{@link my-package#MyClass}`,
   `{@link @org/my-pkg/utils/helpers#(Parser:class).(parse:1)}`.
 
-## 6. Index Signatures and Computed / Symbol Keys
+## 6. Indexer Signatures and Computed / Symbols Keys
 
 Because `@microsoft/tsdoc` does not support declaration references to index
 signatures or symbol keys, they MUST be enclosed in backticks in the opening
@@ -221,7 +221,7 @@ line:
 
 - `[Symbol.iterator](): Iterator<T>` -> `` `Foo[Symbol.iterator]` method ``
 
-## 7. Nested and Anonymous Classes
+## 7. ParentOwner and Anonymous Classes
 
 Classes declared inside functions (`function foo() { class Bar {} }`) and
 anonymous class expressions (`static readonly Foo = class {}`) are not indexed
