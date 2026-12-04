@@ -10,10 +10,12 @@ describe("constant ENTITY_KIND", () => {
 
     expectTypeOf<Value>().toEqualTypeOf<EntityKind>();
     expect(ENTITY_KIND.Call).toBe("call");
+    expect(ENTITY_KIND.Constant).toBe("constant");
     expect(ENTITY_KIND.Function).toBe("function");
     expect(ENTITY_KIND.Indexer).toBe("indexer");
     expect(ENTITY_KIND.Interface).toBe("interface");
     expect(ENTITY_KIND.Method).toBe("method");
+    expect(ENTITY_KIND.Namespace).toBe("namespace");
     expect(ENTITY_KIND.New).toBe("new");
     expect(ENTITY_KIND.Package).toBe("package");
     expect(ENTITY_KIND.Param).toBe("param");

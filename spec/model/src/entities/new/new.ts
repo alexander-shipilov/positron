@@ -1,8 +1,8 @@
 import type { Callable } from "../../categories/callable/callable";
 import type { QuantifyOne } from "../../quantify/quantify-one";
+import type { Child } from "../child/child";
 import type { GenericEntity } from "../generic-entity";
 import type { Interface } from "../interface/interface";
-import type { Member } from "../member/member";
 
 import type { NewKind } from "./new-kind";
 
@@ -16,5 +16,7 @@ import type { NewKind } from "./new-kind";
  */
 export interface New<TCategory extends Callable = Callable>
   extends
-    GenericEntity<NewKind, null, TCategory>, //
-    Member<Interface, QuantifyOne> {}
+    Child<Interface, QuantifyOne>,
+    GenericEntity<NewKind, null, TCategory> {
+  //
+}

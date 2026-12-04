@@ -2,25 +2,19 @@ import type { Identifier } from "@positron/identifier";
 import type {
   Callable,
   Interface,
+  MemberQuantify,
   Method,
-  MethodQuantify,
   Package,
   PackageKey,
   Param,
   Property,
-  PropertyQuantify,
   Quantify,
   Reference,
   Typed,
   TypeParam,
   TypeParamQuantify,
 } from "@positron/spec-model";
-import {
-  ACCESS_QUANTIFY,
-  CATEGORY_KIND,
-  ENTITY_KIND,
-  QUANTIFY,
-} from "@positron/spec-model";
+import { CATEGORY_KIND, ENTITY_KIND, QUANTIFY } from "@positron/spec-model";
 
 export const REFERENCE: Reference = Object.freeze({
   kind: CATEGORY_KIND.Reference,
@@ -55,7 +49,7 @@ export function createCallable(
 
 export function createMethod(
   key: PropertyKey,
-  quantify: MethodQuantify = QUANTIFY.One,
+  quantify: MemberQuantify = QUANTIFY.One,
   typeParams: readonly TypeParam[] = [createTypeParam("T")],
 ): Method {
   return {
@@ -89,7 +83,7 @@ export function createParam(
 
 export function createProp(
   key: PropertyKey,
-  quantify: PropertyQuantify = ACCESS_QUANTIFY.ReadOnly,
+  quantify: MemberQuantify = QUANTIFY.One,
 ): Property {
   return {
     category: REFERENCE,

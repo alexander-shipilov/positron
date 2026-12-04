@@ -3,14 +3,16 @@ import { beforeEach, describe, expect, it } from "@jest/globals";
 import type { Identifier } from "@positron/identifier";
 import type {
   Call,
+  Constant,
   Func,
   Indexer,
   Interface,
+  Namespace,
   New,
   Type,
   Variable,
 } from "@positron/spec-model";
-import { ACCESS_QUANTIFY, ENTITY_KIND, QUANTIFY } from "@positron/spec-model";
+import { ENTITY_KIND, QUANTIFY } from "@positron/spec-model";
 
 import {
   createCallable,
@@ -37,13 +39,37 @@ describe(`class ${Formatter.name}`, () => {
       expect(formatter.format(PACKAGE)).toBe("package @positron/spec");
     });
 
+    it("should return `namespace <key>` if `entity` is `Namespace`", () => {
+      const entity: Namespace = {
+        category: REFERENCE,
+        key: "Core" as Identifier,
+        kind: ENTITY_KIND.Namespace,
+        parent: PACKAGE,
+        quantify: QUANTIFY.One,
+      };
+
+      expect(formatter.format(entity)).toBe("namespace Core");
+    });
+
+    it("should return `constant <key>` if `entity` is `Constant`", () => {
+      const entity: Constant = {
+        category: REFERENCE,
+        key: "VERSION" as Identifier,
+        kind: ENTITY_KIND.Constant,
+        parent: PACKAGE,
+        quantify: QUANTIFY.One,
+      };
+
+      expect(formatter.format(entity)).toBe("constant VERSION");
+    });
+
     it("should return `variable <key>` if `entity` is `Variable`", () => {
       const variable: Variable = {
         category: REFERENCE,
         key: "myConst" as Identifier,
         kind: ENTITY_KIND.Variable,
         parent: PACKAGE,
-        quantify: ACCESS_QUANTIFY.ReadOnly,
+        quantify: QUANTIFY.One,
       };
 
       expect(formatter.format(variable)).toBe("variable myConst");
@@ -204,86 +230,80 @@ describe(`class ${Formatter.name}`, () => {
 
     it("should return `: <key>` if `entity` is required identifier \
         `Property`", () => {
-      expect(
-        formatter.format(createProp("req", ACCESS_QUANTIFY.ReadOnly)),
-      ).toBe(": req");
+      expect(formatter.format(createProp("req", QUANTIFY.One))).toBe(": req");
     });
 
     it("should return `: <key>?` if `entity` is optional identifier \
         `Property`", () => {
-      expect(
-        formatter.format(createProp("opt", ACCESS_QUANTIFY.ReadWrite)),
-      ).toBe(": opt?");
+      expect(formatter.format(createProp("opt", QUANTIFY.ZeroOne))).toBe(
+        ": opt?",
+      );
     });
 
     it("should return `: [<number>]?` if `entity` is numeric \
         `Property`", () => {
-      expect(formatter.format(createProp(0, ACCESS_QUANTIFY.ReadOnly))).toBe(
-        ": [0]",
-      );
-      expect(formatter.format(createProp(42, ACCESS_QUANTIFY.ReadWrite))).toBe(
+      expect(formatter.format(createProp(0, QUANTIFY.One))).toBe(": [0]");
+      expect(formatter.format(createProp(42, QUANTIFY.ZeroOne))).toBe(
         ": [42]?",
       );
     });
 
     it('should return `: ["<string>"]?` if `entity` is non-identifier \
         string `Property`', () => {
-      expect(
-        formatter.format(createProp("non-id", ACCESS_QUANTIFY.ReadOnly)),
-      ).toBe(': ["non-id"]');
-      expect(
-        formatter.format(createProp("with space", ACCESS_QUANTIFY.ReadWrite)),
-      ).toBe(': ["with space"]?');
+      expect(formatter.format(createProp("non-id", QUANTIFY.One))).toBe(
+        ': ["non-id"]',
+      );
+      expect(formatter.format(createProp("with space", QUANTIFY.ZeroOne))).toBe(
+        ': ["with space"]?',
+      );
     });
 
     it("should return `: [Symbol(...)]?` if `entity` is symbol \
         `Property`", () => {
       const sym = Symbol("custom");
 
-      expect(formatter.format(createProp(sym, ACCESS_QUANTIFY.ReadOnly))).toBe(
+      expect(formatter.format(createProp(sym, QUANTIFY.One))).toBe(
         ": [Symbol(custom)]",
       );
       expect(
-        formatter.format(
-          createProp(Symbol.iterator, ACCESS_QUANTIFY.ReadWrite),
-        ),
+        formatter.format(createProp(Symbol.iterator, QUANTIFY.ZeroOne)),
       ).toBe(": [Symbol(Symbol.iterator)]?");
     });
 
     it("should return `: <TParams>?<key>?(<params>)` if `entity` is \
         identifier `Method`", () => {
-      expect(
-        formatter.format(createMethod("req", ACCESS_QUANTIFY.ReadOnly)),
-      ).toBe(": <T>req(a, b?, ...c)");
-      expect(
-        formatter.format(createMethod("opt", ACCESS_QUANTIFY.ReadWrite)),
-      ).toBe(": <T>opt?(a, b?, ...c)");
-      expect(
-        formatter.format(createMethod("plain", ACCESS_QUANTIFY.ReadOnly, [])),
-      ).toBe(": plain(a, b?, ...c)");
+      expect(formatter.format(createMethod("req", QUANTIFY.One))).toBe(
+        ": <T>req(a, b?, ...c)",
+      );
+      expect(formatter.format(createMethod("opt", QUANTIFY.ZeroOne))).toBe(
+        ": <T>opt?(a, b?, ...c)",
+      );
+      expect(formatter.format(createMethod("plain", QUANTIFY.One, []))).toBe(
+        ": plain(a, b?, ...c)",
+      );
     });
 
     it("should return `: <TParams>?[<number>](<params>)` if `entity` is \
         numeric `Method`", () => {
-      expect(formatter.format(createMethod(0, ACCESS_QUANTIFY.ReadOnly))).toBe(
+      expect(formatter.format(createMethod(0, QUANTIFY.One))).toBe(
         ": <T>[0](a, b?, ...c)",
       );
     });
 
     it('should return `: <TParams>?["<string>"](<params>)` if `entity` is \
         non-identifier string `Method`', () => {
-      expect(
-        formatter.format(createMethod("non-id", ACCESS_QUANTIFY.ReadOnly)),
-      ).toBe(': <T>["non-id"](a, b?, ...c)');
+      expect(formatter.format(createMethod("non-id", QUANTIFY.One))).toBe(
+        ': <T>["non-id"](a, b?, ...c)',
+      );
     });
 
     it("should return `: <TParams>?[Symbol(...)](<params>)` if `entity` is \
         symbol `Method`", () => {
       const sym = Symbol("myMethod");
 
-      expect(
-        formatter.format(createMethod(sym, ACCESS_QUANTIFY.ReadOnly)),
-      ).toBe(": <T>[Symbol(myMethod)](a, b?, ...c)");
+      expect(formatter.format(createMethod(sym, QUANTIFY.One))).toBe(
+        ": <T>[Symbol(myMethod)](a, b?, ...c)",
+      );
     });
   });
 });

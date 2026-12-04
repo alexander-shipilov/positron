@@ -1,7 +1,7 @@
 import type { Reference } from "../../categories/reference/reference";
-import type { QuantifyOne } from "../../quantify/quantify-one";
+import type { Child } from "../child/child";
 import type { GenericEntity } from "../generic-entity";
-import type { Member } from "../member/member";
+import type { GlobalQuantify } from "../global/global-quantify";
 
 import type { PackageKey } from "./package-key";
 import type { PackageKind } from "./package-kind";
@@ -16,5 +16,7 @@ import type { PackageKind } from "./package-kind";
  */
 export interface Package<TKey extends PackageKey = PackageKey>
   extends
-    GenericEntity<PackageKind, TKey, Reference>, //
-    Member<null, QuantifyOne> {}
+    Child<null, GlobalQuantify>,
+    GenericEntity<PackageKind, TKey, Reference> {
+  //
+}

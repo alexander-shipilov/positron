@@ -1,9 +1,9 @@
 import type { Typed } from "../../categories/typed/typed";
 import type { IdentityKey } from "../../key/identity-key";
 import type { QuantifyOne } from "../../quantify/quantify-one";
+import type { Child } from "../child/child";
 import type { GenericEntity } from "../generic-entity";
-import type { Member } from "../member/member";
-import type { Package } from "../package/package";
+import type { GlobalParent } from "../global/global-parent";
 
 import type { TypeKind } from "./type-kind";
 
@@ -22,5 +22,7 @@ export interface Type<
   TCategory extends Typed = Typed,
 >
   extends
-    GenericEntity<TypeKind, TKey, TCategory>, //
-    Member<Package, QuantifyOne> {}
+    Child<GlobalParent, QuantifyOne>,
+    GenericEntity<TypeKind, TKey, TCategory> {
+  //
+}

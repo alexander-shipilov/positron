@@ -20,7 +20,7 @@ export class QualifiedRefFormatter extends RefFormatter {
       const chain = this.collectChain(entity);
       const body = chain.reduceRight(
         (acc, item) => this.appendSegment(acc, item),
-        "",
+        entity.category.kind === CATEGORY_KIND.Callable ? "()" : "",
       );
       const prefix = entity.kind === ENTITY_KIND.New ? "new " : "";
 
@@ -35,12 +35,10 @@ export class QualifiedRefFormatter extends RefFormatter {
    * entity segment to the accumulated reference path.
    */
   protected appendSegment(acc: string, entity: Entity): string {
-    const key =
+    const segment =
       entity.kind === ENTITY_KIND.Indexer
         ? this.formatQuantifiedKey(entity)
         : this.formatKey(entity);
-    const segment =
-      key + (entity.category.kind === CATEGORY_KIND.Callable ? "()" : "");
 
     if (acc === "" || acc.startsWith("(") || acc.startsWith("[")) {
       return segment + acc;

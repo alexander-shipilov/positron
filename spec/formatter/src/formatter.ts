@@ -36,7 +36,7 @@ export class Formatter extends BaseFormatter {
   }
 
   /**
-   * The {@link Formatter.formatCallable} method formats a function
+   * The {@link Formatter.formatCallable} method formats a function-like
    * signature body.
    */
   protected formatCallable(entity: Call | Func | Method | New): string {

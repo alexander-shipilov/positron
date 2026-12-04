@@ -1,25 +1,27 @@
 import type { Reference } from "../../categories/reference/reference";
+import type { Child } from "../child/child";
 import type { GenericEntity } from "../generic-entity";
-import type { Interface } from "../interface/interface";
-import type { Member } from "../member/member";
+import type { MemberParent } from "../member/member-parent";
+import type { MemberQuantify } from "../member/member-quantify";
 
 import type { PropertyKind } from "./property-kind";
-import type { PropertyQuantify } from "./property-quantify";
 
 /**
- * The {@link Property} interface represents a property member declared on an
- * {@link Interface}.
+ * The {@link Property} interface represents a property member declared on a
+ * {@link MemberParent}.
  *
  * @typeParam TKey - The `PropertyKey` name or symbol of the property.
  *
- * @typeParam TQuantify - The {@link PropertyQuantify} mutability literal.
+ * @typeParam TQuantify - The {@link MemberQuantify} mutability literal.
  *
  * @public
  */
 export interface Property<
   TKey extends PropertyKey = PropertyKey,
-  TQuantify extends PropertyQuantify = PropertyQuantify,
+  TQuantify extends MemberQuantify = MemberQuantify,
 >
   extends
-    GenericEntity<PropertyKind, TKey, Reference>, //
-    Member<Interface, TQuantify> {}
+    Child<MemberParent, TQuantify>,
+    GenericEntity<PropertyKind, TKey, Reference> {
+  //
+}
