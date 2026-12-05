@@ -1,5 +1,6 @@
 import type { Nullable, Nullish } from "@positron/utils";
 
+import type { StreamEntry } from "./stream-entry";
 import type { StreamItem } from "./stream-item";
 
 /**
@@ -21,7 +22,15 @@ import type { StreamItem } from "./stream-item";
  *
  * @public
  */
-export interface Stream<TItem extends StreamItem> {
+export interface Stream<TItem extends StreamItem> //
+  extends Iterable<StreamEntry<TItem>, StreamEntry<null>> {
+  /**
+   * The {@link Stream.index} read-only property returns the zero-based index
+   * of the most recently consumed item, `-1` before any item has been
+   * consumed, or the total item count once the end of the stream is reached.
+   */
+  readonly index: number;
+
   /**
    * The {@link Stream.consume} method reads the item at the current
    * cursor position and advances the cursor to the next item.

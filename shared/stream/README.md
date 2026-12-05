@@ -26,6 +26,11 @@ stream.consume(); // "a"
 stream.consume(); // "b"
 stream.consume(); // "c"
 stream.consume(); // null
+
+// Iterate with zero-based indices
+for (const [item, index] of stream) {
+  console.log(item, index);
+}
 ```
 
 ## Contract Testing
@@ -38,6 +43,10 @@ import { describe } from "@jest/globals";
 import { testStream } from "@positron/stream";
 
 describe("CustomStream", () => {
-  testStream((items) => new CustomStream(items));
+  testStream(
+    (items) => new CustomStream(items),
+    (count) => Array.from({ length: count }, (_, index) => index),
+  );
 });
 ```
+

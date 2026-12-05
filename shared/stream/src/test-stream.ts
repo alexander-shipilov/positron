@@ -24,6 +24,48 @@ export function testStream<TItem extends StreamItem>(
   createItems: TestStreamItemsFactory<TItem>,
 ): void {
   describe("interface Stream<TItem>", () => {
+    describe(".index", () => {
+      it("should start at `-1` before any item is consumed", () => {
+        const stream = createStream(createItems(2));
+
+        expect(stream.index).toBe(-1);
+      });
+
+      it("should increment on each `.consume()` and stop advancing after \
+          EOF", () => {
+        const items = createItems(2);
+        const stream = createStream(items);
+
+        expect(stream.consume()).toBe(items[0]);
+        expect(stream.index).toBe(0);
+
+        expect(stream.consume()).toBe(items[1]);
+        expect(stream.index).toBe(1);
+
+        expect(stream.consume()).toBeNull();
+        expect(stream.index).toBe(2);
+
+        expect(stream.consume()).toBeNull();
+        expect(stream.index).toBe(2);
+      });
+
+      it("should not change on `.peek()` or `.lookahead()` and should \
+          decrement on `.reconsume()`", () => {
+        const items = createItems(2);
+        const stream = createStream(items);
+
+        stream.peek(1);
+        stream.lookahead(2);
+        expect(stream.index).toBe(-1);
+
+        stream.consume();
+        expect(stream.index).toBe(0);
+
+        stream.reconsume();
+        expect(stream.index).toBe(-1);
+      });
+    });
+
     describe(".consume()", () => {
       it("should return `null` immediately if the stream is empty", () => {
         const stream = createStream(createItems(0));
@@ -234,6 +276,34 @@ export function testStream<TItem extends StreamItem>(
         stream.reconsume();
         expect(stream.peek()).toBeNull();
         expect(stream.consume()).toBeNull();
+      });
+    });
+
+    describe("[Symbol.iterator]()", () => {
+      it("should yield `[item, index]` entries until `null` and return \
+          `[null, index]` on completion", () => {
+        const items = createItems(3);
+        const stream = createStream(items);
+        const collected: [TItem, number][] = [];
+
+        for (const entry of stream) {
+          collected.push(entry);
+        }
+
+        expect(collected).toEqual([
+          [items[0], 0],
+          [items[1], 1],
+          [items[2], 2],
+        ]);
+        expect(stream.index).toBe(3);
+      });
+
+      it("should complete immediately with `[null, 0]` if the stream is \
+          empty", () => {
+        const stream = createStream(createItems(0));
+        const iterator = stream[Symbol.iterator]();
+
+        expect(iterator.next()).toEqual({ done: true, value: [null, 0] });
       });
     });
   });

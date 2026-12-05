@@ -1,8 +1,10 @@
 import type { Nullable, Nullish } from "@positron/utils";
 
 import type { Stream } from "./stream";
+import type { StreamEntry } from "./stream-entry";
 import type { StreamItem } from "./stream-item";
 import type { StreamNext } from "./stream-next";
+import { StreamIterator } from "./stream-iterator";
 
 const read = Symbol("read");
 
@@ -32,10 +34,23 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
   #consumed: Nullable<TItem> = undefined;
 
   /**
+   * The `#index` property stores the zero-based index of the last consumed
+   * item.
+   */
+  #index: number = -1;
+
+  /**
    * The `#next` read-only property holds the underlying source reader
    * function.
    */
   readonly #next: StreamNext<TItem>;
+
+  /**
+   * {@inheritDoc Stream.index}
+   */
+  public get index(): number {
+    return this.#index;
+  }
 
   /**
    * The {@link GenericStream} constructor creates a new {@link GenericStream}
@@ -56,6 +71,8 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
     if (this.#consumed !== null) {
       const cache = this.#cache;
 
+      this.#index += 1;
+
       if (cache.length === 0) {
         item = this.#consumed = this.#next();
       } else {
@@ -74,6 +91,7 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
     if (count >= 1) {
       if (this.#consumed !== null) {
         this[read](count);
+
         // Return a shallow copy to prevent external mutation of the cache.
         return this.#cache.slice(0, count);
       }
@@ -106,9 +124,20 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
    */
   public reconsume(): void {
     if (this.#consumed != undefined) {
+      this.#index -= 1;
       this.#cache.unshift(this.#consumed);
       this.#consumed = undefined;
     }
+  }
+
+  /**
+   * The `GenericStream[Symbol.iterator]` method returns a
+   * {@link StreamIterator} yielding `[item, index]` entries from this stream.
+   *
+   * @returns A {@link StreamIterator} for this stream.
+   */
+  public [Symbol.iterator](): Iterator<StreamEntry<TItem>, StreamEntry<null>> {
+    return new StreamIterator(this);
   }
 
   /**
