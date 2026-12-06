@@ -1,178 +1,28 @@
-/**
- * The {@link AtKeywordTokenKind} type represents the `"at-keyword"` token
- * discriminant literal.
- *
- * @public
- */
-export type AtKeywordTokenKind = "at-keyword";
-
-/**
- * The {@link BadStringTokenKind} type represents the `"bad-string"` token
- * discriminant literal.
- *
- * @public
- */
-export type BadStringTokenKind = "bad-string";
-
-/**
- * The {@link BadUrlTokenKind} type represents the `"bad-url"` token
- * discriminant literal.
- *
- * @public
- */
-export type BadUrlTokenKind = "bad-url";
-
-/**
- * The {@link CdcTokenKind} type represents the `"CDC"` token discriminant
- * literal.
- *
- * @public
- */
-export type CdcTokenKind = "CDC";
-
-/**
- * The {@link CdoTokenKind} type represents the `"CDO"` token discriminant
- * literal.
- *
- * @public
- */
-export type CdoTokenKind = "CDO";
-
-/**
- * The {@link ColonTokenKind} type represents the `"colon"` token discriminant
- * literal.
- *
- * @public
- */
-export type ColonTokenKind = "colon";
-
-/**
- * The {@link CommaTokenKind} type represents the `"comma"` token discriminant
- * literal.
- *
- * @public
- */
-export type CommaTokenKind = "comma";
-
-/**
- * The {@link DelimTokenKind} type represents the `"delim"` token discriminant
- * literal.
- *
- * @public
- */
-export type DelimTokenKind = "delim";
-
-/**
- * The {@link DimensionTokenKind} type represents the `"dimension"` token
- * discriminant literal.
- *
- * @public
- */
-export type DimensionTokenKind = "dimension";
-
-/**
- * The {@link FunctionTokenKind} type represents the `"function"` token
- * discriminant literal.
- *
- * @public
- */
-export type FunctionTokenKind = "function";
-
-/**
- * The {@link HashTokenKind} type represents the `"hash"` token discriminant
- * literal.
- *
- * @public
- */
-export type HashTokenKind = "hash";
-
-/**
- * The {@link IdentTokenKind} type represents the `"ident"` token discriminant
- * literal.
- *
- * @public
- */
-export type IdentTokenKind = "ident";
-
-/**
- * The {@link LeftCurlyBracketTokenKind} type represents the `"{"` token
- * discriminant literal.
- *
- * @public
- */
-export type LeftCurlyBracketTokenKind = "{";
-
-/**
- * The {@link LeftParenTokenKind} type represents the `"("` token discriminant
- * literal.
- *
- * @public
- */
-export type LeftParenTokenKind = "(";
-
-/**
- * The {@link LeftSquareBracketTokenKind} type represents the `"["` token
- * discriminant literal.
- *
- * @public
- */
-export type LeftSquareBracketTokenKind = "[";
-
-/**
- * The {@link NumberTokenKind} type represents the `"number"` token
- * discriminant literal.
- *
- * @public
- */
-export type NumberTokenKind = "number";
-
-/**
- * The {@link PercentageTokenKind} type represents the `"percentage"` token
- * discriminant literal.
- *
- * @public
- */
-export type PercentageTokenKind = "percentage";
-
-/**
- * The {@link RightCurlyBracketTokenKind} type represents the `"}"` token
- * discriminant literal.
- *
- * @public
- */
-export type RightCurlyBracketTokenKind = "}";
-
-/**
- * The {@link RightParenTokenKind} type represents the `")"` token
- * discriminant literal.
- *
- * @public
- */
-export type RightParenTokenKind = ")";
-
-/**
- * The {@link RightSquareBracketTokenKind} type represents the `"]"` token
- * discriminant literal.
- *
- * @public
- */
-export type RightSquareBracketTokenKind = "]";
-
-/**
- * The {@link SemicolonTokenKind} type represents the `"semicolon"` token
- * discriminant literal.
- *
- * @public
- */
-export type SemicolonTokenKind = "semicolon";
-
-/**
- * The {@link StringTokenKind} type represents the `"string"` token
- * discriminant literal.
- *
- * @public
- */
-export type StringTokenKind = "string";
+import type { TokenKindAtKeyword } from "./token-kind-at-keyword";
+import type { TokenKindBadString } from "./token-kind-bad-string";
+import type { TokenKindBadUrl } from "./token-kind-bad-url";
+import type { TokenKindCdc } from "./token-kind-cdc";
+import type { TokenKindCdo } from "./token-kind-cdo";
+import type { TokenKindColon } from "./token-kind-colon";
+import type { TokenKindComma } from "./token-kind-comma";
+import type { TokenKindDelim } from "./token-kind-delim";
+import type { TokenKindDimension } from "./token-kind-dimension";
+import type { TokenKindFunction } from "./token-kind-function";
+import type { TokenKindHash } from "./token-kind-hash";
+import type { TokenKindIdent } from "./token-kind-ident";
+import type { TokenKindLeftCurlyBracket } from "./token-kind-left-curly-bracket";
+import type { TokenKindLeftParen } from "./token-kind-left-paren";
+import type { TokenKindLeftSquareBracket } from "./token-kind-left-square-bracket";
+import type { TokenKindNumber } from "./token-kind-number";
+import type { TokenKindPercentage } from "./token-kind-percentage";
+import type { TokenKindRightCurlyBracket } from "./token-kind-right-curly-bracket";
+import type { TokenKindRightParen } from "./token-kind-right-paren";
+import type { TokenKindRightSquareBracket } from "./token-kind-right-square-bracket";
+import type { TokenKindSemicolon } from "./token-kind-semicolon";
+import type { TokenKindString } from "./token-kind-string";
+import type { TokenKindUnicodeRange } from "./token-kind-unicode-range";
+import type { TokenKindUrl } from "./token-kind-url";
+import type { TokenKindWhitespace } from "./token-kind-whitespace";
 
 /**
  * The {@link TokenKind} type represents the union of discriminant string
@@ -181,55 +31,31 @@ export type StringTokenKind = "string";
  * @public
  */
 export type TokenKind =
-  | AtKeywordTokenKind
-  | BadStringTokenKind
-  | BadUrlTokenKind
-  | CdcTokenKind
-  | CdoTokenKind
-  | ColonTokenKind
-  | CommaTokenKind
-  | DelimTokenKind
-  | DimensionTokenKind
-  | FunctionTokenKind
-  | HashTokenKind
-  | IdentTokenKind
-  | LeftCurlyBracketTokenKind
-  | LeftParenTokenKind
-  | LeftSquareBracketTokenKind
-  | NumberTokenKind
-  | PercentageTokenKind
-  | RightCurlyBracketTokenKind
-  | RightParenTokenKind
-  | RightSquareBracketTokenKind
-  | SemicolonTokenKind
-  | StringTokenKind
-  | UnicodeRangeTokenKind
-  | UrlTokenKind
-  | WhitespaceTokenKind;
-
-/**
- * The {@link UnicodeRangeTokenKind} type represents the `"unicode-range"`
- * token discriminant literal.
- *
- * @public
- */
-export type UnicodeRangeTokenKind = "unicode-range";
-
-/**
- * The {@link UrlTokenKind} type represents the `"url"` token discriminant
- * literal.
- *
- * @public
- */
-export type UrlTokenKind = "url";
-
-/**
- * The {@link WhitespaceTokenKind} type represents the `"whitespace"` token
- * discriminant literal.
- *
- * @public
- */
-export type WhitespaceTokenKind = "whitespace";
+  | TokenKindAtKeyword
+  | TokenKindBadString
+  | TokenKindBadUrl
+  | TokenKindCdc
+  | TokenKindCdo
+  | TokenKindColon
+  | TokenKindComma
+  | TokenKindDelim
+  | TokenKindDimension
+  | TokenKindFunction
+  | TokenKindHash
+  | TokenKindIdent
+  | TokenKindLeftCurlyBracket
+  | TokenKindLeftParen
+  | TokenKindLeftSquareBracket
+  | TokenKindNumber
+  | TokenKindPercentage
+  | TokenKindRightCurlyBracket
+  | TokenKindRightParen
+  | TokenKindRightSquareBracket
+  | TokenKindSemicolon
+  | TokenKindString
+  | TokenKindUnicodeRange
+  | TokenKindUrl
+  | TokenKindWhitespace;
 
 /**
  * The {@link TOKEN_KIND} constant defines frozen discriminant string literals

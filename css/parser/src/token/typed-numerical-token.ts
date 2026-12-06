@@ -1,4 +1,4 @@
-import type { TokenKind } from "../token-kind/token-kind";
+import type { TokenKindTypedNumerical } from "../token-kind/token-kind-typed-numerical";
 
 import type { NumericalToken } from "./numerical-token";
 import type { NumericalType } from "./numerical-type";
@@ -8,12 +8,13 @@ import type { NumericalType } from "./numerical-type";
  * {@link NumericalToken} carrying a {@link NumericalType} flag (`"integer"`
  * or `"number"`).
  *
- * @typeParam TType - The specific {@link TokenKind} discriminant of the token.
+ * @typeParam TType - The specific {@link TokenKindTypedNumerical} discriminant
+ * of the token.
  *
  * @public
  */
 export interface TypedNumericalToken<
-  TType extends TokenKind,
+  TType extends TokenKindTypedNumerical = TokenKindTypedNumerical,
 > extends NumericalToken<TType> {
   /**
    * The {@link TypedNumericalToken.numericalType} read-only property returns
