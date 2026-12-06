@@ -21,18 +21,30 @@ describe(`class ${CodePointStream.name}`, () => {
         surrogate pairs", () => {
       const stream = new CodePointStream("a😀b");
 
+      expect(stream.index).toBe(0);
       expect(stream.peek()).toBe(0x61);
       expect(stream.peek(1)).toBe(0x1f600);
       expect(stream.peek(2)).toBe(0x62);
       expect(stream.peek(3)).toBeNull();
+      expect(stream.index).toBe(0);
 
       expect(stream.consume()).toBe(0x61);
-      expect(stream.consume()).toBe(0x1f600);
+      expect(stream.index).toBe(1);
 
-      stream.reconsume();
       expect(stream.consume()).toBe(0x1f600);
+      expect(stream.index).toBe(3);
+
+      expect(stream.reconsume()).toBe(0x1f600);
+      expect(stream.index).toBe(1);
+
+      expect(stream.consume()).toBe(0x1f600);
+      expect(stream.index).toBe(3);
+
       expect(stream.consume()).toBe(0x62);
+      expect(stream.index).toBe(4);
+
       expect(stream.consume()).toBeNull();
+      expect(stream.index).toBe(4);
     });
   });
 });

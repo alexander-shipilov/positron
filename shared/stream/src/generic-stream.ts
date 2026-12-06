@@ -1,4 +1,4 @@
-import type { Nullable, Nullish } from "@positron/utils";
+import type { Nullable, Nullish, Optional } from "@positron/utils";
 
 import type { Stream } from "./stream";
 import type { StreamEntry } from "./stream-entry";
@@ -123,12 +123,18 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
   /**
    * {@inheritDoc Stream.reconsume}
    */
-  public reconsume(): void {
-    if (this.#consumed != null) {
+  public reconsume(): Optional<TItem> {
+    const item = this.#consumed;
+
+    if (item != null) {
       this.#count -= 1;
-      this.#cache.unshift(this.#consumed);
+      this.#cache.unshift(item);
       this.#consumed = undefined;
+
+      return item;
     }
+
+    return undefined;
   }
 
   /**

@@ -1,4 +1,4 @@
-import type { Nullable, Nullish } from "@positron/utils";
+import type { Nullable, Nullish, Optional } from "@positron/utils";
 
 import type { StreamEntry } from "./stream-entry";
 import type { StreamItem } from "./stream-item";
@@ -105,6 +105,9 @@ export interface Stream<TItem extends StreamItem> //
    * without an intervening {@link Stream.consume} are idempotent and behave
    * as a single call. Calling this method before any item has been consumed
    * or after `null` has been consumed is a safe no-op.
+   *
+   * @returns The reconsumed item if pushed back onto the stream;
+   * otherwise, `undefined`.
    */
-  reconsume(): void;
+  reconsume(): Optional<TItem>;
 }

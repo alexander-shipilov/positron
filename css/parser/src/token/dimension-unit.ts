@@ -1,8 +1,9 @@
-import type { CodePoint } from "../input-stream/code-point";
+import type { CodePoint } from "@positron/unicode";
 
 /**
  * The {@link DimensionUnit} type represents a non-empty sequence of
- * {@link CodePoint} objects forming the unit of a {@link DimensionToken}.
+ * {@link @positron/unicode#CodePoint} values forming the unit of a
+ * {@link DimensionToken}.
  *
  * @public
  */

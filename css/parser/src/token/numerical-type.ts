@@ -1,21 +1,18 @@
 /**
- * The {@link NumericalType} enumeration represents the numeric type flag of a
- * {@link NumberToken} or {@link DimensionToken}.
- *
- * @remarks
- *   See https://w3.org.
+ * The {@link NumericalType} type represents the numeric type flag literals of
+ * a {@link NumberToken} or {@link DimensionToken}.
  *
  * @public
  */
-export enum NumericalType {
-  /**
-   * The {@link NumericalType.Integer} member indicates an integer literal.
-   */
-  Integer = "integer",
+export type NumericalType = "integer" | "number";
 
-  /**
-   * The {@link NumericalType.Number} member indicates a floating-point or
-   * scientific-notation number literal.
-   */
-  Number = "number",
-}
+/**
+ * The {@link NUMERICAL_TYPE} constant defines frozen numeric type flag
+ * literals for {@link NumberToken} and {@link DimensionToken}.
+ *
+ * @public
+ */
+export const NUMERICAL_TYPE = Object.freeze({
+  Integer: "integer",
+  Number: "number",
+} as const satisfies { [K in NumericalType as Capitalize<K>]: K });

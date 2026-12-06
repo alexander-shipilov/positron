@@ -1,18 +1,60 @@
-import type { TokenType } from "./token-type";
+import type {
+  AtKeywordToken,
+  BadStringToken,
+  BadUrlToken,
+  CdcToken,
+  CdoToken,
+  ColonToken,
+  CommaToken,
+  DelimToken,
+  DimensionToken,
+  FunctionToken,
+  HashToken,
+  IdentToken,
+  LeftCurlyBracketToken,
+  LeftParenToken,
+  LeftSquareBracketToken,
+  NumberToken,
+  PercentageToken,
+  RightCurlyBracketToken,
+  RightParenToken,
+  RightSquareBracketToken,
+  SemicolonToken,
+  StringToken,
+  UnicodeRangeToken,
+  UrlToken,
+  WhitespaceToken,
+} from "./tokens";
 
 /**
- * The {@link Token} abstract class represents the base class for all CSS
- * Syntax Module Level 3 tokens.
- *
- * @typeParam TType - The specific {@link TokenType} discriminant of the token.
+ * The {@link Token} type represents the discriminated union of all 25
+ * concrete CSS Syntax Module Level 3 token interfaces.
  *
  * @public
  */
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
-export abstract class Token<TType extends TokenType = TokenType> {
-  /**
-   * The {@link Token."type"} read-only property returns the {@link TokenType}
-   * discriminant of this token.
-   */
-  public abstract readonly type: TType;
-}
+export type Token =
+  | AtKeywordToken
+  | BadStringToken
+  | BadUrlToken
+  | CdcToken
+  | CdoToken
+  | ColonToken
+  | CommaToken
+  | DelimToken
+  | DimensionToken
+  | FunctionToken
+  | HashToken
+  | IdentToken
+  | LeftCurlyBracketToken
+  | LeftParenToken
+  | LeftSquareBracketToken
+  | NumberToken
+  | PercentageToken
+  | RightCurlyBracketToken
+  | RightParenToken
+  | RightSquareBracketToken
+  | SemicolonToken
+  | StringToken
+  | UnicodeRangeToken
+  | UrlToken
+  | WhitespaceToken;

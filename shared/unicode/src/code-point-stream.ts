@@ -1,4 +1,4 @@
-import type { Nullish } from "@positron/utils";
+import type { Nullish, Optional } from "@positron/utils";
 import { AbstractStream } from "@positron/stream";
 
 import type { CodePoint } from "./code-point/code-point";
@@ -17,22 +17,20 @@ export class CodePointStream
   extends AbstractStream<CodePoint>
   implements TextStream<CodePoint>
 {
+  /**
+   * {@inheritDoc TextStream.source}
+   */
+  public readonly source: string;
+
   #index: number = 0;
 
-  readonly #source: string;
+  #readIndex: number = 0;
 
   /**
    * {@inheritDoc TextStream.index}
    */
   public get index(): number {
     return this.#index;
-  }
-
-  /**
-   * {@inheritDoc TextStream.source}
-   */
-  public get source(): string {
-    return this.#source;
   }
 
   /**
@@ -44,17 +42,43 @@ export class CodePointStream
   public constructor(source: string) {
     super();
 
-    this.#source = source;
+    this.source = source;
+  }
+
+  /**
+   * {@inheritDoc @positron/stream#Stream.consume}
+   */
+  public override consume(): Nullish<CodePoint> {
+    const codePoint = super.consume();
+
+    if (codePoint !== null) {
+      this.#index += getCodePointLength(codePoint);
+    }
+
+    return codePoint;
+  }
+
+  /**
+   * {@inheritDoc @positron/stream#Stream.reconsume}
+   */
+  public override reconsume(): Optional<CodePoint> {
+    const codePoint = super.reconsume();
+
+    if (codePoint !== undefined) {
+      this.#index -= getCodePointLength(codePoint);
+    }
+
+    return codePoint;
   }
 
   /**
    * {@inheritDoc @positron/stream#AbstractStream.next}
    */
   protected override next(): Nullish<CodePoint> {
-    const codePoint = codePointAt(this.#source, this.#index);
+    const codePoint = codePointAt(this.source, this.#readIndex);
 
     if (codePoint !== null) {
-      this.#index += getCodePointLength(codePoint);
+      this.#readIndex += getCodePointLength(codePoint);
     }
 
     return codePoint;

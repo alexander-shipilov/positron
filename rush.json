@@ -440,23 +440,6 @@
       "packageName": "@positron/utils",
       "projectFolder": "shared/utils",
     },
-    /** spec */
-    {
-      "packageName": "@positron/spec-formatter",
-      "projectFolder": "spec/formatter",
-    },
-    {
-      "packageName": "@positron/spec-shared",
-      "projectFolder": "spec/shared",
-    },
-    {
-      "packageName": "@positron/spec-model",
-      "projectFolder": "spec/model",
-    },
-    {
-      "packageName": "@positron/spec-signature",
-      "projectFolder": "spec/signature",
-    },
     {
       "packageName": "@positron/unicode",
       "projectFolder": "shared/unicode"
@@ -465,6 +448,25 @@
       "packageName": "@positron/unicode-classifier",
       "projectFolder": "shared/unicode-classifier"
     },
+    /** spec */
+    {
+      "packageName": "@positron/spec-formatter",
+      "projectFolder": "spec/formatter",
+    },
+    {
+      "packageName": "@positron/spec-model",
+      "projectFolder": "spec/model",
+    },
+    /*
+    {
+      "packageName": "@positron/spec-shared",
+      "projectFolder": "spec/shared",
+    },
+    {
+      "packageName": "@positron/spec-signature",
+      "projectFolder": "spec/signature",
+    },
+    */
     /** react-* */
 	/*
     {
@@ -505,12 +507,6 @@
       "packageName": "@positron/css-parser",
       "projectFolder": "css/parser",
     },
-    /*
-    {
-      "packageName": "@positron/css-parser-types",
-      "projectFolder": "css/parser-types",
-    },
-    */
     /** misc */
 	/*
     {

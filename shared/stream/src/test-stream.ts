@@ -233,7 +233,7 @@ export function testStream<TItem extends StreamItem>(
         const [a, b] = items;
         const stream = createStream(items);
 
-        stream.reconsume();
+        expect(stream.reconsume()).toBeUndefined();
         expect(stream.peek()).toBe(a);
         expect(stream.consume()).toBe(a);
         expect(stream.consume()).toBe(b);
@@ -245,7 +245,7 @@ export function testStream<TItem extends StreamItem>(
         const stream = createStream(items);
 
         expect(stream.consume()).toBe(a);
-        stream.reconsume();
+        expect(stream.reconsume()).toBe(a);
         expect(stream.consume()).toBe(a);
         expect(stream.consume()).toBe(b);
         expect(stream.consume()).toBeNull();
@@ -257,9 +257,9 @@ export function testStream<TItem extends StreamItem>(
         const stream = createStream(items);
 
         expect(stream.consume()).toBe(a);
-        stream.reconsume();
-        stream.reconsume();
-        stream.reconsume();
+        expect(stream.reconsume()).toBe(a);
+        expect(stream.reconsume()).toBeUndefined();
+        expect(stream.reconsume()).toBeUndefined();
 
         expect(stream.consume()).toBe(a);
         expect(stream.consume()).toBe(b);
@@ -273,7 +273,7 @@ export function testStream<TItem extends StreamItem>(
         expect(stream.consume()).toBe(a);
         expect(stream.consume()).toBeNull();
 
-        stream.reconsume();
+        expect(stream.reconsume()).toBeUndefined();
         expect(stream.peek()).toBeNull();
         expect(stream.consume()).toBeNull();
       });

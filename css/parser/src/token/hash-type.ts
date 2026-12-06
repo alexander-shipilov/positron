@@ -1,22 +1,17 @@
 /**
- * The {@link HashType} enumeration represents the type flag of a
+ * The {@link HashType} type represents the type flag literals of a
  * {@link HashToken}.
- *
- * @remarks
- *   See https://w3.org.
  *
  * @public
  */
-export enum HashType {
-  /**
-   * The {@link HashType.Id} member indicates a hash token whose value is a
-   * valid CSS identifier.
-   */
-  Id = "id",
-
-  /**
-   * The {@link HashType.Unrestricted} member indicates an unrestricted hash
-   * token.
-   */
-  Unrestricted = "unrestricted",
-}
+export type HashType = "id" | "unrestricted";
+/**
+ * The {@link HASH_TYPE} constant defines frozen flag literals for
+ * {@link HashToken}.
+ *
+ * @public
+ */
+export const HASH_TYPE = Object.freeze({
+  Id: "id",
+  Unrestricted: "unrestricted",
+} as const satisfies Record<string, HashType>);
