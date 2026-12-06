@@ -1,18 +1,18 @@
-import type { CodePoint } from "@positron/code-point";
+import type { CodePoint } from "@positron/unicode";
 import {
   CODE_POINT_ASCII_LIMIT,
   CODE_POINT_LIMIT,
   toCodePoint,
-} from "@positron/code-point";
+} from "@positron/unicode";
 import { assert, error, isNumber, never, template } from "@positron/utils";
 
-import type { CodePointMasks } from "./code-point-masks";
-import type { CodePointRange } from "./code-point-range";
-import type { CodePointRangeMap } from "./code-point-range-map";
+import type { Masks } from "./masks";
+import type { Range } from "./range";
+import type { RangeMap } from "./range-map";
 import { isValidRangeMap } from "./internal/is-valid-range-map";
 
 /**
- * The {@link CodePointClassifier} class compiles a {@link CodePointRangeMap}
+ * The {@link Classifier} class compiles a {@link RangeMap}
  * into compact `Int32Array` bitmask lookup tables for fast Unicode code point
  * classification.
  *
@@ -26,19 +26,19 @@ import { isValidRangeMap } from "./internal/is-valid-range-map";
  *
  * @public
  */
-export class CodePointClassifier<TKey extends string> {
+export class Classifier<TKey extends string> {
   /**
-   * The {@link CodePointClassifier.masks} read-only property maps each
+   * The {@link Classifier.masks} read-only property maps each
    * classification category key to its assigned single-bit integer mask.
    */
-  public readonly masks: CodePointMasks<TKey>;
+  public readonly masks: Masks<TKey>;
 
   readonly #ascii: Int32Array;
 
   readonly #nonAscii: Int32Array;
 
   /**
-   * The {@link CodePointClassifier} constructor compiles `rangeMap` into
+   * The {@link Classifier} constructor compiles `rangeMap` into
    * internal ASCII and non-ASCII bitmask lookup tables.
    *
    * @param rangeMap - A map of category keys to their code point ranges.
@@ -46,7 +46,7 @@ export class CodePointClassifier<TKey extends string> {
    * @throws `RangeError` If `rangeMap` contains more than `32` entries or any
    * range bound is invalid.
    */
-  public constructor(rangeMap: Readonly<CodePointRangeMap<TKey>>) {
+  public constructor(rangeMap: Readonly<RangeMap<TKey>>) {
     assert(rangeMap, isValidRangeMap, () =>
       error(
         template`Expected at most 32 entries, got ${0}`(rangeMap.size),
@@ -64,11 +64,11 @@ export class CodePointClassifier<TKey extends string> {
   }
 
   /**
-   * The {@link CodePointClassifier.getMask} method returns the combined
+   * The {@link Classifier.getMask} method returns the combined
    * bitmask of all categories that contain `codePoint`.
    *
    * @param codePoint - The Unicode
-   * {@link @positron/code-point#CodePoint} to classify.
+   * {@link @positron/unicode#CodePoint} to classify.
    *
    * @returns The combined 32-bit integer mask active at `codePoint`.
    */
@@ -79,11 +79,11 @@ export class CodePointClassifier<TKey extends string> {
   }
 
   /**
-   * The {@link CodePointClassifier.has} method determines whether `codePoint`
+   * The {@link Classifier.has} method determines whether `codePoint`
    * belongs to the category identified by `key`.
    *
    * @param codePoint - The Unicode
-   * {@link @positron/code-point#CodePoint} to check.
+   * {@link @positron/unicode#CodePoint} to check.
    *
    * @param key - The classification category key.
    *
@@ -94,14 +94,14 @@ export class CodePointClassifier<TKey extends string> {
   }
 
   /**
-   * The {@link CodePointClassifier.matches} method determines whether
+   * The {@link Classifier.matches} method determines whether
    * `codePoint` matches at least one bit in `mask`.
    *
    * @param codePoint - The Unicode
-   * {@link @positron/code-point#CodePoint} to check.
+   * {@link @positron/unicode#CodePoint} to check.
    *
    * @param mask - A single or combined bitmask from
-   * {@link CodePointClassifier.masks}.
+   * {@link Classifier.masks}.
    *
    * @returns `true` if `(this.getMask(codePoint) & mask) !== 0`; otherwise,
    * `false`.
@@ -139,7 +139,7 @@ export class CodePointClassifier<TKey extends string> {
    * boundary transitions into a sorted point map.
    */
   protected buildMasksAndPointMap(
-    rangeMap: Readonly<CodePointRangeMap<TKey>>,
+    rangeMap: Readonly<RangeMap<TKey>>,
   ): [
     masks: Readonly<{ [Key in TKey]: number }>,
     pointMap: ReadonlyMap<number, number>,
@@ -236,7 +236,7 @@ export class CodePointClassifier<TKey extends string> {
    * Normalizes a single code point or `[start, end]` tuple into a validated
    * `[start, end]` pair where `start <= end`.
    */
-  protected normalizeRange(range: CodePointRange): [CodePoint, CodePoint] {
+  protected normalizeRange(range: Range): [CodePoint, CodePoint] {
     const start = toCodePoint(isNumber(range) ? range : range[0]);
     const end = toCodePoint(isNumber(range) ? range : range[1]);
 

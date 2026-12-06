@@ -1,5 +1,5 @@
 {
   "compilerOptions": {
-    "customConditions": ["source"]
+    "customConditions": [ "source" ]
   }
 }

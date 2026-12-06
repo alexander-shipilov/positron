@@ -166,18 +166,15 @@ importers:
 
   ../../css/parser:
     dependencies:
-      '@positron/code-point':
-        specifier: workspace:*
-        version: link:../../shared/code-point
-      '@positron/code-point-classifier':
-        specifier: workspace:*
-        version: link:../../shared/code-point-classifier
       '@positron/stream':
         specifier: workspace:*
         version: link:../../shared/stream
-      '@positron/unicode-character':
+      '@positron/unicode':
         specifier: workspace:*
-        version: link:../../unicode/character
+        version: link:../../shared/unicode
+      '@positron/unicode-classifier':
+        specifier: workspace:*
+        version: link:../../shared/unicode-classifier
       '@positron/utils':
         specifier: workspace:*
         version: link:../../shared/utils
@@ -508,74 +505,6 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  ../../shared/code-point:
-    dependencies:
-      '@positron/stream':
-        specifier: workspace:*
-        version: link:../stream
-      '@positron/utils':
-        specifier: workspace:*
-        version: link:../utils
-    devDependencies:
-      '@jest/globals':
-        specifier: ~30.5.2
-        version: 30.5.2
-      '@positron/heft-lib-rig':
-        specifier: workspace:*
-        version: link:../../dev/heft-lib-rig
-      '@rushstack/heft':
-        specifier: ~1.3.3
-        version: 1.3.3(@types/node@26.6.5)
-      eslint:
-        specifier: ^10.13.0
-        version: 10.13.0(jiti@1.21.7)
-      expect-type:
-        specifier: ^1.4.0
-        version: 1.4.0
-      jest:
-        specifier: ~30.5.2
-        version: 30.5.2(@types/node@26.6.5)
-      ts-jest:
-        specifier: ~29.4.15
-        version: 29.4.15(@babel/core@7.29.13)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.13))(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.5))(typescript@6.0.3)
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-
-  ../../shared/code-point-classifier:
-    dependencies:
-      '@positron/code-point':
-        specifier: workspace:*
-        version: link:../code-point
-      '@positron/utils':
-        specifier: workspace:*
-        version: link:../utils
-    devDependencies:
-      '@jest/globals':
-        specifier: ~30.5.2
-        version: 30.5.2
-      '@positron/heft-lib-rig':
-        specifier: workspace:*
-        version: link:../../dev/heft-lib-rig
-      '@rushstack/heft':
-        specifier: ~1.3.3
-        version: 1.3.3(@types/node@26.6.5)
-      eslint:
-        specifier: ^10.13.0
-        version: 10.13.0(jiti@1.21.7)
-      expect-type:
-        specifier: ^1.4.0
-        version: 1.4.0
-      jest:
-        specifier: ~30.5.2
-        version: 30.5.2(@types/node@26.6.5)
-      ts-jest:
-        specifier: ~29.4.15
-        version: 29.4.15(@babel/core@7.29.13)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.13))(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.5))(typescript@6.0.3)
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-
   ../../shared/identifier:
     dependencies:
       '@positron/utils':
@@ -733,6 +662,74 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  ../../shared/unicode:
+    dependencies:
+      '@positron/stream':
+        specifier: workspace:*
+        version: link:../stream
+      '@positron/utils':
+        specifier: workspace:*
+        version: link:../utils
+    devDependencies:
+      '@jest/globals':
+        specifier: ~30.5.2
+        version: 30.5.2
+      '@positron/heft-lib-rig':
+        specifier: workspace:*
+        version: link:../../dev/heft-lib-rig
+      '@rushstack/heft':
+        specifier: ~1.3.3
+        version: 1.3.3(@types/node@26.6.5)
+      eslint:
+        specifier: ^10.13.0
+        version: 10.13.0(jiti@1.21.7)
+      expect-type:
+        specifier: ^1.4.0
+        version: 1.4.0
+      jest:
+        specifier: ~30.5.2
+        version: 30.5.2(@types/node@26.6.5)
+      ts-jest:
+        specifier: ~29.4.15
+        version: 29.4.15(@babel/core@7.29.13)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.13))(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.5))(typescript@6.0.3)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  ../../shared/unicode-classifier:
+    dependencies:
+      '@positron/unicode':
+        specifier: workspace:*
+        version: link:../unicode
+      '@positron/utils':
+        specifier: workspace:*
+        version: link:../utils
+    devDependencies:
+      '@jest/globals':
+        specifier: ~30.5.2
+        version: 30.5.2
+      '@positron/heft-lib-rig':
+        specifier: workspace:*
+        version: link:../../dev/heft-lib-rig
+      '@rushstack/heft':
+        specifier: ~1.3.3
+        version: 1.3.3(@types/node@26.6.5)
+      eslint:
+        specifier: ^10.13.0
+        version: 10.13.0(jiti@1.21.7)
+      expect-type:
+        specifier: ^1.4.0
+        version: 1.4.0
+      jest:
+        specifier: ~30.5.2
+        version: 30.5.2(@types/node@26.6.5)
+      ts-jest:
+        specifier: ~29.4.15
+        version: 29.4.15(@babel/core@7.29.13)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.13))(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.5))(typescript@6.0.3)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   ../../shared/utils:
     dependencies:
       '@positron/intrinsic':
@@ -835,14 +832,11 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  ../../spec/signature:
+  ../../spec/shared:
     dependencies:
       '@positron/identifier':
         specifier: workspace:*
         version: link:../../shared/identifier
-      '@positron/spec-model':
-        specifier: workspace:*
-        version: link:../model
       '@positron/utils':
         specifier: workspace:*
         version: link:../../shared/utils
@@ -872,11 +866,17 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  ../../unicode/character:
+  ../../spec/signature:
     dependencies:
-      '@positron/code-point':
+      '@positron/identifier':
         specifier: workspace:*
-        version: link:../../shared/code-point
+        version: link:../../shared/identifier
+      '@positron/spec-model':
+        specifier: workspace:*
+        version: link:../model
+      '@positron/utils':
+        specifier: workspace:*
+        version: link:../../shared/utils
     devDependencies:
       '@jest/globals':
         specifier: ~30.5.2
@@ -890,6 +890,9 @@ importers:
       eslint:
         specifier: ^10.13.0
         version: 10.13.0(jiti@1.21.7)
+      expect-type:
+        specifier: ^1.4.0
+        version: 1.4.0
       jest:
         specifier: ~30.5.2
         version: 30.5.2(@types/node@26.6.5)
@@ -3949,12 +3952,6 @@ packages:
   '@types/estree@1.0.10':
     resolution: {integrity: sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==}
 
-  '@types/estree@1.0.8':
-    resolution: {integrity: sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w==}
-
-  '@types/estree@1.0.9':
-    resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
-
   '@types/express-serve-static-core@4.19.8':
     resolution: {integrity: sha512-02S5fmqeoKzVZCHPZid4b8JH2eM5HzQLZWN2FohQEy/0eXTq8VXZfSN6Pcr3F6N9R/vNrj7cpgbhjie6m/1tCA==}
 
@@ -4519,16 +4516,6 @@ packages:
     resolution: {integrity: sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==}
     engines: {node: '>=0.4.0'}
 
-  acorn@8.16.0:
-    resolution: {integrity: sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw==}
-    engines: {node: '>=0.4.0'}
-    hasBin: true
-
-  acorn@8.18.0:
-    resolution: {integrity: sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ==}
-    engines: {node: '>=0.4.0'}
-    hasBin: true
-
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
@@ -4569,9 +4556,6 @@ packages:
     resolution: {integrity: sha512-YCS/JNFAUyr5vAuhk1DWm1CBxRHW9LbJ2ozWeemrIqpbsqKjHVxYPyi5GC0rjZIT5JxJ3virVTS8wk4i/Z+krw==}
     peerDependencies:
       ajv: ^8.8.2
-
-  ajv@6.12.6:
-    resolution: {integrity: sha512-j3fVLgvTo527anyYyJOGTYJbG+vnnQYvE0m5mmkc1TK+nxAppkCLMIL0aZ4dblVCNoGShhm+kzE4ZUykBoMg4g==}
 
   ajv@6.14.0:
     resolution: {integrity: sha512-IWrosm/yrn43eiKqkfkHis7QioDleaXQHdDVPKg0FSwwd/DuvyX79TZnFOnYpB7dcsFAMmtFztZuXPDvSePkFw==}
@@ -4842,10 +4826,6 @@ packages:
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
     engines: {node: 20 || >=22}
-
-  brace-expansion@5.0.5:
-    resolution: {integrity: sha512-VZznLgtwhn+Mact9tfiwx64fA9erHH/MCXEUfB/0bX/6Fz6ny5EGTXYltMocqg4xFAQZtnO3DHWWXi8RiuN7cQ==}
-    engines: {node: 18 || 20 || >=22}
 
   braces@3.0.3:
     resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
@@ -5337,15 +5317,6 @@ packages:
 
   debug@3.2.7:
     resolution: {integrity: sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==}
-
-  debug@4.4.1:
-    resolution: {integrity: sha512-KcKCqiftBJcZr++7ykoDIEwSa3XWowTfNPo92BYxjXiyYEVrUQh2aLyhxBCwww+heortUFxEJYcRzosstTEBYQ==}
-    engines: {node: '>=6.0'}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -7551,10 +7522,6 @@ packages:
 
   minimatch@10.2.3:
     resolution: {integrity: sha512-Rwi3pnapEqirPSbWbrZaa6N3nmqq4Xer/2XooiOKyV3q12ML06f7MOuc5DVH8ONZIFhwIYQ3yzPH4nt7iWHaTg==}
-    engines: {node: 18 || 20 || >=22}
-
-  minimatch@10.2.4:
-    resolution: {integrity: sha512-oRjTw/97aTBN0RHbYCdtF1MQfvusSIBQM0IZEgzl6426+8jSC0nF1a/GmnVLpfB9yyr6g6FTqWqiZVbxrtaCIg==}
     engines: {node: 18 || 20 || >=22}
 
   minimatch@10.2.6:
@@ -10037,7 +10004,7 @@ snapshots:
       '@babel/traverse': 7.27.4
       '@babel/types': 7.27.6
       convert-source-map: 2.0.0
-      debug: 4.4.1
+      debug: 4.4.3
       gensync: 1.0.0-beta.2
       json5: 2.2.3
       semver: 6.3.1
@@ -11026,7 +10993,7 @@ snapshots:
       '@babel/parser': 7.27.5
       '@babel/template': 7.27.2
       '@babel/types': 7.27.6
-      debug: 4.4.1
+      debug: 4.4.3
       globals: 11.12.0
     transitivePeerDependencies:
       - supports-color
@@ -13139,7 +13106,7 @@ snapshots:
 
   '@es-joy/jsdoccomment@0.100.0':
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
       '@typescript-eslint/types': 8.72.0
       comment-parser: 1.4.9
       esquery: 1.7.0
@@ -13147,7 +13114,7 @@ snapshots:
 
   '@es-joy/jsdoccomment@0.62.0':
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       '@typescript-eslint/types': 8.72.0
       comment-parser: 1.4.1
       esquery: 1.7.0
@@ -13244,7 +13211,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 10.2.4
+      minimatch: 10.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -14975,10 +14942,6 @@ snapshots:
 
   '@types/estree@1.0.10': {}
 
-  '@types/estree@1.0.8': {}
-
-  '@types/estree@1.0.9': {}
-
   '@types/express-serve-static-core@4.19.8':
     dependencies:
       '@types/node': 26.6.5
@@ -15256,7 +15219,7 @@ snapshots:
       '@typescript-eslint/types': 8.59.2
       '@typescript-eslint/visitor-keys': 8.59.2
       debug: 4.4.3
-      minimatch: 10.2.4
+      minimatch: 10.2.6
       semver: 7.8.5
       tinyglobby: 0.2.15
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -15271,7 +15234,7 @@ snapshots:
       '@typescript-eslint/types': 8.72.0
       '@typescript-eslint/visitor-keys': 8.72.0
       debug: 4.4.3
-      minimatch: 10.2.4
+      minimatch: 10.2.6
       semver: 7.8.5
       tinyglobby: 0.2.15
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -15555,21 +15518,13 @@ snapshots:
       mime-types: 2.1.35
       negotiator: 0.6.3
 
-  acorn-jsx@5.3.2(acorn@8.16.0):
-    dependencies:
-      acorn: 8.16.0
-
   acorn-jsx@5.3.2(acorn@8.19.0):
     dependencies:
       acorn: 8.19.0
 
   acorn-walk@8.3.5:
     dependencies:
-      acorn: 8.18.0
-
-  acorn@8.16.0: {}
-
-  acorn@8.18.0: {}
+      acorn: 8.19.0
 
   acorn@8.19.0: {}
 
@@ -15588,32 +15543,20 @@ snapshots:
 
   ajv-formats@2.1.1:
     dependencies:
-      ajv: 8.18.0
+      ajv: 8.20.0
 
   ajv-formats@3.0.1:
     dependencies:
       ajv: 8.20.0
 
-  ajv-keywords@3.5.2(ajv@6.12.6):
+  ajv-keywords@3.5.2(ajv@6.14.0):
     dependencies:
-      ajv: 6.12.6
-
-  ajv-keywords@5.1.0(ajv@8.18.0):
-    dependencies:
-      ajv: 8.18.0
-      fast-deep-equal: 3.1.3
+      ajv: 6.14.0
 
   ajv-keywords@5.1.0(ajv@8.20.0):
     dependencies:
       ajv: 8.20.0
       fast-deep-equal: 3.1.3
-
-  ajv@6.12.6:
-    dependencies:
-      fast-deep-equal: 3.1.3
-      fast-json-stable-stringify: 2.1.0
-      json-schema-traverse: 0.4.1
-      uri-js: 4.4.1
 
   ajv@6.14.0:
     dependencies:
@@ -16031,10 +15974,6 @@ snapshots:
       balanced-match: 1.0.2
 
   brace-expansion@5.0.12:
-    dependencies:
-      balanced-match: 4.0.4
-
-  brace-expansion@5.0.5:
     dependencies:
       balanced-match: 4.0.4
 
@@ -16552,10 +16491,6 @@ snapshots:
       ms: 2.0.0
 
   debug@3.2.7:
-    dependencies:
-      ms: 2.1.3
-
-  debug@4.4.1:
     dependencies:
       ms: 2.1.3
 
@@ -17151,7 +17086,7 @@ snapshots:
   eslint-scope@9.1.2:
     dependencies:
       '@types/esrecurse': 4.3.1
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       esrecurse: 4.3.0
       estraverse: 5.3.0
 
@@ -17172,7 +17107,7 @@ snapshots:
       '@humanfs/node': 0.16.6
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       ajv: 6.14.0
       cross-spawn: 7.0.6
       debug: 4.4.3
@@ -17206,8 +17141,8 @@ snapshots:
 
   espree@11.2.0:
     dependencies:
-      acorn: 8.16.0
-      acorn-jsx: 5.3.2(acorn@8.16.0)
+      acorn: 8.19.0
+      acorn-jsx: 5.3.2(acorn@8.19.0)
       eslint-visitor-keys: 5.0.1
 
   esprima@4.0.1: {}
@@ -18232,7 +18167,7 @@ snapshots:
   istanbul-lib-source-maps@5.0.6:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      debug: 4.4.1
+      debug: 4.4.3
       istanbul-lib-coverage: 3.2.2
     transitivePeerDependencies:
       - supports-color
@@ -19007,7 +18942,7 @@ snapshots:
 
   jsdoc-type-pratt-parser@9.3.0:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.10
 
   jsdom@26.1.0:
     dependencies:
@@ -19790,10 +19725,6 @@ snapshots:
   minimatch@10.2.3:
     dependencies:
       brace-expansion: 5.0.12
-
-  minimatch@10.2.4:
-    dependencies:
-      brace-expansion: 5.0.5
 
   minimatch@10.2.6:
     dependencies:
@@ -21150,15 +21081,15 @@ snapshots:
   schema-utils@3.3.0:
     dependencies:
       '@types/json-schema': 7.0.15
-      ajv: 6.12.6
-      ajv-keywords: 3.5.2(ajv@6.12.6)
+      ajv: 6.14.0
+      ajv-keywords: 3.5.2(ajv@6.14.0)
 
   schema-utils@4.3.3:
     dependencies:
       '@types/json-schema': 7.0.15
-      ajv: 8.18.0
+      ajv: 8.20.0
       ajv-formats: 2.1.1
-      ajv-keywords: 5.1.0(ajv@8.18.0)
+      ajv-keywords: 5.1.0(ajv@8.20.0)
 
   schema-utils@4.8.1(webpack@5.112.0):
     dependencies:
@@ -21620,14 +21551,14 @@ snapshots:
   terser@5.46.0:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.18.0
+      acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
 
   terser@5.51.2:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.18.0
+      acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -22174,7 +22105,7 @@ snapshots:
 
   webpack@5.112.0:
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1
@@ -22211,7 +22142,7 @@ snapshots:
 
   webpack@5.112.0(@swc/core@1.16.22)(@swc/html@1.16.22)(lightningcss@1.33.0):
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1
@@ -22248,7 +22179,7 @@ snapshots:
 
   webpack@5.112.0(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.31))(html-minifier-terser@7.2.0)(postcss@8.5.31):
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1
@@ -22285,7 +22216,7 @@ snapshots:
 
   webpack@5.112.0(postcss@8.5.31):
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1

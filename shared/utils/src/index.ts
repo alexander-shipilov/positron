@@ -23,6 +23,7 @@ export type * from "./indexed/indexed";
 export type * from "./indexed/is-index";
 export type * from "./iterable/iterable-collection";
 export type * from "./key/is-index-key";
+export type * from "./key/is-optional-key";
 export type * from "./key/key-of";
 export type * from "./never/is-never";
 export type * from "./nominal/exclude-nominal";

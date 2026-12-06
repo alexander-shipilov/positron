@@ -1,6 +1,6 @@
 {
   "private": false,
-  "name": "@positron/code-point-classifier",
+  "name": "@positron/unicode-classifier",
   "version": "0.0.1",
   "description": "Fast bitmask-based Unicode code point classifier for lexers and parsers",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test": "heft test --clean"
   },
   "dependencies": {
-    "@positron/code-point": "workspace:*",
+    "@positron/unicode": "workspace:*",
     "@positron/utils": "workspace:*"
   },
   "devDependencies": {

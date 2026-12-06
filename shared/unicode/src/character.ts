@@ -1,8 +1,8 @@
-import type { CodePoint } from "@positron/code-point";
+import type { CodePoint } from "./code-point/code-point";
 
 /**
  * The {@link Character} interface represents a single Unicode character
- * backed by a validated {@link @positron/code-point#CodePoint}.
+ * backed by a validated {@link CodePoint}.
  *
  * @public
  */
@@ -15,7 +15,7 @@ export interface Character {
 
   /**
    * The {@link Character.value} read-only property holds the numeric Unicode
-   * {@link @positron/code-point#CodePoint} value.
+   * {@link CodePoint} value.
    */
   readonly value: CodePoint;
 

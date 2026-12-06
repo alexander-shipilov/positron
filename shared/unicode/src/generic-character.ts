@@ -1,15 +1,14 @@
-import type { CodePoint } from "@positron/code-point";
-import { getCodePointLength } from "@positron/code-point";
-
 import type { Character } from "./character";
+import type { CodePoint } from "./code-point/code-point";
+import { getCodePointLength } from "./code-point/get-code-point-length";
 
 /**
- * The {@link AbstractCharacter} class provides a base implementation of the
+ * The {@link GenericCharacter} class provides a base implementation of the
  * {@link Character} interface for Unicode scalar values.
  *
  * @public
  */
-export abstract class AbstractCharacter implements Character {
+export class GenericCharacter implements Character {
   /**
    * {@inheritDoc Character.value}
    */
@@ -23,9 +22,8 @@ export abstract class AbstractCharacter implements Character {
   }
 
   /**
-   * The {@link AbstractCharacter} constructor initializes a new
-   * {@link AbstractCharacter} instance for the given Unicode
-   * {@link @positron/code-point#CodePoint}.
+   * The {@link GenericCharacter} constructor initializes a new
+   * {@link GenericCharacter} instance for the given Unicode {@link CodePoint}.
    *
    * @param value - The Unicode code point value.
    */

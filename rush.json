@@ -417,14 +417,6 @@
       "shouldPublish": false
     },
     {
-      "packageName": "@positron/code-point",
-      "projectFolder": "shared/code-point"
-    },
-    {
-      "packageName": "@positron/code-point-classifier",
-      "projectFolder": "shared/code-point-classifier"
-    },
-    {
       "packageName": "@positron/identifier",
       "projectFolder": "shared/identifier",
     },
@@ -454,12 +446,24 @@
       "projectFolder": "spec/formatter",
     },
     {
+      "packageName": "@positron/spec-shared",
+      "projectFolder": "spec/shared",
+    },
+    {
       "packageName": "@positron/spec-model",
       "projectFolder": "spec/model",
     },
     {
       "packageName": "@positron/spec-signature",
       "projectFolder": "spec/signature",
+    },
+    {
+      "packageName": "@positron/unicode",
+      "projectFolder": "shared/unicode"
+    },
+    {
+      "packageName": "@positron/unicode-classifier",
+      "projectFolder": "shared/unicode-classifier"
     },
     /** react-* */
 	/*
@@ -551,11 +555,6 @@
       "shouldPublish": false
     }
     */
-    /** unicode */
-    {
-      "packageName": "@positron/unicode-character",
-      "projectFolder": "unicode/character"
-    },
     /** web */
     {
       "packageName": "@positron/docs-website",

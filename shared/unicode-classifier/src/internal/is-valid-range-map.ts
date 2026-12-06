@@ -1,4 +1,4 @@
-import type { CodePointRangeMap } from "../code-point-range-map";
+import type { RangeMap } from "../range-map";
 
 /**
  * The {@link isValidRangeMap} predicate checks whether `rangeMap` has at
@@ -10,8 +10,6 @@ import type { CodePointRangeMap } from "../code-point-range-map";
  *
  * @internal
  */
-export function isValidRangeMap(
-  rangeMap: Readonly<CodePointRangeMap<string>>,
-): boolean {
+export function isValidRangeMap(rangeMap: Readonly<RangeMap<string>>): boolean {
   return rangeMap.size <= 32;
 }

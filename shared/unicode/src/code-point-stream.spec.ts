@@ -2,9 +2,9 @@ import { describe, expect, it } from "@jest/globals";
 
 import { testStream } from "@positron/stream";
 
-import type { CodePoint } from "./code-point";
+import type { CodePoint } from "./code-point/code-point";
 import { CodePointStream } from "./code-point-stream";
-import { toCodePoint } from "./to-code-point";
+import { toCodePoint } from "./code-point/to-code-point";
 
 describe(`class ${CodePointStream.name}`, () => {
   testStream(

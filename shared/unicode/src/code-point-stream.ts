@@ -1,9 +1,10 @@
 import type { Nullish } from "@positron/utils";
 import { AbstractStream } from "@positron/stream";
 
-import type { CodePoint } from "./code-point";
-import { codePointAt } from "./code-point-at";
-import { getCodePointLength } from "./get-code-point-length";
+import type { CodePoint } from "./code-point/code-point";
+import type { TextStream } from "./text-stream";
+import { codePointAt } from "./code-point/code-point-at";
+import { getCodePointLength } from "./code-point/get-code-point-length";
 
 /**
  * The {@link CodePointStream} class reads Unicode {@link CodePoint} values
@@ -12,10 +13,27 @@ import { getCodePointLength } from "./get-code-point-length";
  *
  * @public
  */
-export class CodePointStream extends AbstractStream<CodePoint> {
-  #pos: number = 0;
+export class CodePointStream
+  extends AbstractStream<CodePoint>
+  implements TextStream<CodePoint>
+{
+  #index: number = 0;
 
   readonly #source: string;
+
+  /**
+   * {@inheritDoc TextStream.index}
+   */
+  public get index(): number {
+    return this.#index;
+  }
+
+  /**
+   * {@inheritDoc TextStream.source}
+   */
+  public get source(): string {
+    return this.#source;
+  }
 
   /**
    * The {@link CodePointStream} constructor initializes a new stream over
@@ -33,10 +51,10 @@ export class CodePointStream extends AbstractStream<CodePoint> {
    * {@inheritDoc @positron/stream#AbstractStream.next}
    */
   protected override next(): Nullish<CodePoint> {
-    const codePoint = codePointAt(this.#source, this.#pos);
+    const codePoint = codePointAt(this.#source, this.#index);
 
     if (codePoint !== null) {
-      this.#pos += getCodePointLength(codePoint);
+      this.#index += getCodePointLength(codePoint);
     }
 
     return codePoint;

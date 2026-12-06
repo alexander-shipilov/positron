@@ -5,17 +5,17 @@ import {
   CODE_POINT_BMP_LIMIT,
   CODE_POINT_LIMIT,
   toCodePoint,
-} from "@positron/code-point";
+} from "@positron/unicode";
 import { stringify } from "@positron/utils";
 
-import type { CodePointRange } from "./code-point-range";
-import { CSS_CODE_POINT_RANGES } from "./__fixtures__/css-code-point-ranges";
-import { CodePointClassifier } from "./code-point-classifier";
+import type { Range } from "./range";
+import { CSS_RANGES } from "./__fixtures__/css-ranges";
+import { Classifier } from "./classifier";
 
-describe(`class ${CodePointClassifier.name}<TKey>`, () => {
+describe(`class ${Classifier.name}<TKey>`, () => {
   describe("new(ranges)", () => {
     it("should build an empty classifier when `ranges` is empty", () => {
-      const classifier = new CodePointClassifier(new Map());
+      const classifier = new Classifier(new Map());
 
       expect(classifier.masks).toEqual({});
       expect(classifier.getMask(toCodePoint(0))).toBe(0);
@@ -28,13 +28,9 @@ describe(`class ${CodePointClassifier.name}<TKey>`, () => {
         bit", () => {
       const entries = Array.from(
         { length: 32 },
-        (_, index): [string, CodePointRange[]] => [
-          `Key${stringify(index)}`,
-          [index],
-        ],
+        (_, index): [string, Range[]] => [`Key${stringify(index)}`, [index]],
       );
-
-      const classifier = new CodePointClassifier(new Map(entries));
+      const classifier = new Classifier(new Map(entries));
 
       expect(classifier.masks.Key0).toBe(1);
       expect(classifier.masks.Key31).toBe(1 << 31);
@@ -47,39 +43,31 @@ describe(`class ${CodePointClassifier.name}<TKey>`, () => {
         entries", () => {
       const entries = Array.from(
         { length: 33 },
-        (_, index): [string, CodePointRange[]] => [
-          `Key${stringify(index)}`,
-          [index],
-        ],
+        (_, index): [string, Range[]] => [`Key${stringify(index)}`, [index]],
       );
 
-      expect(() => new CodePointClassifier(new Map(entries))).toThrow(
-        RangeError,
-      );
+      expect(() => new Classifier(new Map(entries))).toThrow(RangeError);
     });
 
     it("should throw `RangeError` if any range bound is invalid or \
         inverted", () => {
+      expect(() => new Classifier(new Map([["Bad", [[-1, 0x10]]]]))).toThrow(
+        RangeError,
+      );
       expect(
-        () => new CodePointClassifier(new Map([["Bad", [[-1, 0x10]]]])),
+        () => new Classifier(new Map([["Bad", [[0x10, CODE_POINT_LIMIT]]]])),
       ).toThrow(RangeError);
-      expect(
-        () =>
-          new CodePointClassifier(
-            new Map([["Bad", [[0x10, CODE_POINT_LIMIT]]]]),
-          ),
-      ).toThrow(RangeError);
-      expect(
-        () => new CodePointClassifier(new Map([["Bad", [[0x39, 0x30]]]])),
-      ).toThrow(RangeError);
+      expect(() => new Classifier(new Map([["Bad", [[0x39, 0x30]]]]))).toThrow(
+        RangeError,
+      );
     });
   });
 
   describe(".getMask(codePoint)", () => {
     it("should combine bitmasks for overlapping and adjacent ranges across \
         ASCII and non-ASCII boundaries", () => {
-      const classifier = new CodePointClassifier(
-        new Map<string, CodePointRange[]>([
+      const classifier = new Classifier(
+        new Map<string, Range[]>([
           ["A", [[0x7e, 0x81]]],
           ["B", [[0x7e, 0x80]]],
           ["C", [[0x80, 0x81]]],
@@ -104,7 +92,7 @@ describe(`class ${CodePointClassifier.name}<TKey>`, () => {
 
   describe(".has(codePoint, key) and .matches(codePoint, mask)", () => {
     it("should classify CSS syntax code points accurately", () => {
-      const classifier = new CodePointClassifier(CSS_CODE_POINT_RANGES);
+      const classifier = new Classifier(CSS_RANGES);
       const { Digit, Letter } = classifier.masks;
 
       const digit = toCodePoint(0x35); // '5'
