@@ -25,13 +25,13 @@ const LETTER: Range[] = [
 ];
 
 const classifier = new Classifier(
-new Map([
-  ["Digit", DIGIT],
-  ["Letter", LETTER],
-]),
+  new Map([
+    ["Digit", DIGIT],
+    ["Letter", LETTER],
+  ]),
 );
 
-const { Digit, Letter } = classifier.masks;
+const { Digit, Letter } = classifier.MASKS;
 const five = toCodePoint(0x0035); // '5'
 
 classifier.has(five, "Digit"); // true

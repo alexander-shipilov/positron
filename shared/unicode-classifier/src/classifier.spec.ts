@@ -17,7 +17,7 @@ describe(`class ${Classifier.name}<TKey>`, () => {
     it("should build an empty classifier when `ranges` is empty", () => {
       const classifier = new Classifier(new Map());
 
-      expect(classifier.masks).toEqual({});
+      expect(classifier.MASKS).toEqual({});
       expect(classifier.getMask(toCodePoint(0))).toBe(0);
       expect(classifier.getMask(toCodePoint(0x41))).toBe(0);
       expect(classifier.getMask(toCodePoint(CODE_POINT_ASCII_LIMIT))).toBe(0);
@@ -32,8 +32,8 @@ describe(`class ${Classifier.name}<TKey>`, () => {
       );
       const classifier = new Classifier(new Map(entries));
 
-      expect(classifier.masks.Key0).toBe(1);
-      expect(classifier.masks.Key31).toBe(1 << 31);
+      expect(classifier.MASKS.Key0).toBe(1);
+      expect(classifier.MASKS.Key31).toBe(1 << 31);
       expect(classifier.has(toCodePoint(0), "Key0")).toBe(true);
       expect(classifier.has(toCodePoint(31), "Key31")).toBe(true);
       expect(classifier.has(toCodePoint(30), "Key31")).toBe(false);
@@ -75,7 +75,7 @@ describe(`class ${Classifier.name}<TKey>`, () => {
         ]),
       );
 
-      const { A, B, C, Max } = classifier.masks;
+      const { A, B, C, Max } = classifier.MASKS;
 
       expect(classifier.getMask(toCodePoint(0x7d))).toBe(0);
       expect(classifier.getMask(toCodePoint(0x7e))).toBe(A | B);
@@ -93,7 +93,7 @@ describe(`class ${Classifier.name}<TKey>`, () => {
   describe(".has(codePoint, key) and .matches(codePoint, mask)", () => {
     it("should classify CSS syntax code points accurately", () => {
       const classifier = new Classifier(CSS_RANGES);
-      const { Digit, Letter } = classifier.masks;
+      const { Digit, Letter } = classifier.MASKS;
 
       const digit = toCodePoint(0x35); // '5'
       const hexUpper = toCodePoint(0x46); // 'F'

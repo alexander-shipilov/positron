@@ -28,10 +28,10 @@ import { isValidRangeMap } from "./internal/is-valid-range-map";
  */
 export class Classifier<TKey extends string> {
   /**
-   * The {@link Classifier.masks} read-only property maps each
-   * classification category key to its assigned single-bit integer mask.
+   * The {@link Classifier.MASKS} read-only property represents a mapping from
+   * each classification category key to its assigned single-bit integer mask.
    */
-  public readonly masks: Masks<TKey>;
+  public readonly MASKS: Masks<TKey>;
 
   readonly #ascii: Int32Array;
 
@@ -60,7 +60,7 @@ export class Classifier<TKey extends string> {
 
     this.#ascii = ascii;
     this.#nonAscii = nonAscii;
-    this.masks = Object.freeze(masks);
+    this.MASKS = Object.freeze(masks);
   }
 
   /**
@@ -90,7 +90,7 @@ export class Classifier<TKey extends string> {
    * @returns `true` if `codePoint` belongs to `key`; otherwise, `false`.
    */
   public has(codePoint: CodePoint, key: TKey): boolean {
-    return (this.getMask(codePoint) & this.masks[key]) !== 0;
+    return (this.getMask(codePoint) & this.MASKS[key]) !== 0;
   }
 
   /**
@@ -101,7 +101,7 @@ export class Classifier<TKey extends string> {
    * {@link @positron/unicode#CodePoint} to check.
    *
    * @param mask - A single or combined bitmask from
-   * {@link Classifier.masks}.
+   * {@link Classifier.MASKS}.
    *
    * @returns `true` if `(this.getMask(codePoint) & mask) !== 0`; otherwise,
    * `false`.
