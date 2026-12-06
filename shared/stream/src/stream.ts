@@ -23,13 +23,12 @@ import type { StreamItem } from "./stream-item";
  * @public
  */
 export interface Stream<TItem extends StreamItem> //
-  extends Iterable<StreamEntry<TItem>, StreamEntry<null>> {
+  extends Iterable<StreamEntry<TItem>, null> {
   /**
-   * The {@link Stream.index} read-only property returns the zero-based index
-   * of the most recently consumed item, `-1` before any item has been
-   * consumed, or the total item count once the end of the stream is reached.
+   * The {@link Stream.count} read-only property returns the count of the
+   * consumed items.
    */
-  readonly index: number;
+  readonly count: number;
 
   /**
    * The {@link Stream.consume} method reads the item at the current

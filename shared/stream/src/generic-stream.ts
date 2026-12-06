@@ -34,10 +34,9 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
   #consumed: Nullable<TItem> = undefined;
 
   /**
-   * The `#index` property stores the zero-based index of the last consumed
-   * item.
+   * The `#count` property stores the number of consumed items.
    */
-  #index: number = -1;
+  #count: number = 0;
 
   /**
    * The `#next` read-only property holds the underlying source reader
@@ -46,10 +45,10 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
   readonly #next: StreamNext<TItem>;
 
   /**
-   * {@inheritDoc Stream.index}
+   * {@inheritDoc Stream.count}
    */
-  public get index(): number {
-    return this.#index;
+  public get count(): number {
+    return this.#count;
   }
 
   /**
@@ -71,13 +70,15 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
     if (this.#consumed !== null) {
       const cache = this.#cache;
 
-      this.#index += 1;
-
       if (cache.length === 0) {
         item = this.#consumed = this.#next();
       } else {
         item = this.#consumed = cache[0];
         cache.shift();
+      }
+
+      if (item !== null) {
+        this.#count += 1;
       }
     }
 
@@ -123,8 +124,8 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
    * {@inheritDoc Stream.reconsume}
    */
   public reconsume(): void {
-    if (this.#consumed != undefined) {
-      this.#index -= 1;
+    if (this.#consumed != null) {
+      this.#count -= 1;
       this.#cache.unshift(this.#consumed);
       this.#consumed = undefined;
     }
@@ -136,7 +137,7 @@ export class GenericStream<TItem extends StreamItem> implements Stream<TItem> {
    *
    * @returns A {@link StreamIterator} for this stream.
    */
-  public [Symbol.iterator](): Iterator<StreamEntry<TItem>, StreamEntry<null>> {
+  public [Symbol.iterator](): Iterator<StreamEntry<TItem>, null> {
     return new StreamIterator(this);
   }
 

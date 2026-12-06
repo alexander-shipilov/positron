@@ -12,7 +12,7 @@ import type { StreamItem } from "./stream-item";
  * @public
  */
 export class StreamIterator<TItem extends StreamItem> //
-  implements Iterator<StreamEntry<TItem>, StreamEntry<null>>
+  implements Iterator<StreamEntry<TItem>, null>
 {
   readonly #stream: Stream<TItem>;
 
@@ -31,13 +31,13 @@ export class StreamIterator<TItem extends StreamItem> //
    * stream and returns an `IteratorResult` containing `[item, index]`.
    *
    * @returns An `IteratorResult` with `done: false` for stream items or
-   * `done: true` with `[null, index]` at the end of the stream.
+   * `done: true` with `null` at the end of the stream.
    */
-  public next(): IteratorResult<StreamEntry<TItem>, StreamEntry<null>> {
+  public next(): IteratorResult<StreamEntry<TItem>, null> {
     const item = this.#stream.consume();
 
     return item === null
-      ? { done: true, value: [item, this.#stream.index] }
-      : { done: false, value: [item, this.#stream.index] };
+      ? { done: true, value: null }
+      : { done: false, value: [item, this.#stream.count - 1] };
   }
 }

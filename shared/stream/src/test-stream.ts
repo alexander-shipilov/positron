@@ -24,11 +24,11 @@ export function testStream<TItem extends StreamItem>(
   createItems: TestStreamItemsFactory<TItem>,
 ): void {
   describe("interface Stream<TItem>", () => {
-    describe(".index", () => {
-      it("should start at `-1` before any item is consumed", () => {
+    describe(".count", () => {
+      it("should start at `0` before any item is consumed", () => {
         const stream = createStream(createItems(2));
 
-        expect(stream.index).toBe(-1);
+        expect(stream.count).toBe(0);
       });
 
       it("should increment on each `.consume()` and stop advancing after \
@@ -37,16 +37,16 @@ export function testStream<TItem extends StreamItem>(
         const stream = createStream(items);
 
         expect(stream.consume()).toBe(items[0]);
-        expect(stream.index).toBe(0);
+        expect(stream.count).toBe(1);
 
         expect(stream.consume()).toBe(items[1]);
-        expect(stream.index).toBe(1);
+        expect(stream.count).toBe(2);
 
         expect(stream.consume()).toBeNull();
-        expect(stream.index).toBe(2);
+        expect(stream.count).toBe(2);
 
         expect(stream.consume()).toBeNull();
-        expect(stream.index).toBe(2);
+        expect(stream.count).toBe(2);
       });
 
       it("should not change on `.peek()` or `.lookahead()` and should \
@@ -56,13 +56,13 @@ export function testStream<TItem extends StreamItem>(
 
         stream.peek(1);
         stream.lookahead(2);
-        expect(stream.index).toBe(-1);
+        expect(stream.count).toBe(0);
 
         stream.consume();
-        expect(stream.index).toBe(0);
+        expect(stream.count).toBe(1);
 
         stream.reconsume();
-        expect(stream.index).toBe(-1);
+        expect(stream.count).toBe(0);
       });
     });
 
@@ -280,8 +280,8 @@ export function testStream<TItem extends StreamItem>(
     });
 
     describe("[Symbol.iterator]()", () => {
-      it("should yield `[item, index]` entries until `null` and return \
-          `[null, index]` on completion", () => {
+      it("should yield `[item, index]` entries until `null` and return `null` \
+          on completion", () => {
         const items = createItems(3);
         const stream = createStream(items);
         const collected: [TItem, number][] = [];
@@ -295,15 +295,15 @@ export function testStream<TItem extends StreamItem>(
           [items[1], 1],
           [items[2], 2],
         ]);
-        expect(stream.index).toBe(3);
+        expect(stream.count).toBe(3);
       });
 
-      it("should complete immediately with `[null, 0]` if the stream is \
+      it("should complete immediately with `null` if the stream is \
           empty", () => {
         const stream = createStream(createItems(0));
         const iterator = stream[Symbol.iterator]();
 
-        expect(iterator.next()).toEqual({ done: true, value: [null, 0] });
+        expect(iterator.next()).toEqual({ done: true, value: null });
       });
     });
   });
