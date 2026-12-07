@@ -35,17 +35,6 @@ export default defineConfig(
   ts.configs.strictTypeChecked,
   {
     rules: {
-      complexity: [
-        "error",
-        {
-          max: 7,
-          variant: "modified",
-        },
-      ],
-    },
-  },
-  {
-    rules: {
       "@typescript-eslint/array-type": "error",
       "@typescript-eslint/consistent-type-exports": "error",
       "@typescript-eslint/consistent-type-imports": [
@@ -74,6 +63,24 @@ export default defineConfig(
           allowDeclarations: true,
         },
       ],
+      complexity: [
+        "error",
+        {
+          max: 7,
+          variant: "modified",
+        },
+      ],
+      "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+      "no-restricted-syntax": [
+        "error",
+        {
+          message:
+            "Do not use TypeScript `enum`. Define a literal union type " +
+            "paired with a pluralized `Object.freeze({ ... } as const)` " +
+            "object instead.",
+          selector: "TSEnumDeclaration",
+        },
+      ],
     },
   },
   {
@@ -83,13 +90,5 @@ export default defineConfig(
   {
     ...importPlugin.flatConfigs.recommended,
     ...importPlugin.flatConfigs.typescript,
-  },
-  {
-    rules: {
-      "import/consistent-type-specifier-style": [
-        "error", //
-        "prefer-top-level",
-      ],
-    },
   },
 );

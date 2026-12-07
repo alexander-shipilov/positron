@@ -1,4 +1,4 @@
-# Package Structure Rules
+# PackageRef Structure Rules
 
 ## 1. Repository Layout
 
@@ -16,17 +16,16 @@
   `@positron/eslint-config` (or `@positron/eslint-config-react` for React
   packages) for linting, import sorting, and modifier ordering.
 
-## 2. Package Metadata and Documentation
+## 2. PackageRef Metadata and Documentation
 
 - Every package MUST contain a clear, descriptive `README.md` file in its root
   directory, regardless of whether the package is published.
 
 - Every publishable package `package.json` MUST define relevant `keywords`.
 
-- API Markdown documentation MUST be generated centrally at the repository
-  root (`/docs`) via the global `rush docs` command (backed by the `rush-docs`
-  autoinstaller) and `postRushBuild` hook rather than inside individual
-  packages. Individual packages MUST NOT contain a `docs/` directory.
+- API Markdown documentation MUST be generated via `api-documenter` into each
+  package's `./docs` directory (or via the workspace documentation build) so
+  published packages include their generated Markdown API reference.
 
 ## 3. Ignored Build and Tooling Artifacts
 
@@ -36,8 +35,8 @@ metadata and MUST be excluded from linting and formatting checks:
 - `coverage`
 
 - `dist`
-
-- `lib`
+ 
+- `docs`
 
 - `logs`
 
@@ -145,10 +144,10 @@ following standard header:
 
   - `"module": "./dist/esm/index.js"`
 
-  - `"types": "./dist/dts/index.d.ts"`
+  - `"types": "./dist/index.d.ts"`
 
 - `exports` MUST encapsulate package internals by exposing only `"."` with
-  explicit `import`, `node`, `require`, and `types` conditions (unless
+  explicit `types` (first), `import`, `node`, and `require` conditions (unless
   additional subpaths are explicitly part of the public contract).
 
 ### Standard Scripts

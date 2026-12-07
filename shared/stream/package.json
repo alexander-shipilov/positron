@@ -17,15 +17,16 @@
     "typescript"
   ],
   "sideEffects": false,
+  "types": "./dist/index.d.ts",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
-  "types": "./dist/dts/index.d.ts",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
       "import": "./dist/esm/index.js",
       "node": "./dist/cjs/index.js",
-      "require": "./dist/cjs/index.js",
-      "types": "./dist/dts/index.d.ts"
+      "require": "./dist/cjs/index.js"
     }
   },
   "scripts": {
@@ -33,6 +34,9 @@
     "_phase:test": "heft run --only test -- --clean",
     "build": "heft build --clean",
     "test": "heft test --clean"
+  },
+  "dependencies": {
+    "@positron/utils": "workspace:*"
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",

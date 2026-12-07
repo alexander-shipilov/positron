@@ -5,13 +5,17 @@ import type { ErrorMessage } from "./error-message";
 
 /**
  * The {@link toErrorLike} function converts the passed `message` to
- * the {@link ErrorLike}.
+ * an {@link ErrorLike} value.
+ *
+ * @typeParam TArgs - The tuple of argument types passed to `message`.
  *
  * @param message - An error message or a function to generate it.
  *
- * @param args - Arguments to pass to `message()`
+ * @param args - Arguments to pass to `message()`.
  *
- * @returns string or `Error` object.
+ * @returns A string, `Error` instance, or `undefined`.
+ *
+ * @public
  */
 export function toErrorLike<TArgs extends readonly unknown[] = []>(
   message: ErrorMessage<TArgs>,

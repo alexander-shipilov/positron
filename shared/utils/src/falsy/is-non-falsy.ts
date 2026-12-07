@@ -1,13 +1,12 @@
-import type { NonFalsy } from "@positron/types";
-
+import type { NonFalsy } from "./non-falsy";
 import { isFalsy } from "./is-falsy";
 
 /**
  * The {@link isNonFalsy} type-guard function determines whether the passed
- * `maybeNonFalsy` is a {@link @positron/types#NonFalsy} value.
+ * `maybeNonFalsy` is a {@link NonFalsy} value.
  *
  * @param maybeNonFalsy - The value to be tested for being a
- * {@link @positron/types#NonFalsy}.
+ * {@link NonFalsy}.
  *
  * @returns The boolean value `true` if the given `maybeNonFalsy` is a
  * non-falsy value. Otherwise, `false`.

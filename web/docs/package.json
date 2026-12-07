@@ -22,7 +22,7 @@
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.1.1",
-    "@positron/api-documenter": "workspace:*",
+    "@positron/api-documenter-docusaurus-plugin": "workspace:*",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",

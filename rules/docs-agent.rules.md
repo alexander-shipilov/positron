@@ -1,4 +1,4 @@
-# AI Agent Package Processing Specification
+# AI Agent PackageRef Processing Specification
 
 ## 1. Scope and Purpose
 

@@ -1,8 +1,7 @@
-import type { IndexKeyLike } from "@positron/types";
-
 import { toNumber } from "../number/to-number";
 import { stringify } from "../string/stringify";
 
+import type { IndexKeyLike } from "./index-key-like";
 import { isIndexKeyLike } from "./is-index-key-like";
 import { isIndexNumber } from "./is-index-number";
 
@@ -14,7 +13,7 @@ import { isIndexNumber } from "./is-index-number";
  * @param maybeIndexKey - The value to be checked.
  *
  * @returns The boolean value `true` if the given `maybeIndexKey` is an
- * {@link @positron/types#IndexKeyLike}. Otherwise, `false`.
+ * {@link IndexKeyLike}. Otherwise, `false`.
  *
  * @public
  */

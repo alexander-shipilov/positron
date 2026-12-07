@@ -417,8 +417,8 @@
       "shouldPublish": false
     },
     {
-      "packageName": "@positron/code-point",
-      "projectFolder": "shared/code-point",
+      "packageName": "@positron/identifier",
+      "projectFolder": "shared/identifier",
     },
     {
       "packageName": "@positron/intrinsic",
@@ -437,13 +437,36 @@
       "projectFolder": "shared/term-set",
     },
     {
-      "packageName": "@positron/types",
-      "projectFolder": "shared/types",
-    },
-    {
       "packageName": "@positron/utils",
       "projectFolder": "shared/utils",
     },
+    {
+      "packageName": "@positron/unicode",
+      "projectFolder": "shared/unicode"
+    },
+    {
+      "packageName": "@positron/unicode-classifier",
+      "projectFolder": "shared/unicode-classifier"
+    },
+    /** spec */
+    {
+      "packageName": "@positron/spec-formatter",
+      "projectFolder": "spec/formatter",
+    },
+    {
+      "packageName": "@positron/spec-model",
+      "projectFolder": "spec/model",
+    },
+    /*
+    {
+      "packageName": "@positron/spec-shared",
+      "projectFolder": "spec/shared",
+    },
+    {
+      "packageName": "@positron/spec-signature",
+      "projectFolder": "spec/signature",
+    },
+    */
     /** react-* */
 	/*
     {
@@ -477,17 +500,13 @@
       "projectFolder": "css/numeric-impl-types",
     },
     {
-      "packageName": "@positron/css-utils",
-      "projectFolder": "css/utils",
+      "packageName": "@positron/css-unit",
+      "projectFolder": "css/unit",
     },
     {
-      "packageName": "@positron/css-types",
-      "projectFolder": "css/types",
+      "packageName": "@positron/css-parser",
+      "projectFolder": "css/parser",
     },
-//    {
-//      "packageName": "@positron/css-parser",
-//      "projectFolder": "css/css-parser",
-//    },
     /** misc */
 	/*
     {
@@ -536,6 +555,11 @@
     {
       "packageName": "@positron/docs-website",
       "projectFolder": "web/docs",
+      "shouldPublish": false
+    },
+    {
+      "packageName": "@positron/api-documenter-docusaurus-plugin",
+      "projectFolder": "web/api-documenter-docusaurus-plugin",
       "shouldPublish": false
     }
   ],

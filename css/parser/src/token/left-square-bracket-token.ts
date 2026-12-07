@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindLeftSquareBracket } from "../token-kind/token-kind-left-square-bracket";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link LeftSquareBracketToken} type represents a CSS `<[-token>`.
+ *
  * @public
  */
-export class LeftSquareBracketToken extends Token<TokenType.LeftSquareBracket> {
-  public get type(): TokenType.LeftSquareBracket {
-    return TokenType.LeftSquareBracket;
-  }
-}
+export type LeftSquareBracketToken = GenericToken<TokenKindLeftSquareBracket>;

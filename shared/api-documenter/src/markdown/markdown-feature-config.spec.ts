@@ -11,7 +11,8 @@ describe(`type MarkdownFeatureConfig`, () => {
     expectTypeOf<object>().toExtend<MarkdownFeatureConfig>();
   });
 
-  it("should type `onInitialized`, `onBeforeWritePage`, and `onFinished` hooks", () => {
+  it("should type `onInitialized`, `onBeforeWritePage`, and `onFinished` \
+      hooks", () => {
     expectTypeOf<MarkdownFeatureConfig>().toEqualTypeOf<{
       onBeforeWritePage?(
         this: void,

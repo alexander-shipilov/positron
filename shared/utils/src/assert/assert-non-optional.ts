@@ -1,5 +1,4 @@
-import type { NonOptional } from "@positron/types";
-
+import type { NonOptional } from "../utility/non-optional";
 import { isNonOptional } from "../utility/is-non-optional";
 
 import type { AssertMessage } from "./assert-message";
@@ -15,7 +14,7 @@ export const ASSERT_NON_OPTIONAL_MESSAGE = "Non-optional assertion failed";
 
 /**
  * The {@link assertNonOptional} function asserts whether the provided `value`
- * is {@link @positron/types#NonOptional} (strictly not equal to `undefined`).
+ * is {@link NonOptional} (strictly not equal to `undefined`).
  * Returns the `value` if the assertion passes, or throws an exception if it
  * fails.
  *

@@ -1,15 +1,18 @@
-import type { CodePoints } from "./code-points";
-import type { TokenType } from "./token-type";
-import { ValueToken } from "./value-token";
+import type { CodePoint } from "@positron/unicode";
+
+import type { TokenKindCodePoints } from "../token-kind/token-kind-code-points";
+
+import type { ValueToken } from "./value-token";
 
 /**
- * The {@link CodePointsToken} abstract class represents a {@link Token} whose
- * value is a sequence of {@link CodePoints}.
+ * The {@link CodePointsToken} type represents a {@link ValueToken} whose
+ * value is a sequence of {@link @positron/unicode#CodePoint} values.
  *
- * @typeParam TType - The specific {@link TokenType} discriminant of the token.
+ * @typeParam TType - The specific {@link TokenKindCodePoints} discriminant of
+ * the token.
  *
  * @public
  */
-export abstract class CodePointsToken<
-  TType extends TokenType,
-> extends ValueToken<TType, CodePoints> {}
+export type CodePointsToken<
+  TType extends TokenKindCodePoints = TokenKindCodePoints,
+> = ValueToken<TType, readonly CodePoint[]>;

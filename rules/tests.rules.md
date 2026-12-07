@@ -9,17 +9,6 @@
 
 - Compile-time type assertions MUST use `expectTypeOf` from `"expect-type"`.
 
-## 3. Test Categories
-
-Tests are divided into two categories:
-
-- **Specifications (`*.spec.ts`):** Verify that an entity, module, or package
-  conforms to its documented contract. Specification files MUST NOT contain
-  regression tests for specific bug fixes.
-
-- **Unit / Regression Tests (`*.test.ts`):** Verify specific edge cases and
-  bug fixes.
-
 ## 2. File Organization and Naming
 
 - Every test file MUST correspond to one or more concrete entities, a module,
@@ -50,7 +39,21 @@ Tests are divided into two categories:
   located in the nearest common ancestor directory of the tests that consume
   them.
 
+## 3. Test Categories
+
+Tests are divided into two categories:
+
+- **Specifications (`*.spec.ts`):** Verify that an entity, module, or package
+  conforms to its documented contract. Specification files MUST NOT contain
+  regression tests for specific bug fixes.
+
+- **Unit / Regression Tests (`*.test.ts`):** Verify specific edge cases and
+  bug fixes.
+
 ## 4. Specification Format
+
+All `describe(...)` block titles in specifications and regression tests MUST
+conform to the W3C EBNF grammar defined in `test-name.ebnf`.
 
 ### Function Specification
 
@@ -65,7 +68,7 @@ describe("function <name><TParams>?(<params>)", () => {
 ### Class Specification
 
 ```ts
-describe("class <Name><TParams>?", () => {
+describe("abstract? class <Name><TParams>?", () => {
   describe("::<staticProperty>", () => {
     it("should be ... if <predicate>", () => {
       // ...
@@ -78,13 +81,13 @@ describe("class <Name><TParams>?", () => {
     });
   });
 
-  describe("new(<params>)", () => {
+  describe("new <TParams>?(<params>)", () => {
     it("should create / throw ... if <predicate>", () => {
       // ...
     });
   });
 
-  describe("(<params>)", () => {
+  describe("<TParams>?(<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
@@ -108,13 +111,19 @@ describe("class <Name><TParams>?", () => {
     });
   });
 
-  describe(".[Symbol.iterator](<params>)", () => {
+  describe(".[Symbols.iterator](<params>)", () => {
     it("should return / throw ... if <predicate>", () => {
       // ...
     });
   });
 });
 ```
+
+When a class implements an interface that provides a shared contract test
+suite (such as `testStream`), the class specification MUST invoke the shared
+contract suite first, followed by `describe(...)` blocks verifying additional
+behavioral guarantees specific to the class contract (e.g., caching or
+avoiding redundant reader calls).
 
 ### Interface Specification
 
@@ -156,7 +165,7 @@ describe("interface <Name><TParams>?", () => {
 
 ```ts
 describe("enum <Name>", () => {
-  describe(".<Member>", () => {
+  describe(".<Symbols>", () => {
     it("should equal <value>", () => {
       // ...
     });
@@ -206,7 +215,7 @@ describe("type <Name><TParams>?", () => {
   index signature: `.[...<key>]` / `::[...<key>]`; computed or symbol key:
   `.[<symbol>]` / `::[<symbol>]`.
 
-- Member sub-blocks MUST follow this order: entity-level assertions -> static
+- Symbols sub-blocks MUST follow this order: entity-level assertions -> static
   properties -> static methods -> `new(...)` -> `(...)` -> index signatures ->
   instance properties -> instance methods.
 

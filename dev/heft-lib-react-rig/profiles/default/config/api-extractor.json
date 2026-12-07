@@ -1,4 +1,4 @@
 {
-  "$schema": "https://microsoft.com",
+  "$schema": "https://developer.microsoft.com/json-schemas/api-extractor/v7/api-extractor.schema.json",
   "extends": "@positron/heft-lib-rig/profiles/default/config/api-extractor.json"
 }

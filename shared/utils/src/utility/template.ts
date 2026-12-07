@@ -1,5 +1,4 @@
-import type { StringLike } from "@positron/types";
-
+import type { StringLike } from "../string/string-like";
 import { stringify } from "../string/stringify";
 
 /**

@@ -1,4 +1,4 @@
 # `@positron/utils`
 
-NumericRegistry TypeScript type guards, runtime assertions, type conversions, and
-language-level utility functions for Positron packages.
+Core TypeScript utility types, type guards, runtime assertions, type
+conversions, and language-level utility functions for Positron packages.

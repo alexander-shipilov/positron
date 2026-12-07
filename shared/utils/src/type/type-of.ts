@@ -1,5 +1,4 @@
-import type { Type } from "@positron/types";
-
+import type { Type } from "./type";
 import { Types } from "./types";
 
 /**

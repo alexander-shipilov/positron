@@ -1,13 +1,13 @@
-import type { CodePoint } from "../input-stream/code-point";
+import type { CodePoint } from "@positron/unicode";
 
-import { TokenType } from "./token-type";
-import { ValueToken } from "./value-token";
+import type { TokenKindDelim } from "../token-kind/token-kind-delim";
+
+import type { ValueToken } from "./value-token";
 
 /**
+ * The {@link DelimToken} type represents a CSS `<delim-token>` carrying a
+ * single {@link @positron/unicode#CodePoint}.
+ *
  * @public
  */
-export class DelimToken extends ValueToken<TokenType.Delim, CodePoint> {
-  public get type(): TokenType.Delim {
-    return TokenType.Delim;
-  }
-}
+export type DelimToken = ValueToken<TokenKindDelim, CodePoint>;

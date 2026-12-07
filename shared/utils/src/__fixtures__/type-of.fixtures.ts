@@ -1,7 +1,6 @@
 // noinspection JSPrimitiveTypeWrapperUsage
 
-import type { Type } from "@positron/types";
-
+import type { Type } from "../type/type";
 import { Types } from "../type/types";
 
 export const typeOfFixtures = new Map<unknown, Type>([

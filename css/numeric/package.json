@@ -15,15 +15,16 @@
     "typescript"
   ],
   "sideEffects": false,
-  "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
-  "types": "./dist/dts/index.d.ts",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
       "import": "./dist/esm/index.js",
       "node": "./dist/cjs/index.js",
-      "require": "./dist/cjs/index.js",
-      "types": "./dist/dts/index.d.ts"
+      "require": "./dist/cjs/index.js"
     }
   },
   "scripts": {
@@ -33,7 +34,8 @@
     "test": "heft test --clean"
   },
   "dependencies": {
-    "@positron/css-numeric-impl": "workspace:*"
+    "@positron/css-numeric-impl": "workspace:*",
+    "@positron/css-numeric-types": "workspace:*"
   },
   "devDependencies": {
     "@jest/globals": "~30.5.2",

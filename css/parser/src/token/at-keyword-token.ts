@@ -1,17 +1,10 @@
-import { CodePointsToken } from "./code-points-token";
-import { TokenType } from "./token-type";
+import type { TokenKindAtKeyword } from "../token-kind/token-kind-at-keyword";
+
+import type { CodePointsToken } from "./code-points-token";
 
 /**
- * <ident-token>, <function-token>, <at-keyword-token>, <hash-token>,
- * <string-token>, and <url-token> have a value composed of zero or more code
- * points. Additionally, hash tokens have a type flag set to either "id" or
- * "unrestricted". The type flag defaults to "unrestricted" if not otherwise
- * set.
+ * The {@link AtKeywordToken} type represents a CSS `<at-keyword-token>`.
  *
  * @public
  */
-export class AtKeywordToken extends CodePointsToken<TokenType.AtKeyword> {
-  public get type(): TokenType.AtKeyword {
-    return TokenType.AtKeyword;
-  }
-}
+export type AtKeywordToken = CodePointsToken<TokenKindAtKeyword>;

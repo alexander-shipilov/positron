@@ -1,4 +1,4 @@
-import type { Optional } from "@positron/types";
+import type { Optional } from "../utility/optional";
 
 /**
  * The {@link ErrorLike} type represents a type which can be converted to the

@@ -102,14 +102,14 @@ export class TypeMap implements ImplTypeMap, TypeMapEntries {
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.copy}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.copy}
    */
   public copy(): ImplTypeMap {
     return new TypeMap(this, this.percentHint);
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.equals}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.equals}
    */
   public equals(type: ImplTypeMap): boolean {
     return (
@@ -120,29 +120,28 @@ export class TypeMap implements ImplTypeMap, TypeMapEntries {
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.get}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.get}
    */
   public get(baseType: NumUnitType): number {
     return this[baseType];
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.has}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.has}
    */
   public has(): boolean {
     return true;
   }
 
   /**
-   * {@inheritDoc
-   * @positron/css-numeric-impl-types#Type.hasNonPercent}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.hasNonPercent}
    */
   public hasNonPercent(): boolean {
     return UNIT_TYPES_NO_PERCENT.some((baseType) => this[baseType] !== 0);
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.hasPercent}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.hasPercent}
    */
   public hasPercent(): boolean {
     return this[UNIT_TYPE.PercentType] !== 0;
@@ -153,7 +152,7 @@ export class TypeMap implements ImplTypeMap, TypeMapEntries {
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.set}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.set}
    */
   public set(baseType: NumUnitType, power: number): this {
     this[baseType] = toPower(power);
@@ -162,7 +161,7 @@ export class TypeMap implements ImplTypeMap, TypeMapEntries {
   }
 
   /**
-   * {@inheritDoc @positron/css-numeric-impl-types#Type.setPercentHint}
+   * {@inheritDoc @positron/css-numeric-impl-types#TypeMap.setPercentHint}
    */
   public setPercentHint(hint: NumPercentHint): this {
     if (this.hasPercent()) {

@@ -5,17 +5,15 @@
 
 # Use negative patterns to bring back the specific things we want to publish.
 !/bin/**
-!/lib/**
 !/dist/**
-!/docs/**
 
 !CHANGELOG.md
 !CHANGELOG.json
 
 # Ignore certain patterns that should not get published.
 /dist/*.stats.*
-/lib/**/*.test.js
-/lib/**/*.spec.js
+/dist/**/*.test.js
+/dist/**/*.spec.js
 
 # NOTE: These don't need to be specified, because NPM includes them automatically.
 #

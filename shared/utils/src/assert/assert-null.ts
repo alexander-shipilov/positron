@@ -1,5 +1,4 @@
-import type { Nullish } from "@positron/types";
-
+import type { Nullish } from "../null/nullish";
 import { isNull } from "../null/is-null";
 
 import type { AssertMessage } from "./assert-message";

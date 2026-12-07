@@ -8,15 +8,32 @@
 - Default exports (`export default`) are prohibited; only named exports MUST
   be used.
 
-- Direct usage of the `any` type and the empty object type `{}` is
-  prohibited (use `object` or `Record<string, never>` instead of `{}`).
+- Direct usage of the `any` type is prohibited; use `unknown`, well-defined
+  generic constraints, or the `Any` alias from `@positron/utils` when an
+  unconstrained type is unavoidable.
 
-  - Where an unconstrained type is unavoidable, the `Any` alias from
-    `@positron/types` MUST be used.
+- Direct usage of the empty object type `{}` is prohibited; use `object` or
+  `Record<string, never>` instead.
 
-  - Where TypeScript syntax strictly requires `any` (such as mixin
-    constructor signatures), an inline `// eslint-disable-next-line`
-    comment with justification MUST be present.
+- Where TypeScript syntax strictly requires `any` (such as mixin constructor
+  signatures), an inline `// eslint-disable-next-line` comment with
+  justification MUST be present.
+
+- TypeScript `enum` declarations are prohibited because they restrict values
+  to narrow primitives, prevent dynamic computation and object spread
+  composition, emit runtime code that cannot be exported via `export type`,
+  and do not structurally match plain literal variables without casts; define
+  a literal union type (`<Name>`) paired with a frozen `UPPER_SNAKE_CASE`
+  lookup constant (`<NAME> = Object.freeze({ ... } as const)`) instead:
+
+  ```ts
+  export type HashType = "id" | "unrestricted";
+
+  export const HASH_TYPE = Object.freeze({
+    Id: "id",
+    Unrestricted: "unrestricted",
+  } as const satisfies Record<string, HashType>);
+  ```
 
 - TypeScript `namespace` declarations are prohibited in source code (only ES
   modules MUST be used); `namespace` is permitted solely in ambient
@@ -38,15 +55,88 @@
 - Every class property, method, and constructor MUST specify an explicit
   access modifier (`public`, `protected`, or `private`).
 
-## 3. Naming and Structural Constraints
+## 3. Block Structure and Control Flow
+
+- All local variable declarations (`const`, `let`) MUST be placed at the very
+  beginning of their enclosing block, followed by a single blank line before
+  subsequent statements.
+
+- A `return` statement MUST be the last statement in its block and MUST be
+  preceded by a single blank line (unless it is the sole statement in the
+  block).
+
+- Multiple consecutive blank lines MUST be collapsed into a single blank line.
+
+- Flat early `return` statements are permitted for simple guard checks or
+  case dispatching. However, when the primary path performs multi-line work
+  (such as loops or accumulation) while the fallback path returns a simple
+  default value, prefer structuring the conditional as a descending `return`
+  ladder:
+
+  ```ts
+  // Flat dispatch ladder (early returns for independent cases):
+  public negNumericValue($this: NumNumericValue): NumNumericValue {
+    const { impl } = this;
+
+    if ($this instanceof impl.CSSMathNegate) {
+      return impl.getMathUnaryInternalSlots($this).value;
+    }
+
+    if ($this instanceof impl.CSSUnitValue) {
+      const slots = impl.getUnitValueInternalSlots($this);
+
+      return new impl.CSSUnitValue(-slots.value, slots.unit);
+    }
+
+    return new impl.CSSMathNegate($this);
+  }
+
+  // Nested return ladder (positive branches with fallback returns):
+  protected collapseSameUnitArgs(
+    values: readonly [NumNumericValue, ...NumNumericValue[]],
+    reducer: (acc: number, value: number) => number,
+  ): Nullish<NumUnitValue> {
+    const { impl } = this;
+    const { CSSUnitValue } = impl;
+
+    if (values[0] instanceof CSSUnitValue) {
+      let { unit, value: result } = impl.getUnitValueInternalSlots(values[0]);
+
+      for (let i = 1; i < values.length; i++) {
+        const item = values[i];
+
+        if (item instanceof CSSUnitValue) {
+          const { unit: itemUnit, value: itemValue } =
+            impl.getUnitValueInternalSlots(item);
+
+          if (itemUnit === unit) {
+            result = reducer(result, itemValue);
+            unit = itemUnit;
+
+            continue;
+          }
+        }
+
+        return null;
+      }
+
+      return new CSSUnitValue(result, unit);
+    }
+
+    return null;
+  }
+  ```
+
+## 4. Naming and Structural Constraints
 
 - Entity casing MUST follow its semantic role:
 
-  - `UPPER_SNAKE_CASE` — primitive or configuration module-level constants
-    (e.g., `const MAX_SIZE = 100`).
+  - `UPPER_SNAKE_CASE` — primitive constants and pure key/value lookup
+    objects without methods or logic (e.g., `const MAX_SIZE = 100`,
+    `const UNIT = Object.freeze({ ... } as const)`).
 
-  - `PascalCase` — classes, interfaces, type aliases, enums, namespaces, and
-    constant namespace objects (e.g., `const CssMath = { ... } as const`).
+  - `PascalCase` — classes, interfaces, type aliases, ambient namespaces,
+    and constant objects containing methods or behavior (e.g., `Units`).
 
   - `camelCase` — functions, methods, parameters, local variables, and
     function-valued constants (e.g., `const parseXml = ...`).
@@ -55,8 +145,9 @@
   a descriptive name (e.g., `TValue`, `TItem`). Single-letter names (`T`,
   `U`, `V`) are permitted but discouraged.
 
-- The inspected target parameter of a type-guard function or method MUST begin
-  with the `maybe` prefix (e.g., `maybeString`, `maybeArray`).
+- The inspected target parameter of a type-guard function or method MAY have
+  any input type (`unknown` or a narrower domain type) and MUST begin with
+  the `maybe` prefix (e.g., `maybeString`, `maybeIdentifier`).
 
 - Acronyms and initialisms in identifiers MUST be treated as regular words
   and formatted in standard `camelCase` or `PascalCase` (e.g., `CssUnit`,

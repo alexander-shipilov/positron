@@ -1,4 +1,4 @@
-import type { Instantiable } from "@positron/types";
+import type { Instantiable } from "./instantiable";
 
 /**
  * The {@link isSameInstance} type-guard function determines whether the passed

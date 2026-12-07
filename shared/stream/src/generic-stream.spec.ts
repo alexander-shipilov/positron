@@ -2,24 +2,25 @@ import { describe, expect, it } from "@jest/globals";
 
 import { createNext } from "./__fixtures__/stream.fixtures";
 import { GenericStream } from "./generic-stream";
-import { STREAM_END } from "./stream-end";
 import { testStream } from "./test-stream";
 
 describe(`class ${GenericStream.name}`, () => {
-  testStream((items) => new GenericStream(createNext(items)));
+  testStream(
+    (items) => new GenericStream(createNext(items)),
+    (count) => Array.from({ length: count }, (_, index) => index),
+  );
 
   describe(".consume()", () => {
-    it("should not call `next` again if called repeatedly after \
-        `STREAM_END`", () => {
+    it("should not call `next` again if called repeatedly after `null`", () => {
       const next = createNext(["a"]);
       const stream = new GenericStream(next);
 
       expect(stream.consume()).toBe("a");
-      expect(stream.consume()).toBe(STREAM_END);
+      expect(stream.consume()).toBeNull();
       expect(next).toHaveBeenCalledTimes(2);
 
-      expect(stream.consume()).toBe(STREAM_END);
-      expect(stream.consume()).toBe(STREAM_END);
+      expect(stream.consume()).toBeNull();
+      expect(stream.consume()).toBeNull();
       expect(next).toHaveBeenCalledTimes(2);
     });
 
@@ -64,35 +65,34 @@ describe(`class ${GenericStream.name}`, () => {
       expect(next).not.toHaveBeenCalled();
     });
 
-    it("should not call `next` again if called after `STREAM_END` was \
+    it("should not call `next` again if called after `null` was \
         consumed", () => {
       const next = createNext(["a"]);
       const stream = new GenericStream(next);
 
       expect(stream.consume()).toBe("a");
-      expect(stream.consume()).toBe(STREAM_END);
+      expect(stream.consume()).toBeNull();
       expect(next).toHaveBeenCalledTimes(2);
 
-      expect(stream.lookahead(2)).toEqual([STREAM_END]);
-      expect(stream.consume()).toBe(STREAM_END);
+      expect(stream.lookahead(2)).toEqual([null]);
+      expect(stream.consume()).toBeNull();
       expect(next).toHaveBeenCalledTimes(2);
     });
   });
 
-  describe(".peek()", () => {
-    it("should not call `next` redundantly on repeated `.peek()` calls or \
-        after `STREAM_END`", () => {
-      const next = createNext(["a"]);
+  describe(".peek(nth?)", () => {
+    it("should reuse cached items across `.peek(nth)` calls without calling \
+        `next` redundantly", () => {
+      const next = createNext(["a", "b", "c"]);
       const stream = new GenericStream(next);
 
-      expect(stream.peek()).toBe("a");
-      expect(stream.peek()).toBe("a");
-      expect(next).toHaveBeenCalledTimes(1);
+      expect(stream.peek(2)).toBe("c");
+      expect(next).toHaveBeenCalledTimes(3);
 
-      expect(stream.consume()).toBe("a");
-      expect(stream.peek()).toBe(STREAM_END);
-      expect(stream.peek()).toBe(STREAM_END);
-      expect(next).toHaveBeenCalledTimes(2);
+      expect(stream.peek(0)).toBe("a");
+      expect(stream.peek(1)).toBe("b");
+      expect(stream.peek(2)).toBe("c");
+      expect(next).toHaveBeenCalledTimes(3);
     });
   });
 

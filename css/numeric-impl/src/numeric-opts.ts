@@ -48,7 +48,7 @@ export interface NumericOpts extends ConverterOpts, RegistryOpts, TypeOpts {
 
   /**
    * The {@link NumericOpts} interface defines the dependency injection
-   * configuration passed to the {@link @positron/types#Numeric} facade
+   * configuration passed to the {@link @positron/utils#Numeric} facade
    * constructor.
    */
   readonly NumericValue: ValueClass;

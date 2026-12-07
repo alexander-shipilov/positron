@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindWhitespace } from "../token-kind/token-kind-whitespace";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link WhitespaceToken} type represents a CSS `<whitespace-token>`.
+ *
  * @public
  */
-export class WhitespaceToken extends Token<TokenType.Whitespace> {
-  public get type(): TokenType.Whitespace {
-    return TokenType.Whitespace;
-  }
-}
+export type WhitespaceToken = GenericToken<TokenKindWhitespace>;

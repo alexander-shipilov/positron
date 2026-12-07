@@ -1,4 +1,4 @@
-import type { KeyOf } from "@positron/types";
+import type { KeyOf } from "./key-of";
 
 /**
  * The {@link getOwnNamedKeys} function returns an array of enumerable

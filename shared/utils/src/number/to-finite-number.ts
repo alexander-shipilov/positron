@@ -1,5 +1,4 @@
-import type { NumericLike } from "@positron/types";
-
+import type { NumericLike } from "../numeric/numeric-like";
 import { assert } from "../assert/assert";
 import { error } from "../error/error";
 import { debug } from "../utility/debug";
@@ -11,7 +10,7 @@ import { toNumber } from "./to-number";
 
 /**
  * The {@link toFiniteNumber} function converts the passed
- * {@link @positron/types#NumericLike}
+ * {@link NumericLike}
  * `numericLike` to a finite number.
  *
  * @example
@@ -31,7 +30,7 @@ import { toNumber } from "./to-number";
  *  // throws RangeError
  * ```
  *
- * @param numericLike - The {@link @positron/types#NumericLike} value to be
+ * @param numericLike - The {@link NumericLike} value to be
  * converted to a finite number.
  *
  * @returns The converted finite number.

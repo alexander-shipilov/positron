@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindCdc } from "../token-kind/token-kind-cdc";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link CdcToken} type represents a CSS `<CDC-token>` (`-->`).
+ *
  * @public
  */
-export class CdcToken extends Token<TokenType.CDC> {
-  public get type(): TokenType.CDC {
-    return TokenType.CDC;
-  }
-}
+export type CdcToken = GenericToken<TokenKindCdc>;

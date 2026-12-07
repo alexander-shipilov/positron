@@ -1,9 +1,9 @@
 import { expect, it, jest } from "@jest/globals";
 
-import type { ErrorClass, Optional } from "@positron/types";
-
+import type { ErrorClass } from "../error/error-class";
 import type { ErrorLike } from "../error/error-like";
 import type { ErrorMessage } from "../error/error-message";
+import type { Optional } from "../utility/optional";
 import { error } from "../error/error";
 import { debug } from "../utility/debug";
 import { template } from "../utility/template";

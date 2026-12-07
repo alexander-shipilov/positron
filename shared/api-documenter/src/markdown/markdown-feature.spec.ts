@@ -31,7 +31,7 @@ function createFeatureInstance(FeatureClass: MarkdownFeatureConstructor): {
 }
 
 describe(`class MarkdownFeature`, () => {
-  describe(`#withConfig(featureConfig)`, () => {
+  describe(`::withConfig(featureConfig)`, () => {
     it("should create a subclass extending `MarkdownDocumenterFeature`", () => {
       const FeatureClass = MarkdownFeature.withConfig({});
       const { instance } = createFeatureInstance(FeatureClass);
@@ -40,7 +40,8 @@ describe(`class MarkdownFeature`, () => {
       expect(instance).toBeInstanceOf(MarkdownDocumenterFeature);
     });
 
-    it("should create independent subclasses for separate configurations", () => {
+    it("should create independent subclasses for separate \
+        configurations", () => {
       const firstInit = jest.fn();
       const secondInit = jest.fn();
       const FirstFeature = MarkdownFeature.withConfig({
@@ -64,7 +65,7 @@ describe(`class MarkdownFeature`, () => {
     });
   });
 
-  describe(`#definition(featureName, featureConfig)`, () => {
+  describe(`::definition(featureName, featureConfig)`, () => {
     it("should return a valid `IFeatureDefinition` object", () => {
       const onInitialized = jest.fn();
       const result = MarkdownFeature.definition("custom-feature", {
@@ -100,7 +101,8 @@ describe(`class MarkdownFeature`, () => {
   });
 
   describe(`.onBeforeWritePage(pageArgs)`, () => {
-    it("should transform `pageArgs.pageContent` using `config.onBeforeWritePage`", () => {
+    it("should transform `pageArgs.pageContent` using \
+        `config.onBeforeWritePage`", () => {
       const onBeforeWritePage = jest.fn<
         NonNullable<MarkdownFeatureConfig["onBeforeWritePage"]>
       >((page: MarkdownPage) => `${page.content}\n// footer`);
@@ -125,7 +127,8 @@ describe(`class MarkdownFeature`, () => {
       expect(pageArgs.pageContent).toBe("# Title\n// footer");
     });
 
-    it("should preserve `pageArgs.pageContent` if `config.onBeforeWritePage` is omitted", () => {
+    it("should preserve `pageArgs.pageContent` if `config.onBeforeWritePage` \
+        is omitted", () => {
       const FeatureClass = MarkdownFeature.withConfig({});
       const { instance } = createFeatureInstance(FeatureClass);
       const pageArgs: IMarkdownDocumenterFeatureOnBeforeWritePageArgs = {
@@ -171,7 +174,8 @@ describe(`class MarkdownFeature`, () => {
       });
     });
 
-    it("should clear previously collected pages when `onInitialized` runs again", () => {
+    it("should clear previously collected pages when `onInitialized` runs \
+        again", () => {
       const onFinished = jest.fn();
       const FeatureClass = MarkdownFeature.withConfig({ onFinished });
       const { instance } = createFeatureInstance(FeatureClass);

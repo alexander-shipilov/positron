@@ -1,5 +1,4 @@
-import type { KeyOf } from "@positron/types";
-
+import type { KeyOf } from "./key-of";
 import { getOwnNamedKeys } from "./get-own-named-keys";
 import { getOwnSymbolKeys } from "./get-own-symbol-keys";
 

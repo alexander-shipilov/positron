@@ -1,5 +1,4 @@
-import type { ErrorClass } from "@positron/types";
-
+import type { ErrorClass } from "./error-class";
 import type { ErrorMessage } from "./error-message";
 import { toErrorLike } from "./to-error-like";
 

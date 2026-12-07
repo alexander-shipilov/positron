@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindBadUrl } from "../token-kind/token-kind-bad-url";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link BadUrlToken} type represents a CSS `<bad-url-token>`.
+ *
  * @public
  */
-export class BadUrlToken extends Token<TokenType.BadUrl> {
-  public get type(): TokenType.BadUrl {
-    return TokenType.BadUrl;
-  }
-}
+export type BadUrlToken = GenericToken<TokenKindBadUrl>;

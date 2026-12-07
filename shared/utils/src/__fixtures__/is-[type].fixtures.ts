@@ -1,5 +1,4 @@
-import type { Type } from "@positron/types";
-
+import type { Type } from "../type/type";
 import { isBigint } from "../bigint/is-bigint";
 import { isBoolean } from "../boolean/is-boolean";
 import { isFunction } from "../function/is-function";

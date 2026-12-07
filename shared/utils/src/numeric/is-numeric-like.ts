@@ -1,17 +1,17 @@
-import type { NumericLike } from "@positron/types";
-
 import { typeOf } from "../type/type-of";
 import { Types } from "../type/types";
 
+import type { NumericLike } from "./numeric-like";
+
 /**
  * The {@link isNumericLike} function determines whether the passed
- * `maybeNumericLike` is a {@link @positron/types#NumericLike}.
+ * `maybeNumericLike` is a {@link NumericLike}.
  *
  * @param maybeNumericLike - The value to be tested for being a
- * {@link @positron/types#NumericLike}.
+ * {@link NumericLike}.
  *
  * @returns The boolean value `true` if the given `maybeNumericLike` is a
- * {@link @positron/types#NumericLike}. Otherwise, `false`.
+ * {@link NumericLike}. Otherwise, `false`.
  *
  * @public
  */

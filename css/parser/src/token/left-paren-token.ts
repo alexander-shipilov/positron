@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindLeftParen } from "../token-kind/token-kind-left-paren";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link LeftParenToken} type represents a CSS `<(-token>`.
+ *
  * @public
  */
-export class LeftParenToken extends Token<TokenType.LeftParen> {
-  public get type(): TokenType.LeftParen {
-    return TokenType.LeftParen;
-  }
-}
+export type LeftParenToken = GenericToken<TokenKindLeftParen>;

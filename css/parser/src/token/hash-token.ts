@@ -1,28 +1,18 @@
-import type { CodePoints } from "./code-points";
-import { CodePointsToken } from "./code-points-token";
-import { HashType } from "./hash-type";
-import { TokenType } from "./token-type";
+import type { TokenKindHash } from "../token-kind/token-kind-hash";
+
+import type { CodePointsToken } from "./code-points-token";
+import type { HashType } from "./hash-type";
 
 /**
- * Additionally, hash tokens have a type flag set to either "id" or
- * "unrestricted". The type flag defaults to "unrestricted" if not otherwise
- * set.
+ * The {@link HashToken} interface represents a CSS `<hash-token>` with a
+ * {@link HashType} flag (`"id"` or `"unrestricted"`).
  *
  * @public
  */
-export class HashToken extends CodePointsToken<TokenType.Hash> {
-  public readonly hashType: HashType;
-
-  public get type(): TokenType.Hash {
-    return TokenType.Hash;
-  }
-
-  public constructor(
-    value: CodePoints,
-    hashType: HashType = HashType.Unrestricted,
-  ) {
-    super(value);
-
-    this.hashType = hashType;
-  }
+export interface HashToken extends CodePointsToken<TokenKindHash> {
+  /**
+   * The {@link HashToken.hashType} read-only property returns the
+   * {@link HashType} flag of this hash token.
+   */
+  readonly hashType: HashType;
 }

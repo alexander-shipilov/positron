@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindRightCurlyBracket } from "../token-kind/token-kind-right-curly-bracket";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link RightCurlyBracketToken} type represents a CSS `<}-token>`.
+ *
  * @public
  */
-export class RightCurlyBracketToken extends Token<TokenType.RightCurlyBracket> {
-  public get type(): TokenType.RightCurlyBracket {
-    return TokenType.RightCurlyBracket;
-  }
-}
+export type RightCurlyBracketToken = GenericToken<TokenKindRightCurlyBracket>;

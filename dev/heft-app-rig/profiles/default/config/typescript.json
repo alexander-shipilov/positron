@@ -1,4 +1,4 @@
 {
-  "$schema": "https://microsoft.com",
+  "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/typescript.schema.json",
   "extends": "@positron/heft-lib-rig/profiles/default/config/typescript.json"
 }

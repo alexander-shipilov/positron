@@ -1,14 +1,10 @@
-import { NumericalToken } from "./numerical-token";
-import { TokenType } from "./token-type";
+import type { TokenKindPercentage } from "../token-kind/token-kind-percentage";
+
+import type { NumericalToken } from "./numerical-token";
 
 /**
- * <number-token>, <percentage-token>, and <dimension-token> have a numeric
- * value, and an optional sign character set to either "+" or "-" (or nothing).
+ * The {@link PercentageToken} type represents a CSS `<percentage-token>`.
  *
  * @public
  */
-export class PercentageToken extends NumericalToken<TokenType.Percentage> {
-  public get type(): TokenType.Percentage {
-    return TokenType.Percentage;
-  }
-}
+export type PercentageToken = NumericalToken<TokenKindPercentage>;

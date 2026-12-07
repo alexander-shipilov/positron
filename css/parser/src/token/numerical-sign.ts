@@ -1,17 +1,18 @@
 /**
- * The {@link NumericalSign} enumeration represents the explicit sign character
- * of a numeric CSS token.
+ * The {@link NumericalSign} type represents the explicit sign character
+ * literals of a numeric CSS token.
  *
  * @public
  */
-export enum NumericalSign {
-  /**
-   * The {@link NumericalSign.Minus} member indicates an explicit `-` sign.
-   */
-  Minus = "-",
+export type NumericalSign = "-" | "+";
 
-  /**
-   * The {@link NumericalSign.Plus} member indicates an explicit `+` sign.
-   */
-  Plus = "+",
-}
+/**
+ * The {@link NUMERICAL_SIGN} constant defines frozen explicit sign literals
+ * for numeric CSS tokens.
+ *
+ * @public
+ */
+export const NUMERICAL_SIGN = Object.freeze({
+  Minus: "-",
+  Plus: "+",
+} as const satisfies Record<string, NumericalSign>);

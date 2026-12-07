@@ -1,16 +1,16 @@
-import type { StringLike } from "@positron/types";
-
 import { typeOf } from "../type/type-of";
 import { Types } from "../type/types";
 
+import type { StringLike } from "./string-like";
+
 /**
  * The {@link isStringLike} type-guard function determines whether the passed
- * `maybeStringLike` is a {@link @positron/types#StringLike} value.
+ * `maybeStringLike` is a {@link StringLike} value.
  *
  * @param maybeStringLike - The value to be checked.
  *
  * @returns The boolean value `true` if `maybeStringLike` is a
- * {@link @positron/types#StringLike} value; otherwise, `false`.
+ * {@link StringLike} value; otherwise, `false`.
  *
  * @public
  */

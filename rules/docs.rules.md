@@ -15,11 +15,17 @@
   own complete TSDoc block ending with its release tag; the implementation
   signature MUST NOT carry a TSDoc block.
 
-- Single-line doc comments (`/** @internal */`) are strictly prohibited.
+- Single-line doc comments (`/** @internal */`) are strictly prohibited. A
+  minimal multi-line block containing only the release tag (`@internal`) is
+  permitted for internal variables, constants, or symbols.
 
 - Class and interface members (including overloaded methods) MUST NOT carry
   `@public`, `@protected`, or `@private` tags (TypeScript access modifiers
   MUST be used instead).
+
+- `protected` and `private` class members MAY omit `@param`, `@returns`, and
+  `@throws` tags and use a concise multi-line summary comment to visually
+  separate internal members.
 
 - Only standard `@microsoft/tsdoc` tags are permitted. Legacy JSDoc tags
   (such as `@property`, `@typedef`, `@callback`, `@template`, `@type`,
@@ -36,9 +42,8 @@
 - Every bullet list item (`- ...`) MUST be separated by a blank comment line
   (` *`) before the first item, between items, and after the last item.
 
-- Continuation lines inside `@param`, `@privateRemarks`, `@remarks`,
-  `@returns`, `@throws`, and `@typeParam` tags MUST be indented by 2 spaces
-  (3 spaces after `*`).
+- Continuation lines inside `@param`, `@returns`, `@throws`, and `@typeParam`
+  tags MUST be indented by 2 spaces (3 spaces after `*`).
 
 - Text in `@remarks` and `@privateRemarks` MUST start on the line following
   the tag (a blank comment line between the tag and text is permitted):
@@ -48,8 +53,8 @@
    * The {@link Foo} class represents a sample entity.
    *
    * @remarks
-   *   Detailed remarks text starts on a new line
-   *   with a 2-space indent (3 spaces after `*`).
+   * Detailed remarks text starts on a new line without extra indentation
+   * so fenced code blocks remain valid TSDoc.
    *
    * @public
    */
@@ -116,7 +121,8 @@ Tags within a TSDoc block MUST appear in the following order:
 
 3. `@example` — usage example (optional).
 
-4. `@typeParam` — generic parameter description (`class`, `interface`, `type`).
+4. `@typeParam` — generic parameter description (`class`, `interface`, `type`,
+   `function`, `method`, `constructor`, and call signature).
 
 5. `@param` — parameter description (`function`, `method`, `constructor`).
 
@@ -185,7 +191,7 @@ Tags within a TSDoc block MUST appear in the following order:
 - Simple and qualified names: `{@link MyClass}`, `{@link \$helper_1}`,
   `{@link Namespace.Sub.MyClass.method}`.
 
-- TypeMap disambiguation selectors: `{@link (MySymbol:class)}`,
+- Type disambiguation selectors: `{@link (MySymbol:class)}`,
   `{@link (MySymbol:interface)}`, `{@link (MySymbol:enum)}`,
   `{@link (MySymbol:function)}`, `{@link (MySymbol:namespace)}`,
   `{@link (MySymbol:type)}`, `{@link (MySymbol:variable)}`.
@@ -199,7 +205,7 @@ Tags within a TSDoc block MUST appear in the following order:
   `{@link my-package#MyClass}`,
   `{@link @org/my-pkg/utils/helpers#(Parser:class).(parse:1)}`.
 
-## 6. Index Signatures and Computed / Symbol Keys
+## 6. Indexer Signatures and Computed / Symbols Keys
 
 Because `@microsoft/tsdoc` does not support declaration references to index
 signatures or symbol keys, they MUST be enclosed in backticks in the opening
@@ -215,7 +221,7 @@ line:
 
 - `[Symbol.iterator](): Iterator<T>` -> `` `Foo[Symbol.iterator]` method ``
 
-## 7. Nested and Anonymous Classes
+## 7. ParentOwner and Anonymous Classes
 
 Classes declared inside functions (`function foo() { class Bar {} }`) and
 anonymous class expressions (`static readonly Foo = class {}`) are not indexed
@@ -231,7 +237,8 @@ by TSDoc or API Extractor:
 
 ## 8. Tag-Specific Rules
 
-- `@typeParam`: MUST be used only on `class`, `interface`, and `type`
+- `@typeParam`: MUST be used for every generic type parameter on `class`,
+  `interface`, `type`, `function`, `method`, `constructor`, and call-signature
   declarations in the format `@typeParam TName - Brief description.`.
 
 - `@param`: MUST be used for every parameter of a `function`, `method`, or

@@ -30,12 +30,12 @@ The `@positron/api-documenter` package provides a plugin-friendly architecture f
 </td></tr>
 <tr><td>
 
-[@positron/code-point](./code-point.md)
+[@positron/api-documenter-docusaurus-plugin](./api-documenter-docusaurus-plugin.md)
 
 
 </td><td>
 
-The `@positron/code-point` provides unicode code point utilities and fast bitmask-based character classification table builders for lexers and parsers.
+The `@positron/docusaurus-api-documenter-plugin` package provides a Docusaurus Markdown formatter, sidebar builder, and `@microsoft/api-documenter` plugin manifest.
 
 
 </td></tr>
@@ -155,6 +155,39 @@ The `@positron/term-set` package contains normalized, case-insensitive term dict
 </td><td>
 
 The `@positron/types` package provides foundational TypeScript utility types, type-level predicates, and nominal type helpers.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/unicode-character](./unicode-character.md)
+
+
+</td><td>
+
+The `@positron/unicode-character` package provides the interface and  base class.
+
+
+</td></tr>
+<tr><td>
+
+[@positron/unicode-code-point](./unicode-code-point.md)
+
+
+</td><td>
+
+The `@positron/unicode-code-point` package provides nominal Unicode  types, UTF-16 utilities, and .
+
+
+</td></tr>
+<tr><td>
+
+[@positron/unicode-code-point-classifier](./unicode-code-point-classifier.md)
+
+
+</td><td>
+
+The `@positron/unicode-code-point-classifier` package provides a fast bitmask-based  for Unicode character classification in lexers and parsers.
 
 
 </td></tr>

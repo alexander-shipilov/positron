@@ -1,14 +1,14 @@
-import type { NullLike } from "@positron/types";
+import type { NullLike } from "./null-like";
 
 /**
  * The {@link isNullLike} type-guard function determines whether the
- * passed `maybeNullLike` is a {@link @positron/types#NullLike}.
+ * passed `maybeNullLike` is a {@link NullLike}.
  *
  * @param maybeNullLike - The value to be tested for being a
- * {@link @positron/types#NullLike}.
+ * {@link NullLike}.
  *
  * @returns The boolean value `true` if the given `maybeNullLike` is a
- * {@link @positron/types#NullLike}. Otherwise, `false`.
+ * {@link NullLike}. Otherwise, `false`.
  *
  * @public
  */

@@ -1,5 +1,5 @@
 import type { NumUnit, NumUnitType } from "../@x/css-numeric-types";
-import { CssUnitTypeMap } from "../@x/css-utils";
+import { CssUnitTypeMap } from "../@x/css-unit";
 
 import { UNIT } from "./unit";
 import { UNIT_TYPE } from "./unit-type";
@@ -7,7 +7,7 @@ import { UNIT_TYPE } from "./unit-type";
 /**
  * The {@link UnitTypeMap} constant represents a mapping from each supported
  * CSS unit identifier to its corresponding {@link
- * @positron/css-types#UnitType}.
+ * @positron/css-unit#UnitType}.
  *
  * @public
  */

@@ -1,34 +1,24 @@
-import type { TokenType } from "./token-type";
-import { Token } from "./token";
+import type { TokenKind } from "../token-kind/token-kind";
+
+import type { GenericToken } from "./generic-token";
 
 /**
- * The {@link ValueToken} abstract class represents a {@link Token} carrying an
- * associated payload value.
+ * The {@link ValueToken} interface represents a {@link GenericToken} carrying
+ * an associated payload value.
  *
- * @typeParam TType - The specific {@link TokenType} discriminant of the token.
+ * @typeParam TType - The specific {@link TokenKind} discriminant of the token.
  *
  * @typeParam TValue - The payload value type stored on the token.
  *
  * @public
  */
-export abstract class ValueToken<
-  TType extends TokenType,
+export interface ValueToken<
+  TType extends TokenKind,
   TValue,
-> extends Token<TType> {
+> extends GenericToken<TType> {
   /**
    * The {@link ValueToken.value} read-only property returns the payload value
    * of this token.
    */
-  public readonly value: TValue;
-
-  /**
-   * The {@link ValueToken} constructor initializes the token with `value`.
-   *
-   * @param value - The payload value to store on the token.
-   */
-  public constructor(value: TValue) {
-    super();
-
-    this.value = value;
-  }
+  readonly value: TValue;
 }

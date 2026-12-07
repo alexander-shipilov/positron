@@ -1,5 +1,4 @@
-import type { KeyOf } from "@positron/types";
-
+import type { KeyOf } from "./key-of";
 import { hasKey } from "./has-key";
 
 /**
@@ -7,7 +6,7 @@ import { hasKey } from "./has-key";
  * `value` has the indicated `maybeKeyOf` as its property key.
  *
  * @remarks
- *   {@link isKeyOf} is a type-guard function that determines whether the
+ * {@link isKeyOf} is a type-guard function that determines whether the
  * provided `maybeKeyOf` conforms to the type `KeyOf<TValue>`.
  *
  * @param maybeKeyOf - The key to check.

@@ -1,14 +1,14 @@
-import type { NonOptional } from "@positron/types";
+import type { NonOptional } from "./non-optional";
 
 /**
  * The {@link isNonOptional} type-guard function determines whether the passed
- * `maybeNonOptional` is {@link @positron/types#NonOptional}.
+ * `maybeNonOptional` is {@link NonOptional}.
  *
  * @param maybeNonOptional - The value to be tested for being
- * {@link @positron/types#NonOptional}.
+ * {@link NonOptional}.
  *
  * @returns The boolean value `true` if the given `maybeNonOptional` is
- * {@link @positron/types#NonOptional}. Otherwise, `false`.
+ * {@link NonOptional}. Otherwise, `false`.
  *
  * @public
  */

@@ -1,11 +1,10 @@
-import { Token } from "./token";
-import { TokenType } from "./token-type";
+import type { TokenKindColon } from "../token-kind/token-kind-colon";
+
+import type { GenericToken } from "./generic-token";
 
 /**
+ * The {@link ColonToken} type represents a CSS `<colon-token>` (`:`).
+ *
  * @public
  */
-export class ColonToken extends Token<TokenType.Colon> {
-  public get type(): TokenType.Colon {
-    return TokenType.Colon;
-  }
-}
+export type ColonToken = GenericToken<TokenKindColon>;
