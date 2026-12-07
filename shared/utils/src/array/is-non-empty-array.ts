@@ -11,6 +11,6 @@
  */
 export function isNonEmptyArray<TItem>(
   maybeNonEmptyArray: readonly TItem[],
-): maybeNonEmptyArray is readonly [TItem, ...TItem[]] {
+): maybeNonEmptyArray is [TItem, ...TItem[]] {
   return maybeNonEmptyArray.length > 0;
 }

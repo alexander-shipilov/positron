@@ -111,7 +111,11 @@ const IDENT_START: UnicodeRange[] = [
  *
  * @internal
  */
-const IDENT: UnicodeRange[] = [...IDENT_START, ...DIGIT, 0x002d];
+const IDENT: UnicodeRange[] = [
+  ...IDENT_START, //
+  ...DIGIT,
+  0x002d,
+];
 
 /**
  * A code point between U+0000 NULL and U+0008 BACKSPACE inclusive, or
@@ -149,6 +153,17 @@ const WHITESPACE: UnicodeRange[] = [
   0x0020,
 ];
 
+/**
+ * U+002B PLUS SIGN, U+002D HYPHEN-MINUS, or U+002E FULL STOP
+ *
+ * @internal
+ */
+const NUMERIC_START: UnicodeRange[] = [
+  0x002b, //
+  0x002d,
+  0x002e,
+];
+
 type Class =
   | "Digit"
   | "HexDigit"
@@ -159,6 +174,7 @@ type Class =
   | "Newline"
   | "NonAsciiIdent"
   | "NonPrintable"
+  | "NumericStart"
   | "UppercaseLetter"
   | "Whitespace";
 
@@ -172,6 +188,7 @@ const CLASS: Readonly<{ [Key in Class]: Key }> = Object.freeze({
   Newline: "Newline",
   NonAsciiIdent: "NonAsciiIdent",
   NonPrintable: "NonPrintable",
+  NumericStart: "NumericStart",
   UppercaseLetter: "UppercaseLetter",
   Whitespace: "Whitespace",
 });
@@ -187,6 +204,7 @@ export const Classifier = new UnicodeClassifier(
     [CLASS.Newline, NEWLINE],
     [CLASS.NonAsciiIdent, IDENT_NON_ASCII],
     [CLASS.NonPrintable, NON_PRINTABLE],
+    [CLASS.NumericStart, NUMERIC_START],
     [CLASS.UppercaseLetter, UPPERCASE_LETTER],
     [CLASS.Whitespace, WHITESPACE],
   ]),

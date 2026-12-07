@@ -4,8 +4,7 @@ import type { Nullable, Nullish, Optional } from "@positron/utils";
 import { StreamIterator } from "@positron/stream";
 
 import type { Character } from "../character/character";
-
-import { getCharacter } from "./get-character";
+import { getCharacter } from "../shared/get-character";
 
 /**
  * The {@link InputStream} class wraps a {@link @positron/unicode#TextStream}
@@ -15,8 +14,6 @@ import { getCharacter } from "./get-character";
  * @public
  */
 export class InputStream implements TextStream<Character> {
-  readonly #creator: (code: CodePoint) => Character;
-
   readonly #stream: TextStream<CodePoint>;
 
   /**
@@ -46,15 +43,9 @@ export class InputStream implements TextStream<Character> {
    *
    * @param stream - The underlying {@link @positron/unicode#TextStream} of
    * Unicode code points.
-   *
-   * @param creator - A factory function creating {@link Character} instances.
    */
-  public constructor(
-    stream: TextStream<CodePoint>,
-    creator: (code: CodePoint) => Character = getCharacter,
-  ) {
+  public constructor(stream: TextStream<CodePoint>) {
     this.#stream = stream;
-    this.#creator = creator;
   }
 
   /**
@@ -63,7 +54,7 @@ export class InputStream implements TextStream<Character> {
   public consume(): Nullish<Character> {
     const codePoint = this.#stream.consume();
 
-    return codePoint === null ? null : this.#creator(codePoint);
+    return codePoint === null ? null : getCharacter(codePoint);
   }
 
   /**
@@ -73,7 +64,7 @@ export class InputStream implements TextStream<Character> {
     return this.#stream
       .lookahead(count)
       .map((codePoint) =>
-        codePoint === null ? null : this.#creator(codePoint),
+        codePoint === null ? null : getCharacter(codePoint),
       );
   }
 
@@ -83,7 +74,7 @@ export class InputStream implements TextStream<Character> {
   public peek(nth?: number): Nullable<Character> {
     const codePoint = this.#stream.peek(nth);
 
-    return codePoint == null ? codePoint : this.#creator(codePoint);
+    return codePoint == null ? codePoint : getCharacter(codePoint);
   }
 
   /**
@@ -92,7 +83,7 @@ export class InputStream implements TextStream<Character> {
   public reconsume(): Optional<Character> {
     const codePoint = this.#stream.reconsume();
 
-    return codePoint === undefined ? undefined : this.#creator(codePoint);
+    return codePoint === undefined ? undefined : getCharacter(codePoint);
   }
 
   /**

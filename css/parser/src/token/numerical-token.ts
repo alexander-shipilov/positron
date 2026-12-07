@@ -2,7 +2,6 @@ import type { Nullish } from "@positron/utils";
 
 import type { TokenKindNumerical } from "../token-kind/token-kind-numerical";
 
-import type { Numerical } from "./numerical";
 import type { NumericalSign } from "./numerical-sign";
 import type { ValueToken } from "./value-token";
 
@@ -17,7 +16,7 @@ import type { ValueToken } from "./value-token";
  */
 export interface NumericalToken<
   TType extends TokenKindNumerical = TokenKindNumerical,
-> extends ValueToken<TType, Numerical> {
+> extends ValueToken<TType, number> {
   /**
    * The {@link NumericalToken.sign} read-only property returns the explicit
    * {@link NumericalSign} character, or `null` if omitted.

@@ -7,13 +7,11 @@ import {
 } from "@positron/unicode";
 
 import { UnicodeCodePointStream } from "../@x/unicode";
-
-import { isNullOrSurrogate } from "./is-null-or-surrogate";
+import { toValidCodePoint } from "../shared/to-valid-code-point";
 
 const FF = 0x0c;
 const CR = 0x0d;
 const LF = 0x0a as CodePoint;
-const REPLACEMENT = 0xfffd as CodePoint;
 
 // Synthetic sentinel code point above `CODE_POINT_LIMIT` representing a
 // collapsed `\r\n` pair: `getCodePointLength(CRLF)` evaluates to `2`,
@@ -26,7 +24,7 @@ const CRLF = (CODE_POINT_LIMIT + 1) as CodePoint;
  * {@link @positron/unicode#CodePointStream} to preprocess Unicode code points
  * according to CSS Syntax Module Level 3 input stream rules.
  *
- * @internal
+ * @public
  */
 export class CodePointStream extends UnicodeCodePointStream {
   #readIndex: number = 0;
@@ -85,9 +83,7 @@ export class CodePointStream extends UnicodeCodePointStream {
 
     // Replace any U+0000 NULL or surrogate code points in input with
     // `U+FFFD` REPLACEMENT CHARACTER.
-    if (isNullOrSurrogate(codePoint)) {
-      codePoint = REPLACEMENT;
-    }
+    codePoint = toValidCodePoint(codePoint);
 
     // Replace any U+000D CARRIAGE RETURN (CR) code points, U+000C FORM FEED
     // (FF) code points, or pairs of U+000D CARRIAGE RETURN (CR) followed by

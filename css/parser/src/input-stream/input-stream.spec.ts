@@ -3,8 +3,8 @@ import { describe, expect, it } from "@jest/globals";
 import type { Nullable, Nullish } from "@positron/utils";
 
 import type { Character } from "../character/character";
+import { CodePointStream } from "../code-point/code-point-stream";
 
-import { CodePointStream } from "./code-point-stream";
 import { InputStream } from "./input-stream";
 
 describe(`class ${InputStream.name}`, () => {

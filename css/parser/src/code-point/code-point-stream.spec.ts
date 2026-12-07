@@ -18,30 +18,22 @@ describe(`class ${CodePointStream.name}`, () => {
 
   describe("new(source)", () => {
     it("should replace CRLF, CR, FF, NULL, and isolated surrogates", () => {
-      expect(new CodePointStream("a\r\nb\r\n\r\nc").lookahead(6)).toEqual([
-        0x61, 0x0a, 0x62, 0x0a, 0x0a, 0x63,
-      ]);
-      expect(new CodePointStream("a\rb").lookahead(3)).toEqual([
-        0x61, 0x0a, 0x62,
-      ]);
-      expect(new CodePointStream("a\fb").lookahead(3)).toEqual([
-        0x61, 0x0a, 0x62,
-      ]);
-      expect(new CodePointStream("\u0000a").lookahead(2)).toEqual([
-        0xfffd, 0x61,
-      ]);
-      expect(new CodePointStream("\ud800a").lookahead(2)).toEqual([
-        0xfffd, 0x61,
-      ]);
-      expect(new CodePointStream("a\ud800").lookahead(2)).toEqual([
-        0x61, 0xfffd,
-      ]);
-      expect(new CodePointStream("\udc00a").lookahead(2)).toEqual([
-        0xfffd, 0x61,
-      ]);
-      expect(new CodePointStream("\udc00\ud800").lookahead(2)).toEqual([
-        0xfffd, 0xfffd,
-      ]);
+      expect(new CodePointStream("a\r\nb\r\n\r\nc").lookahead(6)) //
+        .toEqual([0x61, 0x0a, 0x62, 0x0a, 0x0a, 0x63]);
+      expect(new CodePointStream("a\rb").lookahead(3)) //
+        .toEqual([0x61, 0x0a, 0x62]);
+      expect(new CodePointStream("a\fb").lookahead(3)) //
+        .toEqual([0x61, 0x0a, 0x62]);
+      expect(new CodePointStream("\u0000a").lookahead(2)) //
+        .toEqual([0xfffd, 0x61]);
+      expect(new CodePointStream("\ud800a").lookahead(2)) //
+        .toEqual([0xfffd, 0x61]);
+      expect(new CodePointStream("a\ud800").lookahead(2)) //
+        .toEqual([0x61, 0xfffd]);
+      expect(new CodePointStream("\udc00a").lookahead(2)) //
+        .toEqual([0xfffd, 0x61]);
+      expect(new CodePointStream("\udc00\ud800").lookahead(2)) //
+        .toEqual([0xfffd, 0xfffd]);
     });
   });
 
@@ -51,7 +43,8 @@ describe(`class ${CodePointStream.name}`, () => {
       const stream = new CodePointStream("a\r\n😀b");
 
       expect(stream.index).toBe(0);
-      expect(stream.lookahead(4)).toEqual([0x61, 0x0a, 0x1f600, 0x62]);
+      expect(stream.lookahead(4)) //
+        .toEqual([0x61, 0x0a, 0x1f600, 0x62]);
       expect(stream.index).toBe(0);
 
       expect(stream.consume()).toBe(0x61);

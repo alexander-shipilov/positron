@@ -10,7 +10,7 @@ const { MASKS } = Classifier;
  * {@link @positron/unicode#GenericCharacter} with lazily computed CSS Syntax
  * character classification flags.
  *
- * @internal
+ * @public
  */
 export class Character extends GenericCharacter {
   #mask: Optional<number> = undefined;
@@ -88,6 +88,14 @@ export class Character extends GenericCharacter {
   }
 
   /**
+   * The {@link Character.isNumericStart} read-only property returns `true` if
+   * this character is a numeric start code point.
+   */
+  public get isNumericStart(): boolean {
+    return (this.mask & MASKS.NumericStart) !== 0;
+  }
+
+  /**
    * The {@link Character.isUppercaseLetter} read-only property returns `true`
    * if this character is an ASCII uppercase Latin letter (`A`–`Z`).
    */
@@ -105,10 +113,21 @@ export class Character extends GenericCharacter {
   }
 
   /**
-   * The {@link Character.mask} read-only property returns the cached bitmask
-   * for {@link Character.value}.
+   * The {@link Character.mask} read-only property returns the cached bitmask.
    */
   public get mask(): number {
     return (this.#mask ??= Classifier.getMask(this.value));
+  }
+
+  /**
+   * The {@link Character.isEqual} method checks whether this character has
+   * the same Unicode code point as `char`.
+   *
+   * @param char - The character to compare against.
+   *
+   * @returns `true` if both characters represent the same code point.
+   */
+  public isEqual(char: Character): boolean {
+    return this === char || this.value === char.value;
   }
 }
