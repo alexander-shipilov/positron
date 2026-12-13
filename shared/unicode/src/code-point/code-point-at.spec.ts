@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 import { expectTypeOf } from "expect-type";
 
-import type { Nullish } from "@positron/utils";
+import type { Optional } from "@positron/utils";
 
 import type { CodePoint } from "./code-point";
 import { codePointAt } from "./code-point-at";
@@ -11,7 +11,7 @@ describe(`function ${codePointAt.name}(str, pos)`, () => {
     const point = codePointAt("abc", 1);
 
     expect(point).toBe(0x62);
-    expectTypeOf(point).toEqualTypeOf<Nullish<CodePoint>>();
+    expectTypeOf(point).toEqualTypeOf<Optional<CodePoint>>();
   });
 
   it("should return the full scalar `CodePoint` at the start of a \
@@ -22,9 +22,9 @@ describe(`function ${codePointAt.name}(str, pos)`, () => {
     expect(codePointAt(text, 2)).toBe(0xde00);
   });
 
-  it("should return `null` if `pos` is out of bounds", () => {
-    expect(codePointAt("abc", -1)).toBeNull();
-    expect(codePointAt("abc", 3)).toBeNull();
-    expect(codePointAt("", 0)).toBeNull();
+  it("should return `undefined` if `pos` is out of bounds", () => {
+    expect(codePointAt("abc", -1)).toBeUndefined();
+    expect(codePointAt("abc", 3)).toBeUndefined();
+    expect(codePointAt("", 0)).toBeUndefined();
   });
 });

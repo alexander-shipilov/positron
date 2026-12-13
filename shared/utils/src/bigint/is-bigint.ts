@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isBigint} type-guard function determines whether the type of the
@@ -31,5 +31,5 @@ import { Types } from "../type/types";
  * @public
  */
 export function isBigint(maybeBigint: unknown): maybeBigint is bigint {
-  return typeOf(maybeBigint) === Types.Bigint;
+  return typeOf(maybeBigint) === TYPE.Bigint;
 }

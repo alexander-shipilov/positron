@@ -1,6 +1,6 @@
 /**
  * The {@link QuantifyZeroOne} type represents the `"0..1"` quantifier
- * indicating an optional or mutable/deletable entity.
+ * indicating an optional entity.
  *
  * @public
  */

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "api/index",
+    "label": "Overview",
+    "type": "doc"
+  },
+  {
+    "items": [
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "id": "api/spec-formatter.baseformatter.applyquantifier",
+                "label": "applyQuantifier()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.baseformatter.formatkey",
+                "label": "formatKey()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.baseformatter.formatpropertykey",
+                "label": "formatPropertyKey()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.baseformatter.formatquantifiedkey",
+                "label": "formatQuantifiedKey()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.baseformatter.formatsymbol",
+                "label": "formatSymbol()",
+                "type": "doc"
+              }
+            ],
+            "label": "BaseFormatter",
+            "link": {
+              "id": "api/spec-formatter.baseformatter",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/spec-formatter.formatter.format",
+                "label": "format()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.formatter.formatcallable",
+                "label": "formatCallable()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.formatter.formatentitybody",
+                "label": "formatEntityBody()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.formatter.formatkindprefix",
+                "label": "formatKindPrefix()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.formatter.formatparams",
+                "label": "formatParams()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.formatter.formattyped",
+                "label": "formatTyped()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.formatter.formattypeparams",
+                "label": "formatTypeParams()",
+                "type": "doc"
+              }
+            ],
+            "label": "Formatter",
+            "link": {
+              "id": "api/spec-formatter.formatter",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/spec-formatter.qualifiedrefformatter.appendsegment",
+                "label": "appendSegment()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.qualifiedrefformatter.collectchain",
+                "label": "collectChain()",
+                "type": "doc"
+              },
+              {
+                "id": "api/spec-formatter.qualifiedrefformatter.format",
+                "label": "format()",
+                "type": "doc"
+              }
+            ],
+            "label": "QualifiedRefFormatter",
+            "link": {
+              "id": "api/spec-formatter.qualifiedrefformatter",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/spec-formatter.refformatter.format",
+                "label": "format()",
+                "type": "doc"
+              }
+            ],
+            "label": "RefFormatter",
+            "link": {
+              "id": "api/spec-formatter.refformatter",
+              "type": "doc"
+            },
+            "type": "category"
+          }
+        ],
+        "label": "Classes",
+        "type": "category"
+      }
+    ],
+    "label": "@positron/spec-formatter",
+    "link": {
+      "id": "api/spec-formatter",
+      "type": "doc"
+    },
+    "type": "category"
+  }
+]

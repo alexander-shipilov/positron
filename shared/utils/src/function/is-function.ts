@@ -1,6 +1,6 @@
 import type { Callable } from "../utility/callable";
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isFunction} type-guard function determines whether the type of
@@ -31,5 +31,5 @@ import { Types } from "../type/types";
  * @public
  */
 export function isFunction(maybeFunction: unknown): maybeFunction is Callable {
-  return typeOf(maybeFunction) === Types.Function;
+  return typeOf(maybeFunction) === TYPE.Function;
 }

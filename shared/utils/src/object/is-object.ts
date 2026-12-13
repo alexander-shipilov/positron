@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isObject} type-guard function determines whether the passed
@@ -13,5 +13,5 @@ import { Types } from "../type/types";
  * @public
  */
 export function isObject(maybeObject: unknown): maybeObject is object {
-  return typeOf(maybeObject) === Types.Object;
+  return typeOf(maybeObject) === TYPE.Object;
 }

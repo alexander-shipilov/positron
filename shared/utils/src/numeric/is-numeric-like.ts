@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 import type { NumericLike } from "./numeric-like";
 
@@ -21,9 +21,9 @@ export function isNumericLike(
   const maybeNumericLikeType = typeOf(maybeNumericLike);
 
   return (
-    maybeNumericLikeType === Types.Boolean ||
-    maybeNumericLikeType === Types.Bigint ||
-    maybeNumericLikeType === Types.Number ||
-    maybeNumericLikeType === Types.String
+    maybeNumericLikeType === TYPE.Boolean ||
+    maybeNumericLikeType === TYPE.Bigint ||
+    maybeNumericLikeType === TYPE.Number ||
+    maybeNumericLikeType === TYPE.String
   );
 }

@@ -1,12 +1,12 @@
 import type { CodePoint } from "@positron/unicode";
-import type { Nullable, Nullish, Optional } from "@positron/utils";
+import type { Nullable, Nullish } from "@positron/utils";
+import { AbstractStream } from "@positron/data-structures";
 import {
   CODE_POINT_LIMIT,
   codePointAt,
   getCodePointLength,
 } from "@positron/unicode";
 
-import { UnicodeCodePointStream } from "../@x/unicode";
 import { toValidCodePoint } from "../shared/to-valid-code-point";
 
 const FF = 0x0c;
@@ -26,58 +26,54 @@ const CRLF = (CODE_POINT_LIMIT + 1) as CodePoint;
  *
  * @public
  */
-export class CodePointStream extends UnicodeCodePointStream {
+export class CodePointStream extends AbstractStream<CodePoint> {
+  /**
+   * The {@link CodePointStream.source} property contains the source string.
+   */
+  public readonly source: string;
+
+  #index: number = 0;
+
   #readIndex: number = 0;
 
+  public get index(): number {
+    return this.#index;
+  }
+
+  public constructor(source: string) {
+    super();
+    this.source = source;
+  }
+
   /**
-   * {@inheritDoc @positron/stream#Stream.consume}
+   * {@inheritDoc @positron/data-structures#StreamLike.consume}
    */
   public override consume(): Nullish<CodePoint> {
     const codePoint = super.consume();
 
-    return codePoint === CRLF ? LF : codePoint;
-  }
-
-  /**
-   * {@inheritDoc @positron/stream#Stream.lookahead}
-   */
-  public override lookahead(count: number = 1): Nullish<CodePoint>[] {
-    const codePoints = super.lookahead(count);
-
-    for (let i = 0; i < codePoints.length; i++) {
-      if (codePoints[i] === CRLF) {
-        codePoints[i] = LF;
-      }
+    if (codePoint !== null) {
+      this.#index += getCodePointLength(codePoint);
     }
 
-    return codePoints;
+    return codePoint === CRLF ? LF : codePoint;
   }
 
   /**
-   * {@inheritDoc @positron/stream#Stream.peek}
+   * {@inheritDoc @positron/data-structures#Stream.lookahead}
    */
-  public override peek(nth: number = 0): Nullable<CodePoint> {
-    const codePoint = super.peek(nth);
+  public override lookahead(nth: number = 0): Nullable<CodePoint> {
+    const codePoint = super.lookahead(nth);
 
     return codePoint === CRLF ? LF : codePoint;
   }
 
   /**
-   * {@inheritDoc @positron/stream#Stream.reconsume}
-   */
-  public override reconsume(): Optional<CodePoint> {
-    const codePoint = super.reconsume();
-
-    return codePoint === CRLF ? LF : codePoint;
-  }
-
-  /**
-   * {@inheritDoc @positron/stream#AbstractStream.next}
+   * {@inheritDoc @positron/data-structures#AbstractStream.next}
    */
   protected override next(): Nullish<CodePoint> {
     let codePoint = codePointAt(this.source, this.#readIndex);
 
-    if (codePoint === null) {
+    if (codePoint === undefined) {
       return null;
     }
 

@@ -391,6 +391,11 @@
       "shouldPublish": false
     },
     {
+      "packageName": "@positron/heft-rig",
+      "projectFolder": "dev/heft-rig",
+      "shouldPublish": false
+    },
+    {
       "packageName": "@positron/heft-app-rig",
       "projectFolder": "dev/heft-app-rig",
       "shouldPublish": false
@@ -410,15 +415,26 @@
       "projectFolder": "dev/heft-lib-react-rig",
       "shouldPublish": false
     },
-    /** shared */
+    /** infra */
     {
-      "packageName": "@positron/api-documenter",
-      "projectFolder": "shared/api-documenter",
+      "packageName": "@positron/api-documenter-config-plugin",
+      "projectFolder": "infra/api-documenter-config-plugin",
       "shouldPublish": false
     },
     {
-      "packageName": "@positron/identifier",
-      "projectFolder": "shared/identifier",
+      "packageName": "@positron/api-documenter-docusaurus-plugin",
+      "projectFolder": "infra/api-documenter-docusaurus-plugin",
+      "shouldPublish": false
+    },
+    {
+      "packageName": "@positron/heft-api-documenter-plugin",
+      "projectFolder": "infra/heft-api-documenter-plugin",
+      "shouldPublish": false
+    },
+    /** shared */
+    {
+      "packageName": "@positron/data-structures",
+      "projectFolder": "shared/data-structures",
     },
     {
       "packageName": "@positron/intrinsic",
@@ -427,10 +443,6 @@
     {
       "packageName": "@positron/prefixed",
       "projectFolder": "shared/prefixed",
-    },
-    {
-      "packageName": "@positron/stream",
-      "projectFolder": "shared/stream",
     },
     {
       "packageName": "@positron/term-set",
@@ -443,10 +455,6 @@
     {
       "packageName": "@positron/unicode",
       "projectFolder": "shared/unicode"
-    },
-    {
-      "packageName": "@positron/unicode-classifier",
-      "projectFolder": "shared/unicode-classifier"
     },
     /** spec */
     {
@@ -500,12 +508,20 @@
       "projectFolder": "css/numeric-impl-types",
     },
     {
-      "packageName": "@positron/css-unit",
-      "projectFolder": "css/unit",
-    },
-    {
       "packageName": "@positron/css-parser",
       "projectFolder": "css/parser",
+    },
+    {
+      "packageName": "@positron/css-syntax",
+      "projectFolder": "css/syntax",
+    },
+    {
+      "packageName": "@positron/css-syntax-spec",
+      "projectFolder": "css/syntax-spec",
+    },
+    {
+      "packageName": "@positron/css-unit",
+      "projectFolder": "css/unit",
     },
     /** misc */
 	/*
@@ -552,15 +568,12 @@
     }
     */
     /** web */
+    /*
     {
-      "packageName": "@positron/docs-website",
-      "projectFolder": "web/docs",
-      "shouldPublish": false
-    },
-    {
-      "packageName": "@positron/api-documenter-docusaurus-plugin",
-      "projectFolder": "web/api-documenter-docusaurus-plugin",
+      "packageName": "@positron/documentation-website",
+      "projectFolder": "websites/documentation",
       "shouldPublish": false
     }
+    */
   ],
 }

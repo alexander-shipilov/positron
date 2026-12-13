@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isString} type-guard function determines whether the type of the
@@ -31,5 +31,5 @@ import { Types } from "../type/types";
  * @public
  */
 export function isString(maybeString: unknown): maybeString is string {
-  return typeOf(maybeString) === Types.String;
+  return typeOf(maybeString) === TYPE.String;
 }

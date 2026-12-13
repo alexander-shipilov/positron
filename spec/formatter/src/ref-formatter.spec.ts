@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from "@jest/globals";
 
-import type { Identifier } from "@positron/identifier";
 import type {
   Call,
   Constant,
@@ -12,6 +11,7 @@ import type {
   Type,
   Variable,
 } from "@positron/spec-model";
+import type { Identifier } from "@positron/utils";
 import { ENTITY_KIND, QUANTIFY } from "@positron/spec-model";
 
 import {

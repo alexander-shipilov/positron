@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
 import type { CodePoint } from "@positron/unicode";
-import { testStream } from "@positron/stream";
+import { testStream } from "@positron/data-structures";
 import { toCodePoint } from "@positron/unicode";
 
 import { CodePointStream } from "./code-point-stream";
@@ -18,22 +18,44 @@ describe(`class ${CodePointStream.name}`, () => {
 
   describe("new(source)", () => {
     it("should replace CRLF, CR, FF, NULL, and isolated surrogates", () => {
-      expect(new CodePointStream("a\r\nb\r\n\r\nc").lookahead(6)) //
-        .toEqual([0x61, 0x0a, 0x62, 0x0a, 0x0a, 0x63]);
-      expect(new CodePointStream("a\rb").lookahead(3)) //
-        .toEqual([0x61, 0x0a, 0x62]);
-      expect(new CodePointStream("a\fb").lookahead(3)) //
-        .toEqual([0x61, 0x0a, 0x62]);
-      expect(new CodePointStream("\u0000a").lookahead(2)) //
-        .toEqual([0xfffd, 0x61]);
-      expect(new CodePointStream("\ud800a").lookahead(2)) //
-        .toEqual([0xfffd, 0x61]);
-      expect(new CodePointStream("a\ud800").lookahead(2)) //
-        .toEqual([0x61, 0xfffd]);
-      expect(new CodePointStream("\udc00a").lookahead(2)) //
-        .toEqual([0xfffd, 0x61]);
-      expect(new CodePointStream("\udc00\ud800").lookahead(2)) //
-        .toEqual([0xfffd, 0xfffd]);
+      expect([...new CodePointStream("a\r\nb\r\n\r\nc")]).toEqual([
+        [0x61, 0],
+        [0x0a, 1],
+        [0x62, 2],
+        [0x0a, 3],
+        [0x0a, 4],
+        [0x63, 5],
+      ]);
+      expect([...new CodePointStream("a\rb")]).toEqual([
+        [0x61, 0],
+        [0x0a, 1],
+        [0x62, 2],
+      ]);
+      expect([...new CodePointStream("a\fb")]).toEqual([
+        [0x61, 0],
+        [0x0a, 1],
+        [0x62, 2],
+      ]);
+      expect([...new CodePointStream("\u0000a")]).toEqual([
+        [0xfffd, 0],
+        [0x61, 1],
+      ]);
+      expect([...new CodePointStream("\ud800a")]).toEqual([
+        [0xfffd, 0],
+        [0x61, 1],
+      ]);
+      expect([...new CodePointStream("a\ud800")]).toEqual([
+        [0x61, 0],
+        [0xfffd, 1],
+      ]);
+      expect([...new CodePointStream("\udc00a")]).toEqual([
+        [0xfffd, 0],
+        [0x61, 1],
+      ]);
+      expect([...new CodePointStream("\udc00\ud800")]).toEqual([
+        [0xfffd, 0],
+        [0xfffd, 1],
+      ]);
     });
   });
 
@@ -43,8 +65,7 @@ describe(`class ${CodePointStream.name}`, () => {
       const stream = new CodePointStream("a\r\n😀b");
 
       expect(stream.index).toBe(0);
-      expect(stream.lookahead(4)) //
-        .toEqual([0x61, 0x0a, 0x1f600, 0x62]);
+      expect(stream.lookahead(4)).toBeNull();
       expect(stream.index).toBe(0);
 
       expect(stream.consume()).toBe(0x61);
@@ -53,10 +74,6 @@ describe(`class ${CodePointStream.name}`, () => {
       expect(stream.consume()).toBe(0x0a);
       expect(stream.index).toBe(3);
 
-      expect(stream.reconsume()).toBe(0x0a);
-      expect(stream.index).toBe(1);
-
-      expect(stream.consume()).toBe(0x0a);
       expect(stream.consume()).toBe(0x1f600);
       expect(stream.index).toBe(5);
 

@@ -1,6 +1,7 @@
+import { isFunction } from "../function/is-function";
+
 import type { ErrorClass } from "./error-class";
 import type { ErrorMessage } from "./error-message";
-import { toErrorLike } from "./to-error-like";
 
 /**
  * The {@link error} function creates an `Error` instance from the passed
@@ -28,7 +29,7 @@ import { toErrorLike } from "./to-error-like";
  * @public
  */
 export function error(message?: ErrorMessage, ErrorClass?: ErrorClass): Error {
-  const errorLike = toErrorLike(message);
+  const errorLike = isFunction(message) ? message() : message;
 
   return errorLike instanceof Error
     ? errorLike

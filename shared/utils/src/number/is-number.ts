@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isNumber} type-guard function determines whether the type of the
@@ -31,5 +31,5 @@ import { Types } from "../type/types";
  * @public
  */
 export function isNumber(maybeNumber: unknown): maybeNumber is number {
-  return typeOf(maybeNumber) === Types.Number;
+  return typeOf(maybeNumber) === TYPE.Number;
 }

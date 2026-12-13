@@ -9,31 +9,25 @@
   "sideEffects": false,
   "type": "module",
   "main": "./index.mjs",
-  "types": "./index.d.ts",
   "exports": {
-    ".": {
-      "default": "./index.mjs",
-      "types": "./index.d.ts"
-    }
+    ".": "./index.mjs"
   },
   "scripts": {
     "_phase:build": "",
     "build": ""
   },
   "dependencies": {
-    "@positron/eslint-config": "workspace:*",
+    "@eslint/compat": "~2.1.1",
+    "globals": "~17.13.0",
+    "eslint": "^10.13.0",
     "eslint-plugin-perfectionist": "~5.12.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "typescript-eslint": "~8.72.0"
   },
-  "peerDependencies": {
-    "eslint": "^10.13.0",
-    "typescript": "^6.0.3"
-  },
   "devDependencies": {
-    "eslint": "^10.13.0",
-    "typescript": "^6.0.3"
+    "@positron/eslint-config": "workspace:*",
+    "eslint": "^10.13.0"
   },
   "keywords": [
     "config",

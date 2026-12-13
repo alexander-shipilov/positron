@@ -8,19 +8,13 @@
   "repository": "git@github.com:alexander-shipilov/positron.git",
   "sideEffects": false,
   "type": "module",
-  "main": "./index.mjs",
-  "types": "./index.d.ts",
   "exports": {
-    ".": {
-      "default": "./index.mjs",
-      "types": "./index.d.ts"
-    },
+    ".": "./eslint.config.mjs",
     "./core": "./eslint.config.core.mjs",
     "./docs": "./eslint.config.docs.mjs",
     "./jest": "./eslint.config.jest.mjs",
     "./perfectionist": "./eslint.config.perfectionist.mjs",
-    "./prettier": "./eslint.config.prettier.mjs",
-    "./stylistic": "./eslint.config.stylistic.mjs"
+    "./prettier": "./eslint.config.prettier.mjs"
   },
   "scripts": {
     "_phase:build": "",
@@ -28,7 +22,6 @@
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "~5.10.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-import-resolver-typescript": "~4.4.5",
     "eslint-plugin-import": "~2.32.0",
@@ -42,17 +35,9 @@
     "prettier": "^3.9.10",
     "typescript-eslint": "~8.72.0"
   },
-  "peerDependencies": {
-    "eslint": "^10.13.0",
-    "typescript": "^6.0.3"
-  },
   "devDependencies": {
     "@types/node": "~26.6.5",
-    "eslint": "^10.13.0",
-    "expect-type": "^1.4.0",
-    "jest": "~30.5.2",
-    "ts-jest": "~29.4.15",
-    "typescript": "^6.0.3"
+    "eslint": "^10.13.0"
   },
   "keywords": [
     "config",

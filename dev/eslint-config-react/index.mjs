@@ -1,11 +1,9 @@
+import { fixupConfigRules } from "@eslint/compat";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig } from "eslint/config";
-import ts from "typescript-eslint";
 
-import base from "@positron/eslint-config";
-
-const reactConfig = defineConfig(
+export default defineConfig(
   {
     files: ["**/*.{jsx,tsx}"],
     languageOptions: {
@@ -13,19 +11,16 @@ const reactConfig = defineConfig(
         ecmaFeatures: {
           jsx: true,
         },
-        ecmaVersion: "latest",
-        projectService: true,
-        sourceType: "module",
       },
     },
   },
-  {
-    files: ["**/*.jsx"],
-    ...ts.configs.disableTypeChecked,
-  },
-  react.configs.flat.recommended,
-  react.configs.flat["jsx-runtime"],
-  reactHooks.configs.flat["recommended-latest"],
+
+  ...fixupConfigRules([
+    react.configs.flat.recommended,
+    react.configs.flat["jsx-runtime"],
+    reactHooks.configs.flat["recommended-latest"],
+  ]),
+
   {
     rules: {
       "perfectionist/sort-jsx-props": [
@@ -50,8 +45,3 @@ const reactConfig = defineConfig(
     },
   },
 );
-
-export default {
-  ...base,
-  react: reactConfig,
-};

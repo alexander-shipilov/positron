@@ -1,12 +1,3 @@
-import config from "./profiles/default/eslint.config.base.mjs";
+import config from "@positron/eslint-config/eslint.config.mjs";
 
-export default [
-  {
-    languageOptions: {
-      globals: {
-        process: "readonly",
-      },
-    },
-  },
-  ...config,
-];
+export default config;

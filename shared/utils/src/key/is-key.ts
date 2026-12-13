@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isKey} type-guard function determines whether the passed
@@ -16,8 +16,8 @@ export function isKey(maybeKey: unknown): maybeKey is PropertyKey {
   const maybeKeyType = typeOf(maybeKey);
 
   return (
-    maybeKeyType === Types.Number ||
-    maybeKeyType === Types.String ||
-    maybeKeyType === Types.Symbol
+    maybeKeyType === TYPE.Number ||
+    maybeKeyType === TYPE.String ||
+    maybeKeyType === TYPE.Symbol
   );
 }

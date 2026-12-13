@@ -1,5 +1,7 @@
 /**
- * The {@link Indexed} interface represents an indexed collection.
+ * The {@link Indexed} interface represents an indexed collection. Such
+ * collections allow access to an element via its index. Indices start at `0`
+ * and must fall within the range of safe integers.
  *
  * @typeParam TElement - The type of elements in the indexed collection.
  *
@@ -7,10 +9,10 @@
  */
 export interface Indexed<TElement = unknown> {
   /**
-   * The `Indexed[index]` read-only property allows accessing elements of
-   * an {@link Indexed} object by their indices.
+   * The `Indexed[index]` allows reading or writing elements this collection by
+   * their indices.
    */
-  readonly [index: number]: TElement;
+  [index: number]: TElement;
 
   /**
    * The {@link Indexed.length} read-only property represents the number of

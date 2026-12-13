@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 import type { Numeric } from "./numeric";
 
@@ -19,7 +19,7 @@ export function isNumeric(maybeNumeric: unknown): maybeNumeric is Numeric {
   const maybeNumericType = typeOf(maybeNumeric);
 
   return (
-    maybeNumericType === Types.Bigint || //
-    maybeNumericType === Types.Number
+    maybeNumericType === TYPE.Bigint || //
+    maybeNumericType === TYPE.Number
   );
 }

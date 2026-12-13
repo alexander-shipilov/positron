@@ -18,7 +18,7 @@ signatures, local reference names, and qualified paths.
 ## Usage
 
 ```ts
-import type { Identifier } from "@positron/identifier";
+import type { Identifier } from "@positron/utils";
 import type {
   Interface,
   Method,
@@ -41,7 +41,7 @@ const pkg: Package = {
   key: "@positron/spec" as PackageKey,
   kind: ENTITY_KIND.Package,
   parent: null,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const ns: Namespace = {
@@ -49,7 +49,7 @@ const ns: Namespace = {
   key: "Core" as Identifier,
   kind: ENTITY_KIND.Namespace,
   parent: pkg,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const typeParamT: TypeParam = {
@@ -57,7 +57,7 @@ const typeParamT: TypeParam = {
   key: "T" as Identifier,
   kind: ENTITY_KIND.TypeParam,
   parent: null,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const iface: Interface = {
@@ -65,7 +65,7 @@ const iface: Interface = {
   key: "Store" as Identifier,
   kind: ENTITY_KIND.Interface,
   parent: ns,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const ctor: New = {
@@ -73,7 +73,7 @@ const ctor: New = {
   key: null,
   kind: ENTITY_KIND.New,
   parent: iface,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const keyParam: Param = {
@@ -81,7 +81,7 @@ const keyParam: Param = {
   key: "key" as Identifier,
   kind: ENTITY_KIND.Param,
   parent: null,
-  quantify: QUANTIFY.ZeroOne,
+  quantify: QUANTIFY.QuantifyZeroOne,
 };
 
 const getMethod: Method = {
@@ -93,7 +93,7 @@ const getMethod: Method = {
   key: "get" as Identifier,
   kind: ENTITY_KIND.Method,
   parent: iface,
-  quantify: QUANTIFY.ZeroOne,
+  quantify: QUANTIFY.QuantifyZeroOne,
 };
 
 const declaration = new Formatter();

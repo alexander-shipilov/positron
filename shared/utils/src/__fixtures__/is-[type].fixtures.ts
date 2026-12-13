@@ -15,7 +15,7 @@ import { isReference } from "../reference/is-reference";
 import { isString } from "../string/is-string";
 import { isStringLike } from "../string/is-string-like";
 import { isSymbol } from "../symbol/is-symbol";
-import { Types } from "../type/types";
+import { TYPE } from "../type/type";
 import { isUndefined } from "../undefined/is-undefined";
 
 export const isTypeFixtures = new Map<
@@ -25,123 +25,123 @@ export const isTypeFixtures = new Map<
   [
     isBigint,
     new Set([
-      Types.Bigint, //
+      TYPE.Bigint, //
     ]),
   ],
   [
     isBoolean,
     new Set([
-      Types.Boolean, //
+      TYPE.Boolean, //
     ]),
   ],
   [
     isFunction,
     new Set([
-      Types.Function, //
+      TYPE.Function, //
     ]),
   ],
   [
     isIndexKeyLike,
     new Set([
-      Types.Number, //
-      Types.String,
+      TYPE.Number, //
+      TYPE.String,
     ]),
   ],
   [
     isKey,
     new Set([
-      Types.Number, //
-      Types.String,
-      Types.Symbol,
+      TYPE.Number, //
+      TYPE.String,
+      TYPE.Symbol,
     ]),
   ],
   [
     isNull,
     new Set([
-      Types.Null, //
+      TYPE.Null, //
     ]),
   ],
   [
     isNullLike,
     new Set([
-      Types.Null, //
-      Types.Undefined,
+      TYPE.Null, //
+      TYPE.Undefined,
     ]),
   ],
   [
     isNumber,
     new Set([
-      Types.Number, //
+      TYPE.Number, //
     ]),
   ],
   [
     isNumeric,
     new Set([
-      Types.Bigint, //
-      Types.Number,
+      TYPE.Bigint, //
+      TYPE.Number,
     ]),
   ],
   [
     isNumericLike,
     new Set([
-      Types.Bigint, //
-      Types.Boolean,
-      Types.Number,
-      Types.String,
+      TYPE.Bigint, //
+      TYPE.Boolean,
+      TYPE.Number,
+      TYPE.String,
     ]),
   ],
   [
     isObject,
     new Set([
-      Types.Object, //
+      TYPE.Object, //
     ]),
   ],
   [
     isPrimitive,
     new Set([
-      Types.Bigint, //
-      Types.Boolean,
-      Types.Null,
-      Types.Number,
-      Types.String,
-      Types.Symbol,
-      Types.Undefined,
+      TYPE.Bigint, //
+      TYPE.Boolean,
+      TYPE.Null,
+      TYPE.Number,
+      TYPE.String,
+      TYPE.Symbol,
+      TYPE.Undefined,
     ]),
   ],
   [
     isReference,
     new Set([
-      Types.Function, //
-      Types.Object,
+      TYPE.Function, //
+      TYPE.Object,
     ]),
   ],
   [
     isString,
     new Set([
-      Types.String, //
+      TYPE.String, //
     ]),
   ],
   [
     isStringLike,
     new Set([
-      Types.Bigint, //
-      Types.Boolean,
-      Types.Null,
-      Types.Number,
-      Types.String,
-      Types.Undefined,
+      TYPE.Bigint, //
+      TYPE.Boolean,
+      TYPE.Null,
+      TYPE.Number,
+      TYPE.String,
+      TYPE.Undefined,
     ]),
   ],
   [
     isSymbol,
     new Set([
-      Types.Symbol, //
+      TYPE.Symbol, //
     ]),
   ],
   [
     isUndefined,
     new Set([
-      Types.Undefined, //
+      TYPE.Undefined, //
     ]),
   ],
 ]);

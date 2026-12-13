@@ -1,4 +1,4 @@
-import { debug, error, never, template } from "@positron/utils";
+import { debug, never, template } from "@positron/utils";
 
 import type { CanonicalUnit } from "../canonical/canonical-unit";
 import type { Dimension } from "../dimension";
@@ -26,9 +26,7 @@ export function toCanonical(
 ): Dimension<CanonicalUnit> {
   const unit =
     CompatibleUnits.toUnit(unitLike) ??
-    never(
-      error(template`Unit ${0} is not compatible`(debug(unitLike)), TypeError),
-    );
+    never(template`Unit ${0} is not compatible`(debug(unitLike)), TypeError);
 
   const dimension = CompatibleUnitsMap.get(unit) ?? never();
 

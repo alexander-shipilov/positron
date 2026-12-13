@@ -18,22 +18,39 @@ export default defineConfig(
         ...globals.es2026,
         ...globals.node,
       },
-    },
-  },
-  {
-    files: ["**/*.{cjs,js,mjs,cts,mts,ts}"],
-    languageOptions: {
       parserOptions: {
         ecmaVersion: "latest",
-        projectService: true,
         sourceType: "module",
-        tsconfigRootDir: import.meta.dirname,
       },
     },
   },
-  js.configs.recommended,
-  ts.configs.strictTypeChecked,
   {
+    files: ["**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+    },
+  },
+  js.configs.recommended,
+  {
+    rules: {
+      complexity: [
+        "error",
+        {
+          max: 7,
+          variant: "modified",
+        },
+      ],
+      "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+    },
+  },
+  {
+    extends: [ts.configs.strictTypeChecked],
+    files: ["**/*.{cts,mts,ts,tsx}"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+      },
+    },
     rules: {
       "@typescript-eslint/array-type": "error",
       "@typescript-eslint/consistent-type-exports": "error",
@@ -63,14 +80,6 @@ export default defineConfig(
           allowDeclarations: true,
         },
       ],
-      complexity: [
-        "error",
-        {
-          max: 7,
-          variant: "modified",
-        },
-      ],
-      "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
       "no-restricted-syntax": [
         "error",
         {
@@ -82,10 +91,6 @@ export default defineConfig(
         },
       ],
     },
-  },
-  {
-    files: ["**/*.{cjs,js,mjs}"],
-    ...ts.configs.disableTypeChecked,
   },
   {
     ...importPlugin.flatConfigs.recommended,

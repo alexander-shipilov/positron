@@ -1,10 +1,17 @@
-import { describe } from "@jest/globals";
+import { describe, expect } from "@jest/globals";
 
-import { testNeverLike } from "../__tests__/test-never-like";
+import { testErrorLike } from "../__tests__/test-error-like";
 
 import { never, NEVER_MESSAGE } from "./never";
 import { NeverException } from "./never-exception";
 
-describe(`function ${never.name}(message?)`, () => {
-  testNeverLike(never, NeverException, NEVER_MESSAGE);
+describe(`function ${never.name}(message?, ErrorClass?)`, () => {
+  testErrorLike(never, {
+    ErrorClass: NeverException,
+    message: NEVER_MESSAGE,
+    should: "throw",
+    expect: (fn, expected) => {
+      expect(() => fn()).toThrow(expected);
+    },
+  });
 });

@@ -1,3 +1,3 @@
 {
-  "extends": "@positron/heft-lib-rig/profiles/default/config/jest.config.json"
+  "extends": "@positron/heft-rig/profiles/default/config/jest.config.json"
 }

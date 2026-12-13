@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/heft-plugin.schema.json",
+  "taskPlugins": [
+    {
+      "pluginName": "api-documenter-plugin",
+      "entryPoint": "./dist/cjs/index.js",
+      "optionsSchema": "./dist/cjs/schemas/api-documenter-plugin.schema.json"
+    }
+  ]
+}

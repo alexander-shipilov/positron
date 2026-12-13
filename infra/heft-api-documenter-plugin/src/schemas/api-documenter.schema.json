@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "API Documenter Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "extends": {
+      "type": "string"
+    },
+    "outputTarget": {
+      "type": "string",
+      "enum": ["markdown"]
+    },
+    "outputFolder": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["shouldPublish", "dependencies", "targetWithDependencies"]
+    },
+    "packageScopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cleanByPackagePrefix": {
+      "type": "boolean"
+    },
+    "writeRootIndex": {
+      "type": "boolean"
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["packageName", "pluginName"],
+        "properties": {
+          "packageName": {
+            "type": "string"
+          },
+          "pluginName": {
+            "type": "string"
+          },
+          "options": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

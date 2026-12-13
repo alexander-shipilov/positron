@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
 import type { CodePoint } from "@positron/unicode";
-import { testStream } from "@positron/stream";
+import { testStream } from "@positron/data-structures";
 import { toCodePoint } from "@positron/unicode";
 
 import type { Token } from "../token/token";

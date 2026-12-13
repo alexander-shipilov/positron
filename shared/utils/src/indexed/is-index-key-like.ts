@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 import type { IndexKeyLike } from "./index-key-like";
 
@@ -20,7 +20,7 @@ export function isIndexKeyLike(
   const maybeIndexLikeType = typeOf(maybeIndexKeyLike);
 
   return (
-    maybeIndexLikeType === Types.Number || //
-    maybeIndexLikeType === Types.String
+    maybeIndexLikeType === TYPE.Number || //
+    maybeIndexLikeType === TYPE.String
   );
 }

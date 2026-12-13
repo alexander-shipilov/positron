@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 import type { Reference } from "./reference";
 
@@ -21,7 +21,7 @@ export function isReference(
   const maybeReferenceType = typeOf(maybeReference);
 
   return (
-    maybeReferenceType === Types.Function || //
-    maybeReferenceType === Types.Object
+    maybeReferenceType === TYPE.Function || //
+    maybeReferenceType === TYPE.Object
   );
 }

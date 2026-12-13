@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 /**
  * The {@link isSymbol} type-guard function determines whether the type of the
@@ -36,5 +36,5 @@ import { Types } from "../type/types";
  * @public
  */
 export function isSymbol(maybeSymbol: unknown): maybeSymbol is symbol {
-  return typeOf(maybeSymbol) === Types.Symbol;
+  return typeOf(maybeSymbol) === TYPE.Symbol;
 }

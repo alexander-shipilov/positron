@@ -4,44 +4,20 @@ import { defineConfig } from "eslint/config";
 import ts, { parser as tsParser } from "typescript-eslint";
 
 export default defineConfig(
+  jsdoc.configs["flat/recommended-tsdoc"],
   {
     files: ["**/*.{cts,mts,ts,tsx}"],
-    plugins: { tsdoc },
-    rules: {
-      "tsdoc/syntax": "error",
-    },
-  },
-  {
-    files: ["**/*.{cts,mts,ts}"],
     name: "tsdoc/examples/processor",
     plugins: {
       examples: getJsdocProcessorPlugin({
-        exampleCodeRegex: /```tsx?\s*\n([\s(\S)]*?)```/,
+        exampleCodeRegex: /```tsx?\s*\n([\s\S]*?)```/,
         matchingFileName: "example.tsdoc",
         paddedIndent: 2,
         parser: tsParser,
         sourceType: "module",
       }),
+      tsdoc,
     },
-    processor: "examples/examples",
-  },
-  {
-    files: ["**/*.{cts,mts,ts}/*.tsdoc"],
-    languageOptions: {
-      parser: tsParser,
-    },
-    name: "tsdoc/examples/rules",
-    rules: {
-      ...ts.configs.disableTypeChecked.rules,
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-unused-vars": "off",
-      "jsdoc/require-jsdoc": "off",
-      "no-unused-vars": "off",
-      "perfectionist/sort-modules": "off",
-    },
-  },
-  jsdoc.configs["flat/recommended-tsdoc"],
-  {
     rules: {
       "jsdoc/check-alignment": "error",
       "jsdoc/check-line-alignment": [
@@ -97,6 +73,7 @@ export default defineConfig(
           startLinesWithNoTags: 0,
         },
       ],
+      "tsdoc/syntax": "error",
     },
     settings: {
       jsdoc: {
@@ -105,6 +82,21 @@ export default defineConfig(
           template: "typeParam",
         },
       },
+    },
+  },
+  {
+    files: ["**/*.{cts,mts,ts}/*.tsdoc"],
+    languageOptions: {
+      parser: tsParser,
+    },
+    name: "tsdoc/examples/rules",
+    rules: {
+      ...ts.configs.disableTypeChecked.rules,
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "jsdoc/require-jsdoc": "off",
+      "no-unused-vars": "off",
+      "perfectionist/sort-modules": "off",
     },
   },
 );

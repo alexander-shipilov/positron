@@ -59,6 +59,7 @@ export type * from "./entity";
 export type * from "./key/identity-key";
 export type * from "./key/key";
 export type * from "./quantify/quantify-one";
+export type * from "./quantify/quantify-zero";
 export type * from "./quantify/quantify-zero-more";
 export type * from "./quantify/quantify-zero-one";
 

@@ -1,5 +1,3 @@
-import { isSafeIntegerNumber } from "../number/is-safe-integer-number";
-
 import { MAX_INDEXED_LENGTH } from "./max-indexed-length";
 
 /**
@@ -16,7 +14,7 @@ import { MAX_INDEXED_LENGTH } from "./max-indexed-length";
  */
 export function isIndexNumber(maybeIndexNumber: number): boolean {
   return (
-    isSafeIntegerNumber(maybeIndexNumber) &&
+    Number.isInteger(maybeIndexNumber) &&
     maybeIndexNumber >= 0 &&
     maybeIndexNumber < MAX_INDEXED_LENGTH
   );

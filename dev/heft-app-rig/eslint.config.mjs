@@ -1,3 +1,3 @@
-import config from "@positron/eslint-config/eslint.config.mjs";
+import config from "@positron/eslint-config";
 
 export default config;

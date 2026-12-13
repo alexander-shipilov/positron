@@ -2,7 +2,8 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import path from "path";
 
-import createWebpackConfig from "@positron/heft-lib-rig/profiles/default/webpack.config.base.js";
+import createWebpackConfig
+  from "@positron/heft-lib-rig/profiles/default/webpack.config.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);

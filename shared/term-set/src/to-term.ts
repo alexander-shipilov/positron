@@ -1,4 +1,4 @@
-import { debug, error, never, template } from "@positron/utils";
+import { debug, never, template } from "@positron/utils";
 
 import { isTermLike } from "./is-term-like";
 
@@ -19,10 +19,5 @@ export function toTerm<TValue extends Lowercase<string>>(
 ): TValue {
   return isTermLike(value)
     ? value
-    : never(
-        error(
-          template`${0} cannot be used as a term.`(debug(value)),
-          TypeError,
-        ),
-      );
+    : never(template`${0} cannot be used as a term.`(debug(value)), TypeError);
 }

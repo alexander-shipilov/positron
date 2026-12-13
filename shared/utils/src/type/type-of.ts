@@ -1,5 +1,5 @@
 import type { Type } from "./type";
-import { Types } from "./types";
+import { TYPE } from "./type";
 
 /**
  * The {@link typeOf} function returns the type of the passed `value`.
@@ -20,10 +20,10 @@ import { Types } from "./types";
  *
  * @param value - The value to inspect.
  *
- * @returns The {@link Types} member corresponding to `value`.
+ * @returns The {@link TYPE} member corresponding to `value`.
  *
  * @public
  */
 export function typeOf(value: unknown): Type {
-  return value === null ? Types.Null : typeof value;
+  return value === null ? TYPE.Null : typeof value;
 }

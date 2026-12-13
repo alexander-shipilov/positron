@@ -1,3 +1,5 @@
+import type { Callable } from "../utility/callable";
+
 import type { ErrorLike } from "./error-like";
 
 /**
@@ -6,6 +8,4 @@ import type { ErrorLike } from "./error-like";
  *
  * @public
  */
-export type ErrorMessage<TArgs extends readonly unknown[] = []> =
-  | ErrorLike //
-  | ((...args: TArgs) => ErrorLike);
+export type ErrorMessage = Callable<ErrorLike, []> | ErrorLike;

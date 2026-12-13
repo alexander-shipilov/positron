@@ -1,18 +1,4 @@
 {
-  "operationSettings": [
-    {
-      "operationName": "_phase:build",
-      "outputFolderNames": [
-        "dist",
-        "temp"
-      ]
-    },
-    {
-      "operationName": "build",
-      "outputFolderNames": [
-        "dist",
-        "temp"
-      ]
-    }
-  ]
+  "$schema": "https://developer.microsoft.com/json-schemas/rush/v5/rush-project.schema.json",
+  "extends": "@positron/heft-rig/profiles/default/config/rush-project.json"
 }

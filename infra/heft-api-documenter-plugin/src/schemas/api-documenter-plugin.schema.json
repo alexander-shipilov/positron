@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "API Documenter Markdown Heft Plugin Options",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "outputFolder": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["shouldPublish", "dependencies", "targetWithDependencies"]
+    },
+    "cleanByPackagePrefix": {
+      "type": "boolean"
+    },
+    "writeRootIndex": {
+      "type": "boolean"
+    }
+  }
+}

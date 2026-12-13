@@ -1,37 +1,33 @@
-import type { StreamEntry } from "@positron/stream";
-import type { CodePoint, TextStream } from "@positron/unicode";
-import type { Nullable, Nullish, Optional } from "@positron/utils";
-import { StreamIterator } from "@positron/stream";
+import type { Stream, StreamEntry } from "@positron/data-structures";
+import type { Nullable, Nullish } from "@positron/utils";
+import { StreamIterator } from "@positron/data-structures";
 
 import type { Character } from "../character/character";
+import type { CodePointStream } from "../code-point/code-point-stream";
 import { getCharacter } from "../shared/get-character";
 
 /**
- * The {@link InputStream} class wraps a {@link @positron/unicode#TextStream}
- * of {@link @positron/unicode#CodePoint} values and maps each code point to a
- * {@link Character} instance.
- *
  * @public
  */
-export class InputStream implements TextStream<Character> {
-  readonly #stream: TextStream<CodePoint>;
+export class InputStream implements Stream<Character> {
+  readonly #stream: CodePointStream;
 
   /**
-   * {@inheritDoc @positron/stream#Stream.count}
+   * {@inheritDoc @positron/data-structures#Stream.count}
    */
   public get count(): number {
     return this.#stream.count;
   }
 
   /**
-   * {@inheritDoc @positron/unicode#TextStream.index}
+   *
    */
   public get index(): number {
     return this.#stream.index;
   }
 
   /**
-   * {@inheritDoc @positron/unicode#TextStream.source}
+   *
    */
   public get source(): string {
     return this.#stream.source;
@@ -44,12 +40,12 @@ export class InputStream implements TextStream<Character> {
    * @param stream - The underlying {@link @positron/unicode#TextStream} of
    * Unicode code points.
    */
-  public constructor(stream: TextStream<CodePoint>) {
+  public constructor(stream: CodePointStream) {
     this.#stream = stream;
   }
 
   /**
-   * {@inheritDoc @positron/stream#Stream.consume}
+   * {@inheritDoc @positron/data-structures#Stream.consume}
    */
   public consume(): Nullish<Character> {
     const codePoint = this.#stream.consume();
@@ -58,36 +54,16 @@ export class InputStream implements TextStream<Character> {
   }
 
   /**
-   * {@inheritDoc @positron/stream#Stream.lookahead}
+   * {@inheritDoc @positron/data-structures#Stream.peek}
    */
-  public lookahead(count?: number): Nullish<Character>[] {
-    return this.#stream
-      .lookahead(count)
-      .map((codePoint) =>
-        codePoint === null ? null : getCharacter(codePoint),
-      );
-  }
-
-  /**
-   * {@inheritDoc @positron/stream#Stream.peek}
-   */
-  public peek(nth?: number): Nullable<Character> {
-    const codePoint = this.#stream.peek(nth);
+  public lookahead(nth?: number): Nullable<Character> {
+    const codePoint = this.#stream.lookahead(nth);
 
     return codePoint == null ? codePoint : getCharacter(codePoint);
   }
 
   /**
-   * {@inheritDoc @positron/stream#Stream.reconsume}
-   */
-  public reconsume(): Optional<Character> {
-    const codePoint = this.#stream.reconsume();
-
-    return codePoint === undefined ? undefined : getCharacter(codePoint);
-  }
-
-  /**
-   * {@inheritDoc @positron/stream#Stream.[Symbol.iterator]}
+   * {@inheritDoc @positron/data-structures#Stream.[Symbol.iterator]}
    */
   public [Symbol.iterator](): Iterator<StreamEntry<Character>, null> {
     return new StreamIterator(this);

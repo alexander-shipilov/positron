@@ -5,9 +5,9 @@ import type { Indexed } from "./indexed";
 import { isIndexKey } from "./is-index-key";
 
 /**
- * The {@link isIndexKeyOf} type-guard function returns `true` if the specified
- * {@link Indexed} object has the passed `maybeIndexKeyOf`
- * among its indices.
+ * The {@link isIndexKeyOf} type-guard function determines whether the
+ * specified {@link Indexed} object contains the provided property
+ * key `maybeIndexKeyOf` among its indices.
  *
  * @param maybeIndexKeyOf - The key to check.
  *

@@ -9,7 +9,7 @@ To enable it, add a `config/rig.json` file to your project:
 
 ```json
 {
-  "\$schema": "https://microsoft.com",
+  "$schema": "https://microsoft.com",
   "rigPackageName": "@positron/heft-lib-rig"
 }
 ```

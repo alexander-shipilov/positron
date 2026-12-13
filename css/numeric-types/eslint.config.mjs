@@ -1,3 +1,3 @@
-import config from "@positron/heft-lib-rig/profiles/default/eslint.config.base.mjs";
+import config from "@positron/heft-lib-rig/profiles/default/eslint.config.mjs";
 
 export default config;

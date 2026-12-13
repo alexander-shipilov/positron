@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 import type { StringLike } from "./string-like";
 
@@ -20,11 +20,11 @@ export function isStringLike(
   const maybeStringLikeType = typeOf(maybeStringLike);
 
   return (
-    maybeStringLikeType === Types.Bigint ||
-    maybeStringLikeType === Types.Boolean ||
-    maybeStringLikeType === Types.Null ||
-    maybeStringLikeType === Types.Number ||
-    maybeStringLikeType === Types.String ||
-    maybeStringLikeType === Types.Undefined
+    maybeStringLikeType === TYPE.Bigint ||
+    maybeStringLikeType === TYPE.Boolean ||
+    maybeStringLikeType === TYPE.Null ||
+    maybeStringLikeType === TYPE.Number ||
+    maybeStringLikeType === TYPE.String ||
+    maybeStringLikeType === TYPE.Undefined
   );
 }

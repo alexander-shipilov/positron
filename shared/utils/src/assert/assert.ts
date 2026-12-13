@@ -1,6 +1,5 @@
 import type { TypeGuard } from "../type/type-guard";
-import { error } from "../error/error";
-import { toErrorLike } from "../error/to-error-like";
+import { isFunction } from "../function/is-function";
 import { never } from "../never/never";
 
 import type { AssertMessage } from "./assert-message";
@@ -95,5 +94,5 @@ export function assert(
 ): unknown {
   return predicate(value)
     ? value
-    : never(error(toErrorLike(message, value), AssertException));
+    : never(isFunction(message) ? message(value) : message, AssertException);
 }

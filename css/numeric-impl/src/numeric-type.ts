@@ -1,4 +1,4 @@
-import { assertNonNullish, error, lowercase, never } from "@positron/utils";
+import { assert, error, isNonNullish, lowercase, never } from "@positron/utils";
 
 import type { ImplTypeMap, ImplUnitMap } from "./@x/css-numeric-impl-types";
 import type { TypeMapClass } from "./type-map/type-map-class";
@@ -61,7 +61,7 @@ export class NumericType implements Type {
         }
       }
 
-      return never(error("Incompatible types", TypeError));
+      return never("Incompatible types", TypeError);
     }, type1.copy());
   }
 
@@ -83,7 +83,7 @@ export class NumericType implements Type {
 
       typeMap =
         unitType == null
-          ? never(error("Invalid unit", TypeError))
+          ? never("Invalid unit", TypeError)
           : new this.TypeMap({ [unitType]: power });
     }
 
@@ -102,7 +102,7 @@ export class NumericType implements Type {
       result = result === null ? type : this.mulNumericTypes(result, type);
     }
 
-    return assertNonNullish(result, () =>
+    return assert(result, isNonNullish, () =>
       error("Unable to create a type from an empty unit map", TypeError),
     );
   }
@@ -161,7 +161,7 @@ export class NumericType implements Type {
     } else if (hint1 === null && hint2 !== null) {
       type1.setPercentHint(hint2);
     } else if (hint1 !== hint2) {
-      never(error("Incompatible types", TypeError));
+      never("Incompatible types", TypeError);
     }
   }
 }

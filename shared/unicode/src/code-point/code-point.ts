@@ -6,4 +6,7 @@ import type { Nominal } from "@positron/utils";
  *
  * @public
  */
-export type CodePoint = Nominal<number, "CodePoint">;
+export type CodePoint<TNumber extends number = number> = Nominal<
+  TNumber,
+  "CodePoint"
+>;

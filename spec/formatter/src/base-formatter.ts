@@ -1,8 +1,13 @@
 import type { Entity, Key } from "@positron/spec-model";
 import type { Nullable } from "@positron/utils";
-import { isIdentifierString } from "@positron/identifier";
 import { ENTITY_KIND, QUANTIFY } from "@positron/spec-model";
-import { debug, isNumber, isString, isSymbol } from "@positron/utils";
+import {
+  debug,
+  isIdentifierString,
+  isNumber,
+  isString,
+  isSymbol,
+} from "@positron/utils";
 
 /**
  * The {@link BaseFormatter} class provides shared key and quantifier formatting

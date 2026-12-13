@@ -1,5 +1,5 @@
+import { TYPE } from "../type/type";
 import { typeOf } from "../type/type-of";
-import { Types } from "../type/types";
 
 import type { Primitive } from "./primitive";
 
@@ -21,12 +21,12 @@ export function isPrimitive(
   const maybePrimitiveType = typeOf(maybePrimitive);
 
   return (
-    maybePrimitiveType === Types.Bigint ||
-    maybePrimitiveType === Types.Boolean ||
-    maybePrimitiveType === Types.Null ||
-    maybePrimitiveType === Types.Number ||
-    maybePrimitiveType === Types.String ||
-    maybePrimitiveType === Types.Symbol ||
-    maybePrimitiveType === Types.Undefined
+    maybePrimitiveType === TYPE.Bigint ||
+    maybePrimitiveType === TYPE.Boolean ||
+    maybePrimitiveType === TYPE.Null ||
+    maybePrimitiveType === TYPE.Number ||
+    maybePrimitiveType === TYPE.String ||
+    maybePrimitiveType === TYPE.Symbol ||
+    maybePrimitiveType === TYPE.Undefined
   );
 }

@@ -1,9 +1,10 @@
-import type { CodePoint, TextStream } from "@positron/unicode";
+import type { CodePoint } from "@positron/unicode";
 import type { Nullish } from "@positron/utils";
-import { AbstractStream } from "@positron/stream";
+import { AbstractStream } from "@positron/data-structures";
 import { template, toNumber } from "@positron/utils";
 
 import type { Character } from "../character/character";
+import type { InputStream } from "../input-stream/input-stream";
 import type { TokenFactory } from "../token-factory/token-factory";
 import type { AtKeywordToken } from "../token/at-keyword-token";
 import type { BadStringToken } from "../token/bad-string-token";
@@ -80,7 +81,7 @@ export class TokenStream extends AbstractStream<Token> {
 
   readonly #factory: TokenFactory;
 
-  readonly #stream: TextStream<Character>;
+  readonly #stream: InputStream;
 
   readonly #unicodeRangesAllowed: boolean;
 
@@ -101,7 +102,7 @@ export class TokenStream extends AbstractStream<Token> {
    *
    * @param opts - Configuration options providing the {@link TokenFactory}.
    */
-  public constructor(stream: TextStream<Character>, opts: TokenStreamOpts) {
+  public constructor(stream: InputStream, opts: TokenStreamOpts) {
     super();
 
     this.#factory = opts.factory;
@@ -850,7 +851,7 @@ export class TokenStream extends AbstractStream<Token> {
   }
 
   /**
-   * {@inheritDoc @positron/stream#AbstractStream.next}
+   * {@inheritDoc @positron/data-structures#AbstractStream.next}
    */
   protected next(): Nullish<Token> {
     return this.consumeToken();
@@ -870,7 +871,7 @@ export class TokenStream extends AbstractStream<Token> {
    * Peeks at lookahead offset `nth`, returning `EOF` at end of input.
    */
   protected peekChar(nth: number): Character {
-    return this.#stream.peek(nth) ?? EOF;
+    return this.#stream.lookahead(nth) ?? EOF;
   }
 
   /**

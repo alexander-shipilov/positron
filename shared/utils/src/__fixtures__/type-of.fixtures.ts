@@ -1,29 +1,29 @@
 // noinspection JSPrimitiveTypeWrapperUsage
 
 import type { Type } from "../type/type";
-import { Types } from "../type/types";
+import { TYPE } from "../type/type";
 
 export const typeOfFixtures = new Map<unknown, Type>([
-  ["", Types.String],
-  [() => void 0, Types.Function],
-  [-Infinity, Types.Number],
-  [/a/, Types.Object],
-  [42, Types.Number],
-  [42n, Types.Bigint],
-  [[], Types.Object],
-  [`template1`, Types.String],
-  [{}, Types.Object],
+  ["", TYPE.String],
+  [() => void 0, TYPE.Function],
+  [-Infinity, TYPE.Number],
+  [/a/, TYPE.Object],
+  [42, TYPE.Number],
+  [42n, TYPE.Bigint],
+  [[], TYPE.Object],
+  [`template1`, TYPE.String],
+  [{}, TYPE.Object],
   // eslint-disable-next-line @typescript-eslint/no-extraneous-class
-  [class {}, Types.Function],
-  [false, Types.Boolean],
-  [Infinity, Types.Number],
-  [NaN, Types.Number],
-  [new Boolean(), Types.Object],
-  [new Number(), Types.Object],
-  [new String(), Types.Object],
-  [null, Types.Null],
-  [Object, Types.Function],
-  [Symbol(), Types.Symbol],
-  [true, Types.Boolean],
-  [undefined, Types.Undefined],
+  [class {}, TYPE.Function],
+  [false, TYPE.Boolean],
+  [Infinity, TYPE.Number],
+  [NaN, TYPE.Number],
+  [new Boolean(), TYPE.Object],
+  [new Number(), TYPE.Object],
+  [new String(), TYPE.Object],
+  [null, TYPE.Null],
+  [Object, TYPE.Function],
+  [Symbol(), TYPE.Symbol],
+  [true, TYPE.Boolean],
+  [undefined, TYPE.Undefined],
 ]);

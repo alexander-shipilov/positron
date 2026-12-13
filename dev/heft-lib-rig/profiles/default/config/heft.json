@@ -1,30 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/heft.schema.json",
-  "aliasesByName": {
-    "start": {
-      "actionName": "build-watch",
-      "defaultParameters": ["--serve"]
-    }
-  },
+  "extends": "@positron/heft-rig/profiles/default/config/heft.json",
   "phasesByName": {
     "build": {
-      "cleanFiles": [
-        { "sourcePath": "dist" },
-      ],
       "tasksByName": {
-        "typescript": {
-          "taskPlugin": {
-            "pluginPackage": "@rushstack/heft-typescript-plugin"
-          }
-        },
-        "lint": {
-          "taskDependencies": [
-            "typescript"
-          ],
-          "taskPlugin": {
-            "pluginPackage": "@rushstack/heft-lint-plugin"
-          }
-        },
         "api-extractor": {
           "taskDependencies": [
             "typescript"
@@ -35,14 +14,21 @@
         }
       }
     },
-    "test": {
+    "docs": {
       "phaseDependencies": [
         "build"
       ],
       "tasksByName": {
-        "jest": {
+        "docs": {
           "taskPlugin": {
-            "pluginPackage": "@rushstack/heft-jest-plugin"
+            "pluginPackage": "@positron/heft-api-documenter-plugin",
+            "pluginName": "api-documenter-plugin",
+            "options": {
+              "outputFolder": "../../docs",
+              "scope": "targetWithDependencies",
+              "cleanByPackagePrefix": true,
+              "writeRootIndex": false
+            }
           }
         }
       }

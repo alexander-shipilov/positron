@@ -1,4 +1,5 @@
-import type { ErrorMessage } from "../error/error-message";
+import type { ErrorLike } from "../error/error-like";
+import type { Callable } from "../utility/callable";
 
 /**
  * The {@link AssertMessage} type represents an error message accepted by
@@ -6,4 +7,5 @@ import type { ErrorMessage } from "../error/error-message";
  *
  * @public
  */
-export type AssertMessage<TValue = unknown> = ErrorMessage<[TValue]>;
+export type AssertMessage<TValue = unknown> =
+  Callable<ErrorLike, [value: TValue]> | ErrorLike;

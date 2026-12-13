@@ -1,35 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/heft.schema.json",
-  "aliasesByName": {
-    "start": {
-      "actionName": "build-watch",
-      "defaultParameters": ["--serve"]
-    }
-  },
+  "extends": "@positron/heft-rig/profiles/default/config/heft.json",
   "phasesByName": {
     "build": {
-      "cleanFiles": [
-        {
-          "includeGlobs": [
-            "dist",
-            "lib"
-          ]
-        }
-      ],
       "tasksByName": {
-        "typescript": {
-          "taskPlugin": {
-            "pluginPackage": "@rushstack/heft-typescript-plugin"
-          }
-        },
-        "lint": {
-          "taskDependencies": [
-            "typescript"
-          ],
-          "taskPlugin": {
-            "pluginPackage": "@rushstack/heft-lint-plugin"
-          }
-        },
         "vite": {
           "taskDependencies": [
             "typescript"
@@ -38,20 +12,10 @@
             "pluginPackage": "@rushstack/heft-command-plugin",
             "options": {
               "command": "vite",
-              "args": ["build"]
+              "args": [
+                "build"
+              ]
             }
-          }
-        }
-      }
-    },
-    "test": {
-      "phaseDependencies": [
-        "build"
-      ],
-      "tasksByName": {
-        "jest": {
-          "taskPlugin": {
-            "pluginPackage": "@rushstack/heft-jest-plugin"
           }
         }
       }

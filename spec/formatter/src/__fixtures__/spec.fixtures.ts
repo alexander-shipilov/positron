@@ -1,4 +1,3 @@
-import type { Identifier } from "@positron/identifier";
 import type {
   Callable,
   Interface,
@@ -7,13 +6,14 @@ import type {
   Package,
   PackageKey,
   Param,
+  ParamQuantify,
   Property,
-  Quantify,
   Reference,
   Typed,
   TypeParam,
   TypeParamQuantify,
 } from "@positron/spec-model";
+import type { Identifier } from "@positron/utils";
 import { CATEGORY_KIND, ENTITY_KIND, QUANTIFY } from "@positron/spec-model";
 
 export const REFERENCE: Reference = Object.freeze({
@@ -70,7 +70,7 @@ export function createMethod(
 
 export function createParam(
   name: string,
-  quantify: Quantify = QUANTIFY.One,
+  quantify: ParamQuantify = QUANTIFY.One,
 ): Param {
   return {
     category: REFERENCE,

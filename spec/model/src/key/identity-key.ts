@@ -1,4 +1,4 @@
-import type { Identifier } from "@positron/identifier";
+import type { Identifier } from "@positron/utils";
 
 /**
  * The {@link IdentityKey} type represents a valid ECMAScript identifier used

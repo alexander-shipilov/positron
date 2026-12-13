@@ -1,9 +1,9 @@
 import {
   assert,
-  assertNonNullish,
-  assertTrue,
   error,
   isNonEmptyArray,
+  isNonNullish,
+  isTrue,
   never,
 } from "@positron/utils";
 
@@ -164,7 +164,7 @@ export class NumericConverter
       result.push(new impl.CSSUnitValue(total, targetUnit));
     }
 
-    assertTrue(remaining.length === 0, () =>
+    assert(remaining.length === 0, isTrue, () =>
       error("Cannot convert to requested units", TypeError),
     );
 
@@ -204,7 +204,7 @@ export class NumericConverter
       );
     }
 
-    return never(error("Incompatible units", TypeError));
+    return never("Incompatible units", TypeError);
   }
 
   /**
@@ -235,9 +235,10 @@ export class NumericConverter
     const valueItem = this.createSumValueItem(value);
     const upperItem = this.createSumValueItem(upper);
 
-    assertTrue(
+    assert(
       lowerItem.units.equals(valueItem.units) &&
         lowerItem.units.equals(upperItem.units),
+      isTrue,
       () => error("Cannot create a sum value", TypeError),
     );
 
@@ -270,7 +271,7 @@ export class NumericConverter
       this.impl.getMathUnaryInternalSlots($this).value,
     );
 
-    assertTrue(values.length === 1 && values[0].value !== 0, () =>
+    assert(values.length === 1 && values[0].value !== 0, isTrue, () =>
       error("Cannot create sum value", TypeError),
     );
 
@@ -312,7 +313,7 @@ export class NumericConverter
         .getMathVariadicInternalSlots($this)
         .values.map((item) => this.createSumValueItem(item))
         .reduce((max, arg) => {
-          assertTrue(arg.units.equals(max.units), () =>
+          assert(arg.units.equals(max.units), isTrue, () =>
             error("Cannot create a sum value", TypeError),
           );
 
@@ -380,7 +381,7 @@ export class NumericConverter
 
     return isNonEmptyArray(result)
       ? result
-      : never(error("Cannot create a sum value", TypeError));
+      : never("Cannot create a sum value", TypeError);
   }
 
   /**
@@ -431,7 +432,7 @@ export class NumericConverter
       return result;
     }
 
-    return never(error("Cannot create a sum value", TypeError));
+    return never("Cannot create a sum value", TypeError);
   }
 
   /**
@@ -531,7 +532,7 @@ export class NumericConverter
       }
     }
 
-    return never(error("Cannot create a sum value", TypeError));
+    return never("Cannot create a sum value", TypeError);
   }
 
   /**
@@ -571,7 +572,7 @@ export class NumericConverter
    * @throws `SyntaxError` If `unitLike` is not a valid unit identifier.
    */
   protected parseNumericUnit(unitLike: string): NumUnit {
-    return assertNonNullish(Units.toUnit(unitLike), () =>
+    return assert(Units.toUnit(unitLike), isNonNullish, () =>
       error(`Invalid unit: ${unitLike}`, SyntaxError),
     );
   }

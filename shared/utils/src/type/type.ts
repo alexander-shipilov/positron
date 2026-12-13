@@ -23,3 +23,21 @@ export type Type =
   | TypeString
   | TypeSymbol
   | TypeUndefined;
+
+/**
+ * The {@link TYPE} constant defines a frozen lookup object mapping
+ * capitalized type names to their corresponding {@link Type} string literals.
+ *
+ * @public
+ */
+export const TYPE = Object.freeze({
+  Bigint: "bigint",
+  Boolean: "boolean",
+  Function: "function",
+  Null: "null",
+  Number: "number",
+  Object: "object",
+  String: "string",
+  Symbol: "symbol",
+  Undefined: "undefined",
+} as const satisfies { [Key in Type as Capitalize<Key>]: Key });

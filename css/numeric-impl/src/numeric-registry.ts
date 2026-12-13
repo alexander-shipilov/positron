@@ -1,9 +1,9 @@
 import type { MathSum } from "@positron/css-numeric-types";
 import {
   assert,
-  assertNonNullish,
   error,
   isNonEmptyArray,
+  isNonNullish,
   isNumber,
   never,
 } from "@positron/utils";
@@ -245,7 +245,7 @@ export class NumericRegistry
     value: number,
     unitLike: string,
   ): void {
-    const unit = assertNonNullish(Units.toUnit(unitLike), () =>
+    const unit = assert(Units.toUnit(unitLike), isNonNullish, () =>
       error("Invalid unit", TypeError),
     );
 
@@ -269,7 +269,7 @@ export class NumericRegistry
 
     return this.#storage.has(num)
       ? num
-      : never(error("Invalid implementation", ReferenceError));
+      : never("Invalid implementation", ReferenceError);
   }
 
   /**
@@ -286,7 +286,7 @@ export class NumericRegistry
   protected getInternalSlots(value: NumNumericValue): ImplNumericValueSlots;
   protected getInternalSlots(value: never): unknown {
     return this.#storage.get(value, () =>
-      never(error("Entity is not registered", ReferenceError)),
+      never("Entity is not registered", ReferenceError),
     );
   }
 
@@ -312,7 +312,7 @@ export class NumericRegistry
   ): void;
   protected setInternalSlots($this: NumNumericValue, internal: never): void {
     if (this.hasInternalSlots($this)) {
-      return never(error("Entity already registered", ReferenceError));
+      return never("Entity already registered", ReferenceError);
     }
 
     this.#storage.get($this, () => internal);

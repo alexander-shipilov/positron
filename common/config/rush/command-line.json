@@ -1,22 +1,23 @@
 {
-  "$schema": "https://microsoft.com",
+  "$schema": "https://developer.microsoft.com/json-schemas/rush/v5/command-line.schema.json",
+  "phases": [
+    {
+      "name": "_phase:docs",
+      "dependencies": {
+        "upstream": ["_phase:docs"]
+      },
+      "ignoreMissingScript": true
+    }
+  ],
   "commands": [
     {
       "name": "docs",
-      "commandKind": "global",
+      "commandKind": "phased",
       "summary": "Generates unified Markdown API documentation in /docs",
       "description": "Collects .api.json models from built packages and runs api-documenter into /docs.",
-      "autoinstallerName": "rush-docs",
-      "shellCommand": "node scripts/generate-docs.mjs"
-    }
-  ],
-  "parameters": [
-    {
-      "parameterKind": "stringList",
-      "longName": "--to",
-      "description": "Builds and generates documentation only for the specified package(s) and their dependencies",
-      "argumentName": "PROJECT_NAME",
-      "associatedCommands": ["docs"]
+      "phases": ["_phase:docs"],
+      "enableParallelism": true,
+      "incremental": true
     }
   ]
 }

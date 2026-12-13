@@ -21,7 +21,7 @@ and parameters in specifications.
 ## Usage
 
 ```ts
-import type { Identifier } from "@positron/identifier";
+import type { Identifier } from "@positron/utils";
 import type {
   Constant,
   Func,
@@ -41,7 +41,7 @@ const pkg: Package = {
   key: "@positron/example" as PackageKey,
   kind: ENTITY_KIND.Package,
   parent: null,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const ns: Namespace = {
@@ -49,7 +49,7 @@ const ns: Namespace = {
   key: "Http" as Identifier,
   kind: ENTITY_KIND.Namespace,
   parent: pkg,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 // 2. Global constant inside the package
@@ -58,7 +58,7 @@ const version: Constant = {
   key: "VERSION" as Identifier,
   kind: ENTITY_KIND.Constant,
   parent: pkg,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 // 3. Generic interface with an optional method inside the namespace
@@ -67,7 +67,7 @@ const typeParamT: TypeParam = {
   key: "T" as Identifier,
   kind: ENTITY_KIND.TypeParam,
   parent: null,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const client: Interface = {
@@ -75,7 +75,7 @@ const client: Interface = {
   key: "Client" as Identifier,
   kind: ENTITY_KIND.Interface,
   parent: ns,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const urlParam: Param = {
@@ -83,7 +83,7 @@ const urlParam: Param = {
   key: "url" as Identifier,
   kind: ENTITY_KIND.Param,
   parent: null,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 
 const fetchMethod: Method = {
@@ -95,7 +95,7 @@ const fetchMethod: Method = {
   key: "fetch" as Identifier,
   kind: ENTITY_KIND.Method,
   parent: client,
-  quantify: QUANTIFY.ZeroOne,
+  quantify: QUANTIFY.QuantifyZeroOne,
 };
 
 // 4. Package-level function
@@ -108,6 +108,6 @@ const init: Func = {
   key: "init" as Identifier,
   kind: ENTITY_KIND.Function,
   parent: pkg,
-  quantify: QUANTIFY.One,
+  quantify: QUANTIFY.QuantifyOne,
 };
 ```

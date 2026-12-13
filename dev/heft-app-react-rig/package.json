@@ -14,18 +14,14 @@
     "test": ""
   },
   "dependencies": {
+    "@positron/eslint-config-react": "workspace:*",
     "@positron/heft-app-rig": "workspace:*",
-    "@positron/heft-lib-react-rig": "workspace:*",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.2.0"
   },
   "devDependencies": {
     "@positron/eslint-config": "workspace:*",
-    "@rushstack/heft": "^1.3.3",
-    "eslint": "^10.13.0",
-    "jest": "~30.5.2",
-    "ts-jest": "~29.4.15",
-    "typescript": "^6.0.3"
+    "eslint": "^10.13.0"
   },
   "keywords": [
     "application",

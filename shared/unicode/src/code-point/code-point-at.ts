@@ -1,4 +1,4 @@
-import type { Nullish, Optional } from "@positron/utils";
+import type { Optional } from "@positron/utils";
 
 import type { CodePoint } from "./code-point";
 
@@ -10,13 +10,14 @@ import type { CodePoint } from "./code-point";
  *
  * @param index - The zero-based UTF-16 code unit index in `source`.
  *
- * @returns The {@link CodePoint} at `index`, or `null` if `index` is out of
- * bounds.
+ * @returns The {@link CodePoint} at `index`, or `undefined` if `index` is out
+ * of bounds.
  *
  * @public
  */
-export function codePointAt(source: string, index: number): Nullish<CodePoint> {
-  const codePoint = source.codePointAt(index) as Optional<CodePoint>;
-
-  return codePoint === undefined ? null : codePoint;
+export function codePointAt(
+  source: string,
+  index: number,
+): Optional<CodePoint> {
+  return source.codePointAt(index) as Optional<CodePoint>;
 }

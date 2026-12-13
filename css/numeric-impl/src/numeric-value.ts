@@ -1,5 +1,5 @@
 import type { Instantiable, Nullish } from "@positron/utils";
-import { error, never } from "@positron/utils";
+import { never } from "@positron/utils";
 
 import type {
   NumMathMax,
@@ -92,7 +92,7 @@ export class NumericValue extends NumericPart<ValueImpl> implements Value {
 
       if (unit === UNIT.Number) {
         return value === 0
-          ? never(error("Can't divide-by-zero", RangeError))
+          ? never("Can't divide-by-zero", RangeError)
           : new impl.CSSUnitValue(1 / value, unit);
       }
     }

@@ -1,9 +1,8 @@
-import type { Optional } from "@positron/utils";
 import { GenericCharacter } from "@positron/unicode";
 
-import { Classifier } from "./classifier";
+import { CharacterClassifier } from "./character-classifier";
 
-const { MASKS } = Classifier;
+const { MASKS } = CharacterClassifier;
 
 /**
  * The {@link Character} class extends
@@ -13,14 +12,12 @@ const { MASKS } = Classifier;
  * @public
  */
 export class Character extends GenericCharacter {
-  #mask: Optional<number> = undefined;
-
   /**
    * The {@link Character.isDigit} read-only property returns `true` if this
    * character is an ASCII decimal digit (`0`–`9`).
    */
   public get isDigit(): boolean {
-    return (this.mask & MASKS.Digit) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.Digit);
   }
 
   /**
@@ -28,7 +25,7 @@ export class Character extends GenericCharacter {
    * character is an ASCII hexadecimal digit (`0`–`9`, `A`–`F`, `a`–`f`).
    */
   public get isHexDigit(): boolean {
-    return (this.mask & MASKS.HexDigit) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.HexDigit);
   }
 
   /**
@@ -36,7 +33,7 @@ export class Character extends GenericCharacter {
    * character is an identifier code point.
    */
   public get isIdent(): boolean {
-    return (this.mask & MASKS.Ident) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.Ident);
   }
 
   /**
@@ -44,7 +41,7 @@ export class Character extends GenericCharacter {
    * this character is an identifier start code point.
    */
   public get isIdentStart(): boolean {
-    return (this.mask & MASKS.IdentStart) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.IdentStart);
   }
 
   /**
@@ -52,7 +49,7 @@ export class Character extends GenericCharacter {
    * character is an ASCII Latin letter (`A`–`Z` or `a`–`z`).
    */
   public get isLetter(): boolean {
-    return (this.mask & MASKS.Letter) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.Letter);
   }
 
   /**
@@ -60,7 +57,7 @@ export class Character extends GenericCharacter {
    * if this character is an ASCII lowercase Latin letter (`a`–`z`).
    */
   public get isLowercaseLetter(): boolean {
-    return (this.mask & MASKS.LowercaseLetter) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.LowercaseLetter);
   }
 
   /**
@@ -68,7 +65,7 @@ export class Character extends GenericCharacter {
    * character is `U+000A` LINE FEED.
    */
   public get isNewline(): boolean {
-    return (this.mask & MASKS.Newline) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.Newline);
   }
 
   /**
@@ -76,7 +73,7 @@ export class Character extends GenericCharacter {
    * this character is a non-ASCII identifier code point.
    */
   public get isNonAsciiIdent(): boolean {
-    return (this.mask & MASKS.NonAsciiIdent) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.NonAsciiIdent);
   }
 
   /**
@@ -84,7 +81,7 @@ export class Character extends GenericCharacter {
    * this character is a non-printable control code point.
    */
   public get isNonPrintable(): boolean {
-    return (this.mask & MASKS.NonPrintable) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.NonPrintable);
   }
 
   /**
@@ -92,7 +89,7 @@ export class Character extends GenericCharacter {
    * this character is a numeric start code point.
    */
   public get isNumericStart(): boolean {
-    return (this.mask & MASKS.NumericStart) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.NumericStart);
   }
 
   /**
@@ -100,7 +97,7 @@ export class Character extends GenericCharacter {
    * if this character is an ASCII uppercase Latin letter (`A`–`Z`).
    */
   public get isUppercaseLetter(): boolean {
-    return (this.mask & MASKS.UppercaseLetter) !== 0;
+    return CharacterClassifier.matches(this.value, MASKS.UppercaseLetter);
   }
 
   /**
@@ -109,14 +106,7 @@ export class Character extends GenericCharacter {
    * `U+0020`).
    */
   public get isWhitespace(): boolean {
-    return (this.mask & MASKS.Whitespace) !== 0;
-  }
-
-  /**
-   * The {@link Character.mask} read-only property returns the cached bitmask.
-   */
-  public get mask(): number {
-    return (this.#mask ??= Classifier.getMask(this.value));
+    return CharacterClassifier.matches(this.value, MASKS.Whitespace);
   }
 
   /**

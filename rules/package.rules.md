@@ -144,7 +144,7 @@ following standard header:
 
   - `"module": "./dist/esm/index.js"`
 
-  - `"types": "./dist/index.d.ts"`
+  - `"types": "./dist/dts/index.d.ts"`
 
 - `exports` MUST encapsulate package internals by exposing only `"."` with
   explicit `types` (first), `import`, `node`, and `require` conditions (unless

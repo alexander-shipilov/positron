@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import type { Nullable, Nullish } from "@positron/utils";
+import type { Nullable } from "@positron/utils";
 
 import type { Character } from "../character/character";
 import { CodePointStream } from "../code-point/code-point-stream";
@@ -11,10 +11,10 @@ describe(`class ${InputStream.name}`, () => {
   const createInput = (source: string) =>
     new InputStream(new CodePointStream(source));
 
-  const toCode = (point: Nullable<Character>) =>
-    point == null ? null : point.value;
+  const toCode = (point: Nullable<Character>) => point?.value;
 
-  const toCodes = (points: readonly Nullish<Character>[]) => points.map(toCode);
+  const toCodes = (stream: InputStream) =>
+    [...stream].map(([point]) => toCode(point));
 
   describe("new(stream, creator?)", () => {
     it("should create an instance if `stream` is empty", () => {
@@ -25,31 +25,23 @@ describe(`class ${InputStream.name}`, () => {
     });
 
     it("should replace CRLF with a single LF if `source` contains CRLF", () => {
-      const stream = createInput("a\r\nb\r\n\r\nc");
-
-      expect(stream.lookahead(6).map((p) => (p === null ? null : p.value))) //
-        .toEqual([0x61, 0x0a, 0x62, 0x0a, 0x0a, 0x63]);
+      expect(toCodes(createInput("a\r\nb\r\n\r\nc"))).toEqual([
+        0x61, 0x0a, 0x62, 0x0a, 0x0a, 0x63,
+      ]);
     });
 
     it("should replace CR and FF with LF if `source` contains CR or FF", () => {
-      expect(toCodes(createInput("a\rb").lookahead(3))) //
-        .toEqual([0x61, 0x0a, 0x62]);
-      expect(toCodes(createInput("a\fb").lookahead(3))) //
-        .toEqual([0x61, 0x0a, 0x62]);
+      expect(toCodes(createInput("a\rb"))).toEqual([0x61, 0x0a, 0x62]);
+      expect(toCodes(createInput("a\fb"))).toEqual([0x61, 0x0a, 0x62]);
     });
 
     it("should replace NULL and lone surrogates with U+FFFD if `source` \
         contains them", () => {
-      expect(toCodes(createInput("\u0000a").lookahead(2))) //
-        .toEqual([0xfffd, 0x61]);
-      expect(toCodes(createInput("\ud800a").lookahead(2))) //
-        .toEqual([0xfffd, 0x61]);
-      expect(toCodes(createInput("a\ud800").lookahead(2))) //
-        .toEqual([0x61, 0xfffd]);
-      expect(toCodes(createInput("\udc00a").lookahead(2))) //
-        .toEqual([0xfffd, 0x61]);
-      expect(toCodes(createInput("\udc00\ud800").lookahead(2))) //
-        .toEqual([0xfffd, 0xfffd]);
+      expect(toCodes(createInput("\u0000a"))).toEqual([0xfffd, 0x61]);
+      expect(toCodes(createInput("\ud800a"))).toEqual([0xfffd, 0x61]);
+      expect(toCodes(createInput("a\ud800"))).toEqual([0x61, 0xfffd]);
+      expect(toCodes(createInput("\udc00a"))).toEqual([0xfffd, 0x61]);
+      expect(toCodes(createInput("\udc00\ud800"))).toEqual([0xfffd, 0xfffd]);
     });
   });
 
@@ -58,23 +50,14 @@ describe(`class ${InputStream.name}`, () => {
         the stream has unconsumed elements", () => {
       const stream = createInput("ab");
 
-      expect(toCode(stream.peek())).toBe(0x61);
-      expect(toCode(stream.peek())).toBe(0x61);
+      expect(toCode(stream.lookahead())).toBe(0x61);
+      expect(toCode(stream.lookahead())).toBe(0x61);
       expect(toCode(stream.consume())).toBe(0x61);
-      expect(toCode(stream.peek())).toBe(0x62);
+      expect(toCode(stream.lookahead())).toBe(0x62);
     });
 
     it("should return `null` if the stream is empty", () => {
-      expect(createInput("").peek()).toBe(null);
-    });
-
-    it("should return the reconsumed code point if `.reconsume()` was called \
-        beforehand", () => {
-      const stream = createInput("ab");
-      const first = stream.consume();
-
-      stream.reconsume();
-      expect(stream.peek()).toBe(first);
+      expect(createInput("").lookahead()).toBe(null);
     });
   });
 
@@ -84,9 +67,6 @@ describe(`class ${InputStream.name}`, () => {
       const stream = createInput("a\r\n😀b");
 
       expect(stream.index).toBe(0);
-      expect(stream.lookahead(4).map((p) => p?.value)) //
-        .toEqual([0x61, 0x0a, 0x1f600, 0x62]);
-      expect(stream.index).toBe(0);
 
       expect(stream.consume()?.value).toBe(0x61);
       expect(stream.index).toBe(1);
@@ -94,10 +74,6 @@ describe(`class ${InputStream.name}`, () => {
       expect(stream.consume()?.value).toBe(0x0a);
       expect(stream.index).toBe(3);
 
-      expect(stream.reconsume()?.value).toBe(0x0a);
-      expect(stream.index).toBe(1);
-
-      expect(stream.consume()?.value).toBe(0x0a);
       expect(stream.consume()?.value).toBe(0x1f600);
       expect(stream.index).toBe(5);
 

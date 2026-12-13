@@ -1,4 +1,4 @@
-import { debug, error, never, template } from "@positron/utils";
+import { debug, never, template } from "@positron/utils";
 
 import type { CompatibleUnit } from "../compatible/compatible-unit";
 import type { Dimension } from "../dimension";
@@ -26,9 +26,7 @@ export function toCompatible(
 ): Dimension<CompatibleUnit> {
   const compatible =
     CompatibleUnits.toUnit(unitLike) ??
-    never(
-      error(template`Unit ${0} is not compatible`(debug(unitLike)), TypeError),
-    );
+    never(template`Unit ${0} is not compatible`(debug(unitLike)), TypeError);
 
   const ratio = CompatibleUnitsMap.get(compatible)?.[0] ?? never();
 

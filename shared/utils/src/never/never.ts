@@ -1,6 +1,6 @@
+import type { ErrorClass } from "../error/error-class";
 import type { ErrorMessage } from "../error/error-message";
 import { error } from "../error/error";
-import { toErrorLike } from "../error/to-error-like";
 
 import { NeverException } from "./never-exception";
 
@@ -31,17 +31,18 @@ export const NEVER_MESSAGE = "Never exception";
  * // throws TypeError
  * ```
  *
- * @param message - An function to generate error message.
+ * @param message - An error message or a function to generate it.
  *
- * @param args - Arguments to pass to the `message()` function.
+ * @param ErrorClass - The class to create an instance of error.
+ *
  *
  * @throws {@link NeverException}
  *
  * @public
  */
-export function never<TArgs extends readonly unknown[] = []>(
-  message: ErrorMessage<TArgs> = NEVER_MESSAGE,
-  ...args: TArgs
+export function never(
+  message: ErrorMessage = NEVER_MESSAGE,
+  ErrorClass: ErrorClass = NeverException,
 ): never {
-  throw error(toErrorLike(message, ...args), NeverException);
+  throw error(message, ErrorClass);
 }
