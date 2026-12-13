@@ -20,6 +20,18 @@ export interface Buffer<TValue> {
   readonly size: number;
 
   /**
+   * The {@link Buffer.discardFrom} method discards the element at `index` and
+   * all subsequent written elements, reducing {@link Buffer.size} to `index`.
+   *
+   * @param index - The zero-based index of the first written element to
+   * discard.
+   *
+   * @throws `RangeError` If `index` is out of bounds (`index < 0` or
+   * `index >= size`).
+   */
+  discardFrom(index: number): void;
+
+  /**
    * The {@link Buffer.read} method returns the element at the specified
    * written index.
    *
@@ -28,7 +40,7 @@ export interface Buffer<TValue> {
    * @returns The value stored at `index`.
    *
    * @throws `RangeError` If `index` is out of bounds (`index < 0` or
-   * `index >= length`).
+   * `index >= size`).
    */
   read(index: number): TValue;
 
@@ -41,7 +53,7 @@ export interface Buffer<TValue> {
    * @param value - The new value to store.
    *
    * @throws `RangeError` If `index` is out of bounds (`index < 0` or
-   * `index >= length`).
+   * `index >= size`).
    */
   update(index: number, value: TValue): void;
 

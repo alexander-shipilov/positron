@@ -34,8 +34,7 @@ function assertIndex(index: number, size: number): number {
  * The {@link IndexedBuffer} abstract class provides a base
  * implementation of {@link Buffer} backed by a {@link @positron/utils#Indexed}.
  *
- * @typeParam TValue - The {@link @positron/utils#Numeric} element type stored
- * in the buffer.
+ * @typeParam TValue - The type of elements stored in the buffer.
  *
  * @public
  */
@@ -63,20 +62,20 @@ export abstract class IndexedBuffer<
 
   /**
    * The {@link IndexedBuffer} constructor validates buffer
-   * capacity options, allocates the initial {@link @positron/utils#Indexed}
+   * size options, allocates the initial {@link @positron/utils#Indexed}
    * via `create`, and initializes the growth strategy.
    *
    * @param create - Factory function creating the initial storage view
-   * for the validated `initialCapacity` and `maxCapacity`.
+   * for the validated `size` and `maxSize`.
    *
-   * @param options - Optional initial capacity, maximum capacity, and growth
+   * @param options - Optional initial size, maximum size, and growth
    * strategy.
    *
-   * @throws `RangeError` If `initialCapacity` or `maxCapacity` is invalid, or
-   * if `initialCapacity` exceeds `maxCapacity`.
+   * @throws `RangeError` If `size` or `maxSize` is invalid, or
+   * if `size` exceeds `maxSize`.
    */
   protected constructor(
-    create: (initialSize: number, maxSize: number) => TIndexed,
+    create: (size: number, maxSize: number) => TIndexed,
     options: IndexedBufferOptions,
   ) {
     const size = options.size ?? INDEXED_BUFFER_DEFAULT_SIZE;
@@ -112,6 +111,15 @@ export abstract class IndexedBuffer<
 
       return next;
     });
+  }
+
+  /**
+   * {@inheritDoc Buffer.discardFrom}
+   */
+  public discardFrom(index: number): void {
+    assertIndex(index, this.#size);
+
+    this.#size = index;
   }
 
   /**

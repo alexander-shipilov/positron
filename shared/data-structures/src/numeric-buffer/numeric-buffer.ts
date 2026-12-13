@@ -29,11 +29,11 @@ export class NumericBuffer<TValue extends Numeric = Numeric>
    *
    * @param Binary - The constructor to create underlying binary data.
    *
-   * @param options - Optional initial capacity, maximum capacity, and growth
+   * @param options - Optional initial size, maximum size, and growth
    * strategy.
    *
-   * @throws `RangeError` If `initialCapacity` or `maxCapacity` is invalid, or
-   * if `initialCapacity` exceeds `maxCapacity`.
+   * @throws `RangeError` If `size` or `maxSize` is invalid, or
+   * if `size` exceeds `maxSize`.
    */
   public constructor(
     Indexed: IndexedBinaryClass<TValue>,
@@ -56,9 +56,9 @@ export class NumericBuffer<TValue extends Numeric = Numeric>
    */
   protected override resize(
     indexed: IndexedBinary<TValue, ResizableBinaryData>,
-    nextCapacity: number,
+    nextSize: number,
   ): IndexedBinary<TValue, ResizableBinaryData> {
-    indexed.buffer.resize(nextCapacity * indexed.BYTES_PER_ELEMENT);
+    indexed.buffer.resize(nextSize * indexed.BYTES_PER_ELEMENT);
 
     return indexed;
   }

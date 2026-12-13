@@ -7,7 +7,7 @@ import type { IndexedBufferOptions } from "../indexed-buffer/indexed-buffer-opti
 import { IndexedBuffer } from "../indexed-buffer/indexed-buffer";
 
 /**
- * The {@link NumericBuffer} constructor initializes a new buffer backed
+ * The {@link LegacyNumericBuffer} class implements {@link Buffer} backed
  * by the given {@link IndexedBinary} view constructor.
  *
  * @typeParam TValue - The {@link @positron/utils#Numeric} element type stored
@@ -28,11 +28,11 @@ export class LegacyNumericBuffer<TValue extends Numeric = Numeric>
    * @param Indexed - The constructor to create binary indexed collection used
    * to view the underlying binary data.
    *
-   * @param options - Optional initial capacity, maximum capacity, and growth
+   * @param options - Optional initial size, maximum size, and growth
    * strategy.
    *
-   * @throws `RangeError` If `initialCapacity` or `maxCapacity` is invalid, or
-   * if `initialCapacity` exceeds `maxCapacity`.
+   * @throws `RangeError` If `size` or `maxSize` is invalid, or
+   * if `size` exceeds `maxSize`.
    */
   public constructor(
     Indexed: IndexedBinaryClass<TValue>,
@@ -48,9 +48,9 @@ export class LegacyNumericBuffer<TValue extends Numeric = Numeric>
    */
   protected override resize(
     array: IndexedBinary<TValue>,
-    nextCapacity: number,
+    nextSize: number,
   ): IndexedBinary<TValue> {
-    const nextArray = new this.#Indexed(nextCapacity);
+    const nextArray = new this.#Indexed(nextSize);
 
     nextArray.set(array);
 
