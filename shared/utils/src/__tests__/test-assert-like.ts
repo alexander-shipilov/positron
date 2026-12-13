@@ -53,22 +53,32 @@ export function testAssertLike<TValue>(
 
   it(
     template`
-    should throw \`${0}\` if \`message\` is a function which returns
-    a string or \`undefined\`
-    `(format(ErrorClass.name, `message(${argNames})`)),
+    should throw \`${0}\` if \`message\` is a function which
+    returns \`undefined\`
+    `(format(ErrorClass.name, debug(message))),
     () => {
       const mock = jest.fn<(...args: unknown[]) => ErrorLike>();
 
       expect(() => assertLike(value, mock.mockReturnValue(undefined))) //
-        .toThrow(error(undefined, ErrorClass));
+        .toThrow(error(message, ErrorClass));
 
       expect(mock).toHaveBeenCalledTimes(1);
       expect(mock).toHaveBeenLastCalledWith(...argValues);
+    },
+  );
+
+  it(
+    template`
+    should throw \`${0}\` if \`message\` is a function which
+    returns a string
+    `(format(ErrorClass.name, `message(${argNames})`)),
+    () => {
+      const mock = jest.fn<(...args: unknown[]) => ErrorLike>();
 
       expect(() => assertLike(value, mock.mockReturnValue(testMessage))) //
         .toThrow(error(testMessage, ErrorClass));
 
-      expect(mock).toHaveBeenCalledTimes(2);
+      expect(mock).toHaveBeenCalledTimes(1);
       expect(mock).toHaveBeenLastCalledWith(...argValues);
     },
   );

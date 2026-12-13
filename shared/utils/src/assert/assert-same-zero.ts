@@ -2,6 +2,7 @@ import { isSameZero } from "../utility/is-same-zero";
 
 import type { AssertMessage } from "./assert-message";
 import { assert } from "./assert";
+import { toErrorMessage } from "./to-error-message";
 
 /**
  * The {@link ASSERT_SAME_ZERO_MESSAGE} constant represents the default error
@@ -64,5 +65,9 @@ export function assertSameZero<TValue, TExpected extends TValue>(
   expected: TExpected,
   message: AssertMessage<TValue> = ASSERT_SAME_ZERO_MESSAGE,
 ): TExpected {
-  return assert(value, (actual) => isSameZero(actual, expected), message);
+  return assert(
+    value,
+    (actual) => isSameZero(actual, expected),
+    (actual) => toErrorMessage(actual, message, ASSERT_SAME_ZERO_MESSAGE),
+  );
 }

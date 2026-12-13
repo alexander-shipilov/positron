@@ -2,6 +2,7 @@ import { isSame } from "../utility/is-same";
 
 import type { AssertMessage } from "./assert-message";
 import { assert } from "./assert";
+import { toErrorMessage } from "./to-error-message";
 
 /**
  * The {@link ASSERT_SAME_MESSAGE} constant represents the default error
@@ -63,5 +64,9 @@ export function assertSame<TValue, TExpected extends TValue>(
   expected: TExpected,
   message: AssertMessage<TValue> = ASSERT_SAME_MESSAGE,
 ): TExpected {
-  return assert(value, (actual) => isSame(actual, expected), message);
+  return assert(
+    value,
+    (actual) => isSame(actual, expected),
+    (actual) => toErrorMessage(actual, message, ASSERT_SAME_MESSAGE),
+  );
 }

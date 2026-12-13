@@ -1,9 +1,9 @@
 import type { TypeGuard } from "../type/type-guard";
-import { isFunction } from "../function/is-function";
 import { never } from "../never/never";
 
 import type { AssertMessage } from "./assert-message";
 import { AssertException } from "./assert-exception";
+import { toErrorMessage } from "./to-error-message";
 
 /**
  * The {@link ASSERT_MESSAGE} constant represents the default error message
@@ -94,5 +94,8 @@ export function assert(
 ): unknown {
   return predicate(value)
     ? value
-    : never(isFunction(message) ? message(value) : message, AssertException);
+    : never(
+        () => toErrorMessage(value, message, ASSERT_MESSAGE),
+        AssertException,
+      );
 }

@@ -4,10 +4,10 @@ import { isIndexNumber } from "./is-index-number";
 
 describe(`function ${isIndexNumber.name}(value)`, () => {
   it("should return `true` if `value` is an integer within \
-      range `[0, 2 ** 53 - 1)`", () => {
+      range `[0, 2 ** 32 - 1)`", () => {
     expect(isIndexNumber(0)).toBe(true);
     expect(isIndexNumber(1)).toBe(true);
-    expect(isIndexNumber(2 ** 53 - 2)).toBe(true);
+    expect(isIndexNumber(2 ** 32 - 2)).toBe(true);
   });
 
   it("should return `false` if `value` is not an integer", () => {
@@ -19,7 +19,7 @@ describe(`function ${isIndexNumber.name}(value)`, () => {
   });
 
   it("should return `false` if `value` is an integer greater \
-      than `2 ** 53 - 2`", () => {
-    expect(isIndexNumber(2 ** 53 - 1)).toBe(false);
+      than `2 ** 32 - 2`", () => {
+    expect(isIndexNumber(2 ** 32 - 1)).toBe(false);
   });
 });

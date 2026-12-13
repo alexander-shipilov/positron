@@ -1,4 +1,4 @@
-import { isSafeIntegerNumber } from "../number/is-safe-integer-number";
+import { isNumber } from "../number/is-number";
 
 /**
  * The {@link isIndexedLength} type-guard function determines whether the
@@ -11,5 +11,5 @@ import { isSafeIntegerNumber } from "../number/is-safe-integer-number";
  * @public
  */
 export function isIndexedLength(maybeLength: unknown): maybeLength is number {
-  return isSafeIntegerNumber(maybeLength) && maybeLength >= 0;
+  return isNumber(maybeLength) && maybeLength >>> 0 === maybeLength;
 }

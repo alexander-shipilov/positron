@@ -2,6 +2,7 @@ import { isEqual } from "../utility/is-equal";
 
 import type { AssertMessage } from "./assert-message";
 import { assert } from "./assert";
+import { toErrorMessage } from "./to-error-message";
 
 /**
  * The {@link ASSERT_EQUAL_MESSAGE} constant represents the default error
@@ -63,5 +64,9 @@ export function assertEqual<TValue, TExpected extends TValue>(
   expected: TExpected,
   message: AssertMessage<TValue> = ASSERT_EQUAL_MESSAGE,
 ): TExpected {
-  return assert(value, (actual) => isEqual(actual, expected), message);
+  return assert(
+    value,
+    (actual) => isEqual(actual, expected),
+    (actual) => toErrorMessage(actual, message, ASSERT_EQUAL_MESSAGE),
+  );
 }

@@ -14,8 +14,7 @@ import { MAX_INDEXED_LENGTH } from "./max-indexed-length";
  */
 export function isIndexNumber(maybeIndexNumber: number): boolean {
   return (
-    Number.isInteger(maybeIndexNumber) &&
-    maybeIndexNumber >= 0 &&
+    maybeIndexNumber === maybeIndexNumber >>> 0 &&
     maybeIndexNumber < MAX_INDEXED_LENGTH
   );
 }
