@@ -1,0 +1,4 @@
+{
+  "$schema": "https://schemastore.org",
+  "extends": "@positron/heft-app-rig/profiles/default/tsconfig.json"
+}

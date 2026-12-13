@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
 import { createNext } from "./__fixtures__/stream.fixtures";
-import { GenericStream } from "./generic/generic-stream";
+import { GenericStream } from "./generic-stream";
 import { StreamIterator } from "./stream-iterator";
 
 describe("class StreamIterator<TItem>", () => {

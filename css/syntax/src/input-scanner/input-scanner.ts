@@ -12,12 +12,15 @@ import type {
 
 import type { InputLocation } from "../input-location/input-location";
 import type { Digit } from "../shared/digit";
+import type { Eof } from "../shared/eof";
 import type { HexDigit } from "../shared/hex-digit";
 import type { Ident } from "../shared/ident";
 import type { IdentLikeFirst } from "../shared/ident-like-first";
 import type { IdentStart } from "../shared/ident-start";
+import type { Newline } from "../shared/newline";
 import type { NonPrintable } from "../shared/non-printable";
 import type { NumericFirst } from "../shared/numeric-first";
+import type { Quote } from "../shared/quote";
 import type { Whitespace } from "../shared/whitespace";
 
 import type { Cdc } from "./cdc";
@@ -30,7 +33,7 @@ import type { Hash } from "./hash";
 import type { HexEscape } from "./hex-escape";
 import type { IdentLike } from "./ident-like";
 import type { Input } from "./input";
-import type { InputHead } from "./input-head";
+import type { InputNext } from "./input-next";
 import type { InputTail1 } from "./input-tail1";
 import type { InputTail2 } from "./input-tail2";
 import type { InputTail3 } from "./input-tail3";
@@ -52,31 +55,31 @@ export interface InputScanner<
 > extends InputLocation {
   /**
    * The {@link InputScanner.is} type-guard method determines whether input
-   * `head` is the specifier code point.
+   * `next` is the specifier code point.
    */
   is<TPoint extends CodePoint>(
-    head: InputHead,
+    next: InputNext,
     codePoint: TPoint,
-  ): head is InputHead<TPoint>;
+  ): next is InputNext<TPoint>;
 
   /**
    * The {@link InputScanner.isCdc} type-guard method determines whether
    * this scanner is positioned at the start of `<CDC-token>`.
    */
-  isCdc(head: InputHead<HyphenMinus>): this is InputScanner<Input<Cdc>>;
+  isCdc(next: InputNext<HyphenMinus>): this is InputScanner<Input<Cdc>>;
 
   /**
    * The {@link InputScanner.isCdo} type-guard method determines whether
    * this scanner is positioned at the start of `<CDO-token>`.
    */
-  isCdo(head: InputHead<LessThanSign>): this is InputScanner<Input<Cdo>>;
+  isCdo(next: InputNext<LessThanSign>): this is InputScanner<Input<Cdo>>;
 
   /**
    * The {@link InputScanner.isCommentEnd} type-guard method determines
    * whether this scanner is positioned at the start of `*\/` sequence.
    */
   isCommentEnd(
-    head: InputHead<Asterisk>,
+    next: InputNext<Asterisk>,
   ): this is InputScanner<Input<CommentEnd>>;
 
   /**
@@ -84,21 +87,27 @@ export interface InputScanner<
    * whether this scanner is positioned at the start of `/*` sequence.
    */
   isCommentStart(
-    head: InputHead<Solidus>,
+    next: InputNext<Solidus>,
   ): this is InputScanner<Input<CommentStart>>;
 
   /**
    * The {@link InputScanner.isDigit} type-guard method determines whether this
    * scanner is positioned at the `<digit>` code point.
    */
-  isDigit(head: InputHead): this is InputScanner<Input<[Digit]>>;
+  isDigit(next: InputNext): this is InputScanner<Input<[Digit]>>;
+
+  /**
+   * The {@link InputScanner.isEof} type-guard method determines whether
+   * this scanner is positioned at the EOF.
+   */
+  isEof(next: InputNext): next is InputNext<Eof>;
 
   /**
    * The {@link InputScanner.isEscape} type-guard method determines whether
    * this scanner is positioned at a valid escape sequence.
    */
   isEscape(
-    head: InputHead<ReverseSolidus>,
+    next: InputNext<ReverseSolidus>,
   ): this is InputScanner<Input<Escape>>;
 
   /**
@@ -106,80 +115,92 @@ export interface InputScanner<
    * this scanner is positioned at a numeric exponent.
    */
   isExponent(
-    head: InputHead<LatinLetterE>,
+    next: InputNext<LatinLetterE>,
   ): this is InputScanner<Input<Exponent>>;
 
   /**
    * The {@link InputScanner.isHash} type-guard method determines whether this
    * scanner is positioned at the start of a `<hash-token>`.
    */
-  isHash(head: InputHead<NumberSign>): this is InputScanner<Input<Hash>>;
+  isHash(next: InputNext<NumberSign>): this is InputScanner<Input<Hash>>;
 
   /**
    * The {@link InputScanner.isHexDigit} type-guard method determines whether
    * this scanner is positioned at the `<hex-digit>` code point.
    */
-  isHexDigit(head: InputHead): this is InputScanner<Input<[HexDigit]>>;
+  isHexDigit(next: InputNext): this is InputScanner<Input<[HexDigit]>>;
 
   /**
    * The {@link InputScanner.isHexEscape} type-guard method determines whether
    * this scanner is positioned at the start of hex-escape sequence.
    */
-  isHexEscape(head: ReverseSolidus): this is InputScanner<Input<HexEscape>>;
+  isHexEscape(next: ReverseSolidus): this is InputScanner<Input<HexEscape>>;
 
   /**
    * The {@link InputScanner.isIdent} type-guard method determines whether this
    * scanner is positioned at the `<ident>` code point.
    */
-  isIdent(head: InputHead): this is InputScanner<Input<[Ident]>>;
+  isIdent(next: InputNext): this is InputScanner<Input<[Ident]>>;
 
   /**
    * The {@link InputScanner.isIdentLike} type-guard method determines whether
    * this scanner is positioned at the start of indent-like sequence.
    */
   isIdentLike(
-    head: InputHead<IdentLikeFirst>,
+    next: InputNext<IdentLikeFirst>,
   ): this is InputScanner<Input<IdentLike>>;
 
   /**
    * The {@link InputScanner.isIdentStart} type-guard method determines whether
    * this scanner is positioned at the `<indent-start>` code point.
    */
-  isIdentStart(head: InputHead): this is InputScanner<Input<[IdentStart]>>;
+  isIdentStart(next: InputNext): this is InputScanner<Input<[IdentStart]>>;
+
+  /**
+   * The {@link InputScanner.isNewline} type-guard method determines whether
+   * this scanner is positioned at the line terminator.
+   */
+  isNewline(next: InputNext): next is InputNext<Newline>;
 
   /**
    * The {@link InputScanner.isNonPrintable} type-guard method determines
    * whether this scanner is positioned at the `<non-printable>` code point.
    */
-  isNonPrintable(head: InputHead): this is InputScanner<Input<[NonPrintable]>>;
+  isNonPrintable(next: InputNext): this is InputScanner<Input<[NonPrintable]>>;
 
   /**
    * The {@link InputScanner.isNumeric} type-guard method determines whether
    * this scanner is positioned at the start of numeric token.
    */
   isNumeric(
-    head: InputHead<NumericFirst>,
+    next: InputNext<NumericFirst>,
   ): this is InputScanner<Input<Numeric>>;
+
+  /**
+   * The {@link InputScanner.isQuote} type-guard method determines whether
+   * this scanner is positioned at the quote symbol.
+   */
+  isQuote(next: InputNext): next is InputNext<Quote>;
 
   /**
    * The {@link InputScanner.isUnicodeRange} type-guard method determines
    * whether this scanner is positioned at the start of `<unicode-range>` token.
    */
   isUnicodeRange(
-    head: InputHead<LatinLetterU>,
+    next: InputNext<LatinLetterU>,
   ): this is InputScanner<Input<UnicodeRange>>;
 
   /**
    * The {@link InputScanner.isUrl} type-guard method determines whether
    * this scanner is positioned at the start of url-like token.
    */
-  isUrl(head: InputHead<LatinLetterU>): this is InputScanner<Input<Url>>;
+  isUrl(next: InputNext<LatinLetterU>): this is InputScanner<Input<Url>>;
 
   /**
    * The {@link InputScanner.isWhitespace} type-guard method determines whether
    * this scanner is positioned at the `<whitespace>` code point.
    */
-  isWhitespace(head: InputHead): this is InputScanner<Input<[Whitespace]>>;
+  isWhitespace(next: InputNext): this is InputScanner<Input<[Whitespace]>>;
 
   /**
    * The {@link InputScanner.(lookahead:1)} method returns the proven code
@@ -189,7 +210,7 @@ export interface InputScanner<
    *
    * @returns The upcoming {@link @positron/unicode#CodePoint} at offset `0`.
    */
-  lookahead(nth?: 0): InputHead<TInput[0]>;
+  next(nth?: 0): InputNext<TInput[0]>;
 
   /**
    * The {@link InputScanner.(lookahead:2)} method returns the proven code
@@ -199,7 +220,7 @@ export interface InputScanner<
    *
    * @returns The upcoming {@link @positron/unicode#CodePoint} at offset `1`.
    */
-  lookahead(nth: 1): TInput[1];
+  next(nth: 1): TInput[1];
 
   /**
    * The {@link InputScanner.(lookahead:3)} method returns the proven code
@@ -209,7 +230,7 @@ export interface InputScanner<
    *
    * @returns The upcoming {@link @positron/unicode#CodePoint} at offset `2`.
    */
-  lookahead(nth: 2): TInput[2];
+  next(nth: 2): TInput[2];
 
   /**
    * The {@link InputScanner.(lookahead:4)} method returns the code point at
@@ -219,7 +240,7 @@ export interface InputScanner<
    *
    * @returns The {@link @positron/unicode#CodePoint} at offset `nth`.
    */
-  lookahead(nth: number): CodePoint;
+  next(nth: number): CodePoint;
 
   /**
    * The {@link InputScanner.(skip:1)} method consumes `1` code point.
