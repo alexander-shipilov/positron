@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+export type * from "./character/code-point-character";
 export type * from "./token-factory/token-factory";
 export type * from "./token-kind/token-kind";
 export type * from "./token-kind/token-kind-at-keyword";
@@ -73,6 +74,7 @@ export type * from "./token/value-token";
 export type * from "./token/whitespace-token";
 
 export * from "./character/character";
+export * from "./character/generic-character";
 export * from "./code-point/code-point-stream";
 export * from "./error/parser-error";
 export * from "./input-stream/input-stream";

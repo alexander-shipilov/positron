@@ -1,12 +1,11 @@
-import { GenericCharacter } from "@positron/unicode";
-
 import { CharacterClassifier } from "./character-classifier";
+import { GenericCharacter } from "./generic-character";
 
 const { MASKS } = CharacterClassifier;
 
 /**
  * The {@link Character} class extends
- * {@link @positron/unicode#GenericCharacter} with lazily computed CSS Syntax
+ * {@link GenericCharacter} with lazily computed CSS Syntax
  * character classification flags.
  *
  * @public

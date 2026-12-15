@@ -1,8 +1,7 @@
 # `@positron/unicode`
 
-Nominal Unicode `CodePoint` types, `Character` / `GenericCharacter`
-wrappers, UTF-16 scalar utilities, and bitmask `Classifier` lookup tables for
-lexers and parsers.
+Nominal Unicode `CodePoint` types, UTF-16 scalar utilities, and bitmask
+`Classifier` lookup tables for lexers and parsers.
 
 ## CodePoint
 

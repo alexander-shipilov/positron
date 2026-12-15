@@ -2,17 +2,15 @@
   "private": false,
   "name": "@positron/unicode",
   "version": "0.0.1",
-  "description": "Unicode code point nominal types, UTF-16 utilities, and sequential code point stream",
   "license": "MIT",
   "author": "Alexander Shipilov <alexander.shipilov@gmail.com>",
   "repository": "git@github.com:alexander-shipilov/positron.git",
+  "description": "Nominal Unicode code point types, UTF-16 utilities, and bitmask classifier tables",
   "keywords": [
-    "character",
     "code-point",
     "javascript",
     "lexer",
     "positron",
-    "stream",
     "typescript",
     "unicode",
     "utf-16"

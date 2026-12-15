@@ -43,6 +43,15 @@ export default defineConfig(
           typed: false,
         },
       ],
+      "jsdoc/lines-before-block": [
+        "error",
+        {
+          checkBlockStarts: false,
+          ignoreSameLine: true,
+          ignoreSingleLines: false,
+          lines: 1,
+        },
+      ],
       "jsdoc/no-types": "error",
       "jsdoc/require-jsdoc": "off",
       "jsdoc/require-param": [
