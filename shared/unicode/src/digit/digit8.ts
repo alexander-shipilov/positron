@@ -10,9 +10,9 @@ import { DIGIT_EIGHT } from "../ascii/digit-eight";
 export type Digit8 = DigitEight;
 
 /**
- * The {@link DIGIT8} constant is an alias for {@link DIGIT_EIGHT} (`U+0038`
+ * The {@link DIGIT_8} constant is an alias for {@link DIGIT_EIGHT} (`U+0038`
  * DIGIT EIGHT, `8`).
  *
  * @public
  */
-export const DIGIT8: Digit8 = DIGIT_EIGHT;
+export const DIGIT_8: Digit8 = DIGIT_EIGHT;

@@ -5,6 +5,7 @@
  * @public
  */
 export type HashType = "id" | "unrestricted";
+
 /**
  * The {@link HASH_TYPE} constant defines frozen flag literals for
  * {@link HashToken}.

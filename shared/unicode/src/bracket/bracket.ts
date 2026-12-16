@@ -1,5 +1,5 @@
-import type { LBracket } from "./l-bracket";
-import type { RBracket } from "./r-bracket";
+import type { BracketL } from "./bracket-l";
+import type { BracketR } from "./bracket-r";
 
 /**
  * The {@link Bracket} type represents a union of opening and closing bracket
@@ -7,4 +7,4 @@ import type { RBracket } from "./r-bracket";
  *
  * @public
  */
-export type Bracket = LBracket | RBracket;
+export type Bracket = BracketL | BracketR;

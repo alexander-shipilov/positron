@@ -10,9 +10,9 @@ import { DIGIT_SEVEN } from "../ascii/digit-seven";
 export type Digit7 = DigitSeven;
 
 /**
- * The {@link DIGIT7} constant is an alias for {@link DIGIT_SEVEN} (`U+0037`
+ * The {@link DIGIT_7} constant is an alias for {@link DIGIT_SEVEN} (`U+0037`
  * DIGIT SEVEN, `7`).
  *
  * @public
  */
-export const DIGIT7: Digit7 = DIGIT_SEVEN;
+export const DIGIT_7: Digit7 = DIGIT_SEVEN;

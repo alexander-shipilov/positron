@@ -10,9 +10,9 @@ import { DIGIT_ZERO } from "../ascii/digit-zero";
 export type Digit0 = DigitZero;
 
 /**
- * The {@link DIGIT0} constant is an alias for {@link DIGIT_ZERO} (`U+0030`
+ * The {@link DIGIT_0} constant is an alias for {@link DIGIT_ZERO} (`U+0030`
  * DIGIT ZERO, `0`).
  *
  * @public
  */
-export const DIGIT0: Digit0 = DIGIT_ZERO;
+export const DIGIT_0: Digit0 = DIGIT_ZERO;

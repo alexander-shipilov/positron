@@ -10,9 +10,9 @@ import { DIGIT_FIVE } from "../ascii/digit-five";
 export type Digit5 = DigitFive;
 
 /**
- * The {@link DIGIT5} constant is an alias for {@link DIGIT_FIVE} (`U+0035`
+ * The {@link DIGIT_5} constant is an alias for {@link DIGIT_FIVE} (`U+0035`
  * DIGIT FIVE, `5`).
  *
  * @public
  */
-export const DIGIT5: Digit5 = DIGIT_FIVE;
+export const DIGIT_5: Digit5 = DIGIT_FIVE;

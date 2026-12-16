@@ -10,9 +10,9 @@ import { DIGIT_TWO } from "../ascii/digit-two";
 export type Digit2 = DigitTwo;
 
 /**
- * The {@link DIGIT2} constant is an alias for {@link DIGIT_TWO} (`U+0032`
+ * The {@link DIGIT_2} constant is an alias for {@link DIGIT_TWO} (`U+0032`
  * DIGIT TWO, `2`).
  *
  * @public
  */
-export const DIGIT2: Digit2 = DIGIT_TWO;
+export const DIGIT_2: Digit2 = DIGIT_TWO;
