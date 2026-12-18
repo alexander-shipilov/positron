@@ -148,25 +148,26 @@ powersOfTwo(); // 64
 
 ## Stream
 
-The `Stream` interface represents a sequential reader that consumes items one
-by one (`consume()`) with non-destructive, cached multi-item lookahead
-(`lookahead(nth)`) and `Iterable` support (`[item, index]` entries). `null`
-signals end-of-stream (EOF), while `undefined` indicates an out-of-range
-lookahead index.
+The `Stream` interface represents a sequential reader that reads items one by
+one (`read()`) with non-destructive, cached multi-item lookahead
+(`lookahead(nth)`) and `Iterable` support (`[item, index]` entries). End of
+stream is modeled as a regular stream item matched by the `isEnd` type guard
+(`TypeGuard<TItem, TEnd>`).
+
+`size` tracks the total number of items returned by `read()`, counting the
+first terminal end item once. Subsequent reads repeat that terminal item
+without increasing `size`. Passing a non-unsigned 32-bit integer offset to
+`lookahead(nth)` throws a `RangeError`.
 
 Two implementations are provided:
 
-- `GenericStream` — wraps a sequential reader function `() => TItem | null`
-  and privately instantiates `options.Cache` (`StreamCacheClass<TItem>`,
-  defaults to `ArrayRingBuffer`) with `options.cache`
-  (`StreamCacheOptions`, `{ size?, growthStrategy? }`, defaulting to
-  `size: 16` and `growthStrategy: growth(exponential(1.5))`).
-- `AbstractStream` — subclassable base extending `GenericStream` where
-  subclasses implement `protected abstract next()`.
-
-`ArrayRingBuffer` satisfies `StreamCache` directly without adapters or EOF
-sentinels, storing only fetched `StreamItem` values while `GenericStream`
-tracks EOF internally.
+- `AbstractStream` — subclassable base implementing `Stream` over a
+  `StreamCache` (`options.Cache`, defaulting to `ArrayRingBuffer`, configured
+  via `options.cache` with default `size: 16` and
+  `growthStrategy: growth(exponential(1.5))`), where subclasses provide
+  `public abstract readonly isEnd` and `protected abstract readonly next`.
+- `GenericStream` — concrete subclass of `AbstractStream` accepting `next`,
+  `isEnd`, and optional `options`.
 
 ```ts
 import {
@@ -179,8 +180,9 @@ import {
 const source = ["a", "b", "c"];
 let index = 0;
 
-const stream = new GenericStream(
+const stream = new GenericStream<string | null, null>(
   () => (index < source.length ? source[index++] : null),
+  (item): item is null => item === null,
   {
     Cache: ArrayRingBuffer,
     cache: {
@@ -191,15 +193,16 @@ const stream = new GenericStream(
 );
 
 stream.lookahead(); // "a"
-stream.lookahead(1); // "b" (cached; source is not re-read on consume)
-stream.consume(); // "a"
-stream.consume(); // "b"
-stream.consume(); // "c"
-stream.consume(); // null
+stream.lookahead(1); // "b" (cached; source is not re-read on read)
+stream.read(); // "a"
+stream.read(); // "b"
+stream.read(); // "c"
+stream.read(); // null
+stream.size; // 4
 
 // Iterate with zero-based indices
-for (const [item, index] of stream) {
-  console.log(item, index);
+for (const [item, itemIndex] of stream) {
+  console.log(item, itemIndex);
 }
 ```
 
@@ -213,16 +216,17 @@ import { describe } from "@jest/globals";
 import { testStream, testStreamCache } from "@positron/data-structures";
 
 describe("CustomStream", () => {
-  testStream(
-  (items) => new CustomStream(items),
-    (count) => Array.from({ length: count }, (_, index) => index),
+  testStream<string | null, null>(
+  (items, end) => new CustomStream(items, end),
+  (count) => Array.from({ length: count }, (_, index) => String(index)),
+  null,
   );
 });
 
 describe("CustomStreamCache", () => {
   testStreamCache(
   () => new CustomStreamCache(),
-    (count) => Array.from({ length: count }, (_, index) => index),
+  (count) => Array.from({ length: count }, (_, index) => index),
   );
 });
 ```

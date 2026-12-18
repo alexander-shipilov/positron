@@ -23,6 +23,9 @@ export default rules({
         "private-method",
         "unknown",
       ],
+      newlinesBetween: 1,
+      newlinesBetweenOverloadSignatures: 1,
+      newlinesInside: 1,
     },
   ],
 });

@@ -5,6 +5,7 @@ import { AbstractResizable } from "./abstract-resizable";
 
 interface Dimensions {
   readonly height: number;
+
   readonly width: number;
 }
 

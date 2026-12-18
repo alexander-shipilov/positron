@@ -9,6 +9,8 @@ export default rules({
         "property",
         "method",
       ],
+      newlinesBetween: 1,
+      newlinesInside: 1,
     },
   ],
 });

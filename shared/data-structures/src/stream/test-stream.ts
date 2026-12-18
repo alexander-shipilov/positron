@@ -11,151 +11,168 @@ import type { TestStreamItemsFactory } from "./test-stream-items-factory";
  *
  * @typeParam TItem - The type of items yielded by the stream under test.
  *
+ * @typeParam TEnd - The subtype of `TItem` representing the terminal end item.
+ *
  * @param createStream - Factory function producing a {@link Stream} seeded
- * with the given items.
+ * with `items` and terminated by `end`.
  *
  * @param createItems - Factory function producing an array of `count`
- * distinct `TItem` elements.
+ * distinct non-terminal `TItem` elements.
+ *
+ * @param end - The terminal end item yielded at the end of the stream.
  *
  * @public
  */
-export function testStream<TItem extends StreamItem>(
-  createStream: TestStreamFactory<TItem>,
+export function testStream<
+  TItem extends StreamItem,
+  TEnd extends TItem = TItem,
+>(
+  createStream: TestStreamFactory<TItem, TEnd>,
   createItems: TestStreamItemsFactory<TItem>,
+  end: TEnd,
 ): void {
-  describe("interface Stream<TItem>", () => {
-    describe(".count", () => {
-      it("should start at `0` before any item is consumed", () => {
-        const stream = createStream(createItems(2));
+  describe("interface Stream<TItem, TEnd>", () => {
+    describe(".isEnd", () => {
+      it("should return `false` for non-terminal items and `true` for \
+          `end`", () => {
+        const [a, b] = createItems(2);
+        const stream = createStream([a, b], end);
 
-        expect(stream.count).toBe(0);
-      });
-
-      it("should increment on each `.consume()` and stop advancing after \
-          EOF", () => {
-        const items = createItems(2);
-        const stream = createStream(items);
-
-        expect(stream.consume()).toBe(items[0]);
-        expect(stream.count).toBe(1);
-
-        expect(stream.consume()).toBe(items[1]);
-        expect(stream.count).toBe(2);
-
-        expect(stream.consume()).toBeNull();
-        expect(stream.count).toBe(2);
-
-        expect(stream.consume()).toBeNull();
-        expect(stream.count).toBe(2);
-      });
-
-      it("should not change on `.lookahead()`", () => {
-        const items = createItems(2);
-        const stream = createStream(items);
-
-        stream.lookahead(1);
-        expect(stream.count).toBe(0);
-
-        stream.consume();
-        expect(stream.count).toBe(1);
+        expect(stream.isEnd(a)).toBe(false);
+        expect(stream.isEnd(b)).toBe(false);
+        expect(stream.isEnd(end)).toBe(true);
       });
     });
 
-    describe(".consume()", () => {
-      it("should return `null` immediately if the stream is empty", () => {
-        const stream = createStream(createItems(0));
+    describe(".size", () => {
+      it("should start at `0` before any item is read", () => {
+        const stream = createStream(createItems(2), end);
 
-        expect(stream.consume()).toBeNull();
-        expect(stream.consume()).toBeNull();
+        expect(stream.size).toBe(0);
       });
 
-      it("should yield items sequentially and return `null` at the end", () => {
+      it("should count the first terminal end item once and stop growing \
+          afterward", () => {
+        const items = createItems(2);
+        const stream = createStream(items, end);
+
+        expect(stream.read()).toBe(items[0]);
+        expect(stream.size).toBe(1);
+
+        expect(stream.read()).toBe(items[1]);
+        expect(stream.size).toBe(2);
+
+        expect(stream.read()).toBe(end);
+        expect(stream.size).toBe(3);
+
+        expect(stream.read()).toBe(end);
+        expect(stream.size).toBe(3);
+      });
+
+      it("should count the first terminal end item even after \
+          `.lookahead(nth)`", () => {
+        const items = createItems(1);
+        const stream = createStream(items, end);
+
+        expect(stream.lookahead(1)).toBe(end);
+        expect(stream.size).toBe(0);
+
+        expect(stream.read()).toBe(items[0]);
+        expect(stream.size).toBe(1);
+
+        expect(stream.read()).toBe(end);
+        expect(stream.size).toBe(2);
+
+        expect(stream.read()).toBe(end);
+        expect(stream.size).toBe(2);
+      });
+    });
+
+    describe(".read()", () => {
+      it("should yield `end` immediately if the stream has no items", () => {
+        const stream = createStream(createItems(0), end);
+
+        expect(stream.read()).toBe(end);
+        expect(stream.read()).toBe(end);
+      });
+
+      it("should yield items sequentially and repeat `end` afterward", () => {
         const items = createItems(3);
         const [a, b, c] = items;
-        const stream = createStream(items);
+        const stream = createStream(items, end);
 
-        expect(stream.consume()).toBe(a);
-        expect(stream.consume()).toBe(b);
-        expect(stream.consume()).toBe(c);
-        expect(stream.consume()).toBeNull();
-        expect(stream.consume()).toBeNull();
+        expect(stream.read()).toBe(a);
+        expect(stream.read()).toBe(b);
+        expect(stream.read()).toBe(c);
+        expect(stream.read()).toBe(end);
+        expect(stream.read()).toBe(end);
       });
     });
 
     describe(".lookahead(nth?)", () => {
-      it("should return `null` if the stream is empty", () => {
-        const stream = createStream(createItems(0));
+      it("should return `end` if the stream has no items", () => {
+        const stream = createStream(createItems(0), end);
 
-        expect(stream.lookahead()).toBeNull();
-        expect(stream.lookahead(0)).toBeNull();
-        expect(stream.lookahead(2)).toBeNull();
+        expect(stream.lookahead()).toBe(end);
+        expect(stream.lookahead(0)).toBe(end);
+        expect(stream.lookahead(2)).toBe(end);
       });
 
-      it("should default `nth` to `0` and not advance the cursor", () => {
+      it("should default `nth` to `0` and preserve unread items after \
+          peeking past `end`", () => {
         const items = createItems(2);
         const [a, b] = items;
-        const stream = createStream(items);
+        const stream = createStream(items, end);
 
+        expect(stream.lookahead(5)).toBe(end);
         expect(stream.lookahead()).toBe(a);
-        expect(stream.lookahead()).toBe(a);
-        expect(stream.consume()).toBe(a);
-        expect(stream.lookahead()).toBe(b);
-        expect(stream.consume()).toBe(b);
-        expect(stream.lookahead()).toBeNull();
-      });
-
-      it("should return the unconsumed item at offset `nth` without advancing \
-          the cursor", () => {
-        const items = createItems(3);
-        const [a, b, c] = items;
-        const stream = createStream(items);
-
-        expect(stream.lookahead(0)).toBe(a);
         expect(stream.lookahead(1)).toBe(b);
-        expect(stream.lookahead(2)).toBe(c);
-        expect(stream.lookahead(3)).toBeNull();
+        expect(stream.lookahead(2)).toBe(end);
 
-        expect(stream.consume()).toBe(a);
+        expect(stream.read()).toBe(a);
         expect(stream.lookahead(0)).toBe(b);
-        expect(stream.lookahead(1)).toBe(c);
-        expect(stream.lookahead(2)).toBeNull();
+        expect(stream.read()).toBe(b);
+        expect(stream.lookahead(0)).toBe(end);
+        expect(stream.read()).toBe(end);
+        expect(stream.lookahead(0)).toBe(end);
+        expect(stream.lookahead(3)).toBe(end);
       });
 
-      it("should return `undefined` if `nth` is `NaN`, negative, or non-integer", () => {
-        const stream = createStream(createItems(2));
+      it("should throw `RangeError` if `nth` is negative, fractional, \
+          `NaN`, or `Infinity`", () => {
+        const stream = createStream(createItems(2), end);
 
-        expect(stream.lookahead(-1)).toBeUndefined();
-        expect(stream.lookahead(-0.1)).toBeUndefined();
-        expect(stream.lookahead(1.5)).toBeUndefined();
-        expect(stream.lookahead(Number.NaN)).toBeUndefined();
+        expect(() => stream.lookahead(-1)).toThrow(RangeError);
+        expect(() => stream.lookahead(-0.1)).toThrow(RangeError);
+        expect(() => stream.lookahead(1.5)).toThrow(RangeError);
+        expect(() => stream.lookahead(Number.NaN)).toThrow(RangeError);
+        expect(() => stream.lookahead(Number.POSITIVE_INFINITY)).toThrow(
+          RangeError,
+        );
       });
     });
 
-    describe("[Symbol.iterator]()", () => {
-      it("should yield `[item, index]` entries until `null` and return `null` \
-          on completion", () => {
+    describe(".[Symbol.iterator]()", () => {
+      it("should yield `[item, index]` entries and complete with \
+          `[end, index]`", () => {
         const items = createItems(3);
-        const stream = createStream(items);
-        const collected: [TItem, number][] = [];
-
-        for (const entry of stream) {
-          collected.push(entry);
-        }
-
-        expect(collected).toEqual([
-          [items[0], 0],
-          [items[1], 1],
-          [items[2], 2],
-        ]);
-        expect(stream.count).toBe(3);
-      });
-
-      it("should complete immediately with `null` if the stream is \
-          empty", () => {
-        const stream = createStream(createItems(0));
+        const stream = createStream(items, end);
         const iterator = stream[Symbol.iterator]();
 
-        expect(iterator.next()).toEqual({ done: true, value: null });
+        expect(iterator.next()).toEqual({ done: false, value: [items[0], 0] });
+        expect(iterator.next()).toEqual({ done: false, value: [items[1], 1] });
+        expect(iterator.next()).toEqual({ done: false, value: [items[2], 2] });
+        expect(iterator.next()).toEqual({ done: true, value: [end, 3] });
+        expect(iterator.next()).toEqual({ done: true, value: [end, 3] });
+        expect(stream.size).toBe(4);
+      });
+
+      it("should complete immediately with `[end, 0]` if empty", () => {
+        const stream = createStream(createItems(0), end);
+        const iterator = stream[Symbol.iterator]();
+
+        expect(iterator.next()).toEqual({ done: true, value: [end, 0] });
+        expect(stream.size).toBe(1);
       });
     });
   });

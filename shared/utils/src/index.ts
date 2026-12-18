@@ -47,7 +47,6 @@ export type * from "./symbol/is-unique-symbol";
 export type * from "./type/type-bigint";
 export type * from "./type/type-boolean";
 export type * from "./type/type-function";
-export type * from "./type/type-guard";
 export type * from "./type/type-null";
 export type * from "./type/type-number";
 export type * from "./type/type-object";
@@ -70,7 +69,9 @@ export type * from "./utility/non-abstract";
 export type * from "./utility/non-optional";
 export type * from "./utility/optional";
 export type * from "./utility/partial-optional";
+export type * from "./utility/predicate";
 export type * from "./utility/required-non-optional";
+export type * from "./utility/type-guard";
 
 export * from "./array/is-array";
 export * from "./array/is-array-like";

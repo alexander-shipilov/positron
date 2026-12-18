@@ -4,7 +4,7 @@ import type { StreamItem } from "./stream-item";
 
 /**
  * The {@link StreamOptions} interface represents optional configuration for
- * {@link GenericStream}.
+ * {@link AbstractStream} and {@link GenericStream}.
  *
  * @typeParam TItem - The type of items yielded by the stream.
  *

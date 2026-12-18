@@ -1,4 +1,4 @@
-import type { TypeGuard } from "../type/type-guard";
+import type { TypeGuard } from "../utility/type-guard";
 import { never } from "../never/never";
 
 import type { AssertMessage } from "./assert-message";
@@ -46,6 +46,7 @@ export function assert<TValue, TExpected extends TValue>(
   predicate: TypeGuard<TValue, TExpected>,
   message?: AssertMessage<TValue>,
 ): TExpected;
+
 /**
  * The {@link (assert:2)} function asserts whether the passed `value` satisfies
  * the specified `predicate`. Returns the `value` if the assertion passes, or
@@ -87,6 +88,7 @@ export function assert<TValue>(
   predicate: (actual: TValue) => boolean,
   message?: AssertMessage<TValue>,
 ): TValue;
+
 export function assert(
   value: unknown,
   predicate: (actual: unknown) => boolean,

@@ -1,19 +1,11 @@
-import type { Nullish } from "@positron/utils";
+import type { StreamItem } from "./stream-item";
 
 /**
- * The {@link StreamNext} type represents a function that reads the next
- * item from the source and advances its internal position.
+ * The {@link StreamNext} type represents a function that reads the next item
+ * from a sequential source and advances its position.
  *
- * @remarks
- * Once the end of the source is reached, subsequent calls to this function
- * should continue returning `null` without throwing.
- * Implementations do not need to handle lookahead buffering.
- *
- * @typeParam TItem - The type of items yielded by the function.
- *
- * @returns The next item from the source, or `null` if the end has been
- * reached.
+ * @typeParam TItem - The type of items yielded by the source.
  *
  * @public
  */
-export type StreamNext<TItem> = () => Nullish<TItem>;
+export type StreamNext<TItem extends StreamItem> = () => TItem;

@@ -2,7 +2,7 @@ import type { StreamItem } from "./stream-item";
 
 /**
  * The {@link StreamCache} interface represents a FIFO lookahead cache storing
- * fetched, unconsumed {@link StreamItem} values without EOF sentinels.
+ * fetched, unread items.
  *
  * @typeParam TItem - The type of cached stream items.
  *

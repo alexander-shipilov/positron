@@ -3,18 +3,22 @@ import type { StreamItem } from "./stream-item";
 
 /**
  * The {@link TestStreamFactory} type represents a factory function used by
- * {@link testStream} to instantiate a {@link Stream} implementation seeded
- * with the provided `items`.
+ * {@link testStream} to instantiate a {@link Stream} seeded with non-terminal
+ * `items` and terminated by `end`.
  *
  * @typeParam TItem - The type of items yielded by the stream under test.
  *
- * @param items - The ordered sequence of items the created stream must yield
- * before returning `null`.
+ * @typeParam TEnd - The subtype of `TItem` representing the terminal end item.
  *
- * @returns A fresh {@link Stream} instance initialized with `items`.
+ * @param items - The ordered sequence of non-terminal items.
+ *
+ * @param end - The terminal end item yielded once `items` are exhausted.
+ *
+ * @returns A fresh {@link Stream} instance initialized with `items` and `end`.
  *
  * @public
  */
-export type TestStreamFactory<TItem extends StreamItem> = (
-  items: readonly TItem[],
-) => Stream<TItem>;
+export type TestStreamFactory<
+  TItem extends StreamItem,
+  TEnd extends TItem = TItem,
+> = (items: readonly TItem[], end: TEnd) => Stream<TItem, TEnd>;

@@ -1,4 +1,4 @@
-import type { TypeGuard } from "../type/type-guard";
+import type { TypeGuard } from "../utility/type-guard";
 
 /**
  * The {@link isArrayOf} type-guard function determines whether the passed

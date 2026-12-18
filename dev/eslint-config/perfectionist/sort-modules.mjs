@@ -22,6 +22,9 @@ export default rules({
         "export-class",
         "export-function",
       ],
+      newlinesBetween: 1,
+      newlinesBetweenOverloadSignatures: 1,
+      newlinesInside: 1,
     },
   ],
 });
