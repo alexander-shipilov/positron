@@ -33,7 +33,7 @@ export class ApiDocumenterPlugin implements IHeftTaskPlugin<ApiDocumenterPluginO
     options: ApiDocumenterPluginOptions = {},
   ): void {
     taskSession.hooks.run.tapPromise(
-      "api-documenter-md-plugin",
+      "api-documenter-plugin",
       async (): Promise<void> => {
         const projectFolder: string = heftConfiguration.buildFolderPath;
 

@@ -78,10 +78,12 @@ export class TermSet<TItem extends Lowercase<string>>
    * @returns `true` if `value` is found.
    */
   public has(value: string): value is TItem;
+
   /**
    * {@inheritDoc @positron/utils#SetLike.has}
    */
   public has(value: TItem): boolean;
+
   public has(value: string): boolean {
     return (this.#terms as ReadonlySet<string>).has(value);
   }

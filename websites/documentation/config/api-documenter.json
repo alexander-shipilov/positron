@@ -1,0 +1,14 @@
+{
+  "$schema": "../node_modules/@positron/heft-api-documenter-plugin/dist/cjs/schemas/api-documenter.schema.json",
+  "outputTarget": "markdown",
+  "outputFolder": "docs/api",
+  "scope": "dependencies",
+  "cleanByPackagePrefix": false,
+  "writeRootIndex": true,
+  "plugins": [
+    {
+      "packageName": "@positron/api-documenter-docusaurus-plugin",
+      "enabledFeatureNames": ["docusaurus-markdown"]
+    }
+  ]
+}

@@ -6,17 +6,12 @@
  */
 export interface DocumenterPluginEntry {
   /**
-   * Optional plugin-specific configuration object.
+   * The feature names exported by the plugin manifest to enable.
    */
-  readonly options?: Record<string, unknown>;
+  readonly enabledFeatureNames: readonly string[];
 
   /**
    * The npm package name exporting the plugin manifest.
    */
   readonly packageName: string;
-
-  /**
-   * The plugin name declared in the plugin manifest.
-   */
-  readonly pluginName: string;
 }

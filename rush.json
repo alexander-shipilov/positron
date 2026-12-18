@@ -568,12 +568,10 @@
     }
     */
     /** web */
-    /*
     {
       "packageName": "@positron/documentation-website",
       "projectFolder": "websites/documentation",
       "shouldPublish": false
     }
-    */
   ],
 }

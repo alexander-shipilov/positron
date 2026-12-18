@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/heft.schema.json",
+  "phasesByName": {
+    "docs": {
+      "tasksByName": {
+        "api-documenter": {
+          "taskPlugin": {
+            "pluginName": "api-documenter-plugin",
+            "pluginPackage": "@positron/heft-api-documenter-plugin"
+          }
+        }
+      }
+    }
+  }
+}

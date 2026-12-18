@@ -2,7 +2,7 @@ import type { DocumenterScope } from "../config/documenter-scope";
 
 /**
  * The {@link ApiDocumenterPluginOptions} interface defines task options
- * passed to `api-documenter-md-plugin` in `heft.json`.
+ * passed to `api-documenter-plugin` in `heft.json`.
  *
  * @public
  */

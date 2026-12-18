@@ -31,8 +31,11 @@ import type { ApiDocumenterRunnerOptions } from "./api-documenter-runner-options
  */
 export class ApiDocumenterRunner {
   readonly #config: ApiDocumenterConfigData;
+
   readonly #projectFolder: string;
+
   readonly #rigConfig: IRigConfig | undefined;
+
   readonly #terminal: ITerminal;
 
   /**
@@ -281,6 +284,7 @@ export class ApiDocumenterRunner {
 
     await JsonFile.saveAsync(
       {
+        newlineKind: "lf",
         outputTarget: this.#config.outputTarget ?? "markdown",
         plugins: resolvedPlugins,
       },
@@ -308,7 +312,11 @@ export class ApiDocumenterRunner {
       }
 
       if (scope === "dependencies") {
-        candidates = Array.from(currentProject.dependencyProjects);
+        const directDeps = currentProject.packageJson.dependencies ?? {};
+
+        candidates = Array.from(currentProject.dependencyProjects).filter(
+          (project) => project.packageName in directDeps,
+        );
       } else {
         candidates = this.collectTransitiveDependencies(currentProject);
       }

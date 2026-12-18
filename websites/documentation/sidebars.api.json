@@ -11,34 +11,34 @@
           {
             "items": [
               {
-                "id": "api/spec-formatter.baseformatter.applyquantifier",
-                "label": "applyQuantifier()",
+                "id": "api/data-structures.abstractresizable._constructor_",
+                "label": "constructor",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.baseformatter.formatkey",
-                "label": "formatKey()",
+                "id": "api/data-structures.abstractresizable.maxsize",
+                "label": "maxSize",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.baseformatter.formatpropertykey",
-                "label": "formatPropertyKey()",
+                "id": "api/data-structures.abstractresizable.options",
+                "label": "options",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.baseformatter.formatquantifiedkey",
-                "label": "formatQuantifiedKey()",
+                "id": "api/data-structures.abstractresizable.resize",
+                "label": "resize()",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.baseformatter.formatsymbol",
-                "label": "formatSymbol()",
+                "id": "api/data-structures.abstractresizable.size",
+                "label": "size",
                 "type": "doc"
               }
             ],
-            "label": "BaseFormatter",
+            "label": "AbstractResizable",
             "link": {
-              "id": "api/spec-formatter.baseformatter",
+              "id": "api/data-structures.abstractresizable",
               "type": "doc"
             },
             "type": "category"
@@ -46,44 +46,44 @@
           {
             "items": [
               {
-                "id": "api/spec-formatter.formatter.format",
-                "label": "format()",
+                "id": "api/data-structures.abstractstream._symbol.iterator_",
+                "label": "[Symbol.iterator]()",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.formatter.formatcallable",
-                "label": "formatCallable()",
+                "id": "api/data-structures.abstractstream._constructor_",
+                "label": "constructor",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.formatter.formatentitybody",
-                "label": "formatEntityBody()",
+                "id": "api/data-structures.abstractstream.isend",
+                "label": "isEnd",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.formatter.formatkindprefix",
-                "label": "formatKindPrefix()",
+                "id": "api/data-structures.abstractstream.lookahead",
+                "label": "lookahead()",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.formatter.formatparams",
-                "label": "formatParams()",
+                "id": "api/data-structures.abstractstream.next",
+                "label": "next",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.formatter.formattyped",
-                "label": "formatTyped()",
+                "id": "api/data-structures.abstractstream.read",
+                "label": "read()",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.formatter.formattypeparams",
-                "label": "formatTypeParams()",
+                "id": "api/data-structures.abstractstream.size",
+                "label": "size",
                 "type": "doc"
               }
             ],
-            "label": "Formatter",
+            "label": "AbstractStream",
             "link": {
-              "id": "api/spec-formatter.formatter",
+              "id": "api/data-structures.abstractstream",
               "type": "doc"
             },
             "type": "category"
@@ -91,24 +91,19 @@
           {
             "items": [
               {
-                "id": "api/spec-formatter.qualifiedrefformatter.appendsegment",
-                "label": "appendSegment()",
+                "id": "api/data-structures.arraylinearbuffer._constructor_",
+                "label": "constructor",
                 "type": "doc"
               },
               {
-                "id": "api/spec-formatter.qualifiedrefformatter.collectchain",
-                "label": "collectChain()",
-                "type": "doc"
-              },
-              {
-                "id": "api/spec-formatter.qualifiedrefformatter.format",
-                "label": "format()",
+                "id": "api/data-structures.arraylinearbuffer.reallocate",
+                "label": "reallocate()",
                 "type": "doc"
               }
             ],
-            "label": "QualifiedRefFormatter",
+            "label": "ArrayLinearBuffer",
             "link": {
-              "id": "api/spec-formatter.qualifiedrefformatter",
+              "id": "api/data-structures.arraylinearbuffer",
               "type": "doc"
             },
             "type": "category"
@@ -116,14 +111,945 @@
           {
             "items": [
               {
-                "id": "api/spec-formatter.refformatter.format",
-                "label": "format()",
+                "id": "api/data-structures.arrayringbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.arrayringbuffer.reallocate",
+                "label": "reallocate()",
                 "type": "doc"
               }
             ],
-            "label": "RefFormatter",
+            "label": "ArrayRingBuffer",
             "link": {
-              "id": "api/spec-formatter.refformatter",
+              "id": "api/data-structures.arrayringbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.genericresizable._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.genericresizable.resize",
+                "label": "resize()",
+                "type": "doc"
+              }
+            ],
+            "label": "GenericResizable",
+            "link": {
+              "id": "api/data-structures.genericresizable",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.genericstream._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.genericstream.isend",
+                "label": "isEnd",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.genericstream.next",
+                "label": "next",
+                "type": "doc"
+              }
+            ],
+            "label": "GenericStream",
+            "link": {
+              "id": "api/data-structures.genericstream",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.indexedlinearbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedlinearbuffer.discardfrom",
+                "label": "discardFrom()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedlinearbuffer.read",
+                "label": "read()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedlinearbuffer.size",
+                "label": "size",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedlinearbuffer.update",
+                "label": "update()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedlinearbuffer.write",
+                "label": "write()",
+                "type": "doc"
+              }
+            ],
+            "label": "IndexedLinearBuffer",
+            "link": {
+              "id": "api/data-structures.indexedlinearbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.indexedringbuffer.clear",
+                "label": "clear()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedringbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedringbuffer.dequeue",
+                "label": "dequeue()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedringbuffer.enqueue",
+                "label": "enqueue()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedringbuffer.read",
+                "label": "read()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedringbuffer.size",
+                "label": "size",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedringbuffer.update",
+                "label": "update()",
+                "type": "doc"
+              }
+            ],
+            "label": "IndexedRingBuffer",
+            "link": {
+              "id": "api/data-structures.indexedringbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.legacynumericlinearbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.legacynumericlinearbuffer.reallocate",
+                "label": "reallocate()",
+                "type": "doc"
+              }
+            ],
+            "label": "LegacyNumericLinearBuffer",
+            "link": {
+              "id": "api/data-structures.legacynumericlinearbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.legacynumericringbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.legacynumericringbuffer.reallocate",
+                "label": "reallocate()",
+                "type": "doc"
+              }
+            ],
+            "label": "LegacyNumericRingBuffer",
+            "link": {
+              "id": "api/data-structures.legacynumericringbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.numericlinearbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.numericlinearbuffer.reallocate",
+                "label": "reallocate()",
+                "type": "doc"
+              }
+            ],
+            "label": "NumericLinearBuffer",
+            "link": {
+              "id": "api/data-structures.numericlinearbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.numericringbuffer._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.numericringbuffer.reallocate",
+                "label": "reallocate()",
+                "type": "doc"
+              }
+            ],
+            "label": "NumericRingBuffer",
+            "link": {
+              "id": "api/data-structures.numericringbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.resizableindexed.assertindex",
+                "label": "assertIndex()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexed._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexed.grow",
+                "label": "grow()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexed.indexed",
+                "label": "indexed",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexed.maxsize",
+                "label": "maxSize",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexed.reallocate",
+                "label": "reallocate()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexed.resize",
+                "label": "resize()",
+                "type": "doc"
+              }
+            ],
+            "label": "ResizableIndexed",
+            "link": {
+              "id": "api/data-structures.resizableindexed",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.streamiterator._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamiterator.next",
+                "label": "next()",
+                "type": "doc"
+              }
+            ],
+            "label": "StreamIterator",
+            "link": {
+              "id": "api/data-structures.streamiterator",
+              "type": "doc"
+            },
+            "type": "category"
+          }
+        ],
+        "label": "Classes",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "id": "api/data-structures.binarydata.bytelength",
+                "label": "byteLength",
+                "type": "doc"
+              }
+            ],
+            "label": "BinaryData",
+            "link": {
+              "id": "api/data-structures.binarydata",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.binarydataclass._new_",
+                "label": "(new)",
+                "type": "doc"
+              }
+            ],
+            "label": "BinaryDataClass",
+            "link": {
+              "id": "api/data-structures.binarydataclass",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.bufferlike.maxsize",
+                "label": "maxSize",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.bufferlike.read",
+                "label": "read()",
+                "type": "doc"
+              }
+            ],
+            "label": "BufferLike",
+            "link": {
+              "id": "api/data-structures.bufferlike",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.indexedbinary.buffer",
+                "label": "buffer",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedbinary.bytelength",
+                "label": "byteLength",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedbinary.bytes_per_element",
+                "label": "BYTES_PER_ELEMENT",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedbinary.set",
+                "label": "set()",
+                "type": "doc"
+              }
+            ],
+            "label": "IndexedBinary",
+            "link": {
+              "id": "api/data-structures.indexedbinary",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.indexedbinaryclass._new_",
+                "label": "(new)",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedbinaryclass._new__1",
+                "label": "(new)",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.indexedbinaryclass.bytes_per_element",
+                "label": "BYTES_PER_ELEMENT",
+                "type": "doc"
+              }
+            ],
+            "label": "IndexedBinaryClass",
+            "link": {
+              "id": "api/data-structures.indexedbinaryclass",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.linearbuffer.discardfrom",
+                "label": "discardFrom()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.linearbuffer.update",
+                "label": "update()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.linearbuffer.write",
+                "label": "write()",
+                "type": "doc"
+              }
+            ],
+            "label": "LinearBuffer",
+            "link": {
+              "id": "api/data-structures.linearbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.queue.dequeue",
+                "label": "dequeue()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.queue.enqueue",
+                "label": "enqueue()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.queue.maxsize",
+                "label": "maxSize",
+                "type": "doc"
+              }
+            ],
+            "label": "Queue",
+            "link": {
+              "id": "api/data-structures.queue",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.resizablebinarydata.maxbytelength",
+                "label": "maxByteLength",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizablebinarydata.resize",
+                "label": "resize()",
+                "type": "doc"
+              }
+            ],
+            "label": "ResizableBinaryData",
+            "link": {
+              "id": "api/data-structures.resizablebinarydata",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.resizablebinarydataclass._new_",
+                "label": "(new)",
+                "type": "doc"
+              }
+            ],
+            "label": "ResizableBinaryDataClass",
+            "link": {
+              "id": "api/data-structures.resizablebinarydataclass",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.resizablebinarydataoptions.maxbytelength",
+                "label": "maxByteLength",
+                "type": "doc"
+              }
+            ],
+            "label": "ResizableBinaryDataOptions",
+            "link": {
+              "id": "api/data-structures.resizablebinarydataoptions",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.resizableindexedoptions.growthstrategy",
+                "label": "growthStrategy",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexedoptions.maxsize",
+                "label": "maxSize",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableindexedoptions.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "ResizableIndexedOptions",
+            "link": {
+              "id": "api/data-structures.resizableindexedoptions",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.resizableoptions.comparator",
+                "label": "comparator",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.resizableoptions.isvalid",
+                "label": "isValid",
+                "type": "doc"
+              }
+            ],
+            "label": "ResizableOptions",
+            "link": {
+              "id": "api/data-structures.resizableoptions",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.ringbuffer.clear",
+                "label": "clear()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.ringbuffer.update",
+                "label": "update()",
+                "type": "doc"
+              }
+            ],
+            "label": "RingBuffer",
+            "link": {
+              "id": "api/data-structures.ringbuffer",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.sized.maxsize",
+                "label": "maxSize",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.sized.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "Sized",
+            "link": {
+              "id": "api/data-structures.sized",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.stream.lookahead",
+                "label": "lookahead()",
+                "type": "doc"
+              }
+            ],
+            "label": "Stream",
+            "link": {
+              "id": "api/data-structures.stream",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.streamcache.dequeue",
+                "label": "dequeue()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamcache.enqueue",
+                "label": "enqueue()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamcache.read",
+                "label": "read()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamcache.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "StreamCache",
+            "link": {
+              "id": "api/data-structures.streamcache",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.streamcacheoptions.growthstrategy",
+                "label": "growthStrategy",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamcacheoptions.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "StreamCacheOptions",
+            "link": {
+              "id": "api/data-structures.streamcacheoptions",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.streamlike.isend",
+                "label": "isEnd",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamlike.read",
+                "label": "read()",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamlike.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "StreamLike",
+            "link": {
+              "id": "api/data-structures.streamlike",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/data-structures.streamoptions.cache",
+                "label": "cache",
+                "type": "doc"
+              },
+              {
+                "id": "api/data-structures.streamoptions.cache",
+                "label": "Cache",
+                "type": "doc"
+              }
+            ],
+            "label": "StreamOptions",
+            "link": {
+              "id": "api/data-structures.streamoptions",
+              "type": "doc"
+            },
+            "type": "category"
+          }
+        ],
+        "label": "Interfaces",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/data-structures.exponential",
+            "label": "exponential()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.growth",
+            "label": "growth()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.linear",
+            "label": "linear()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.sequence",
+            "label": "sequence()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.testlinearbuffer",
+            "label": "testLinearBuffer()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.testringbuffer",
+            "label": "testRingBuffer()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.teststream",
+            "label": "testStream()",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.teststreamcache",
+            "label": "testStreamCache()",
+            "type": "doc"
+          }
+        ],
+        "label": "Functions",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/data-structures.growthstrategy",
+            "label": "GrowthStrategy",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.ordercomparator",
+            "label": "OrderComparator",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.sequence",
+            "label": "Sequence",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.sequencefactory",
+            "label": "SequenceFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.sequencegenerator",
+            "label": "SequenceGenerator",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.size",
+            "label": "Size",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.streamcacheclass",
+            "label": "StreamCacheClass",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.streamentry",
+            "label": "StreamEntry",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.streamitem",
+            "label": "StreamItem",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.streamnext",
+            "label": "StreamNext",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.testlinearbufferfactory",
+            "label": "TestLinearBufferFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.testlinearbufferitemsfactory",
+            "label": "TestLinearBufferItemsFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.testringbufferfactory",
+            "label": "TestRingBufferFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.testringbufferitemsfactory",
+            "label": "TestRingBufferItemsFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.teststreamcachefactory",
+            "label": "TestStreamCacheFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.teststreamcacheitemsfactory",
+            "label": "TestStreamCacheItemsFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.teststreamfactory",
+            "label": "TestStreamFactory",
+            "type": "doc"
+          },
+          {
+            "id": "api/data-structures.teststreamitemsfactory",
+            "label": "TestStreamItemsFactory",
+            "type": "doc"
+          }
+        ],
+        "label": "Type Aliases",
+        "type": "category"
+      }
+    ],
+    "label": "@positron/data-structures",
+    "link": {
+      "id": "api/data-structures",
+      "type": "doc"
+    },
+    "type": "category"
+  },
+  {
+    "items": [
+      {
+        "items": [
+          {
+            "id": "api/intrinsic.nominalmeta",
+            "label": "NominalMeta",
+            "type": "doc"
+          }
+        ],
+        "label": "Classes",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/intrinsic.nominal",
+            "label": "Nominal",
+            "type": "doc"
+          }
+        ],
+        "label": "Type Aliases",
+        "type": "category"
+      }
+    ],
+    "label": "@positron/intrinsic",
+    "link": {
+      "id": "api/intrinsic",
+      "type": "doc"
+    },
+    "type": "category"
+  },
+  {
+    "items": [
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "id": "api/term-set.termset._symbol.iterator_",
+                "label": "[Symbol.iterator]()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.get",
+                "label": "get()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.has",
+                "label": "has()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.has_1",
+                "label": "has()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.keys",
+                "label": "keys()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.matches",
+                "label": "matches()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.resolve",
+                "label": "resolve()",
+                "type": "doc"
+              },
+              {
+                "id": "api/term-set.termset.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "TermSet",
+            "link": {
+              "id": "api/term-set.termset",
               "type": "doc"
             },
             "type": "category"
@@ -133,9 +1059,2928 @@
         "type": "category"
       }
     ],
-    "label": "@positron/spec-formatter",
+    "label": "@positron/term-set",
     "link": {
-      "id": "api/spec-formatter",
+      "id": "api/term-set",
+      "type": "doc"
+    },
+    "type": "category"
+  },
+  {
+    "items": [
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "id": "api/unicode.classifier._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/unicode.classifier.masks",
+                "label": "MASKS",
+                "type": "doc"
+              },
+              {
+                "id": "api/unicode.classifier.matches",
+                "label": "matches()",
+                "type": "doc"
+              }
+            ],
+            "label": "Classifier",
+            "link": {
+              "id": "api/unicode.classifier",
+              "type": "doc"
+            },
+            "type": "category"
+          }
+        ],
+        "label": "Classes",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/unicode.codepointat",
+            "label": "codePointAt()",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.getcodepointlength",
+            "label": "getCodePointLength()",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.iscodepoint",
+            "label": "isCodePoint()",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.issurrogate",
+            "label": "isSurrogate()",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.tocodepoint",
+            "label": "toCodePoint()",
+            "type": "doc"
+          }
+        ],
+        "label": "Functions",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/unicode.acknowledge",
+            "label": "Acknowledge",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.ampersand",
+            "label": "Ampersand",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.anglebracket",
+            "label": "AngleBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.anglebracketl",
+            "label": "AngleBracketL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.anglebracketr",
+            "label": "AngleBracketR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.apostrophe",
+            "label": "Apostrophe",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.asterisk",
+            "label": "Asterisk",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.backspace",
+            "label": "Backspace",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.bell",
+            "label": "Bell",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.bindigit",
+            "label": "BinDigit",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.bracket",
+            "label": "Bracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.bracketl",
+            "label": "BracketL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.bracketr",
+            "label": "BracketR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.cancel",
+            "label": "Cancel",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.carriagereturn",
+            "label": "CarriageReturn",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.charactertabulation",
+            "label": "CharacterTabulation",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.circumflexaccent",
+            "label": "CircumflexAccent",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.classifiermasks",
+            "label": "ClassifierMasks",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.classifierrange",
+            "label": "ClassifierRange",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.classifierrangemap",
+            "label": "ClassifierRangeMap",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.codepoint",
+            "label": "CodePoint",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.colon",
+            "label": "Colon",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.comma",
+            "label": "Comma",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.commercialat",
+            "label": "CommercialAt",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.curlybracket",
+            "label": "CurlyBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.curlybracketl",
+            "label": "CurlyBracketL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.curlybracketr",
+            "label": "CurlyBracketR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.datalinkescape",
+            "label": "DataLinkEscape",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.delete",
+            "label": "Delete",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.devicecontrolfour",
+            "label": "DeviceControlFour",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.devicecontrolone",
+            "label": "DeviceControlOne",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.devicecontrolthree",
+            "label": "DeviceControlThree",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.devicecontroltwo",
+            "label": "DeviceControlTwo",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit",
+            "label": "Digit",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit0",
+            "label": "Digit0",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit1",
+            "label": "Digit1",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit2",
+            "label": "Digit2",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit3",
+            "label": "Digit3",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit4",
+            "label": "Digit4",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit5",
+            "label": "Digit5",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit6",
+            "label": "Digit6",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit7",
+            "label": "Digit7",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit8",
+            "label": "Digit8",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit9",
+            "label": "Digit9",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digiteight",
+            "label": "DigitEight",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitfive",
+            "label": "DigitFive",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitfour",
+            "label": "DigitFour",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitnine",
+            "label": "DigitNine",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitone",
+            "label": "DigitOne",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitseven",
+            "label": "DigitSeven",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitsix",
+            "label": "DigitSix",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitthree",
+            "label": "DigitThree",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digittwo",
+            "label": "DigitTwo",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digitzero",
+            "label": "DigitZero",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.dollarsign",
+            "label": "DollarSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.endofmedium",
+            "label": "EndOfMedium",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.endoftext",
+            "label": "EndOfText",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.endoftransmission",
+            "label": "EndOfTransmission",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.endoftransmissionblock",
+            "label": "EndOfTransmissionBlock",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.enquiry",
+            "label": "Enquiry",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.equalssign",
+            "label": "EqualsSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.escape",
+            "label": "Escape",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.exclamationmark",
+            "label": "ExclamationMark",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.formfeed",
+            "label": "FormFeed",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.fullstop",
+            "label": "FullStop",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.graveaccent",
+            "label": "GraveAccent",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.greaterthansign",
+            "label": "GreaterThanSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigit",
+            "label": "HexDigit",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigita",
+            "label": "HexDigitA",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitalower",
+            "label": "HexDigitALower",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitaupper",
+            "label": "HexDigitAUpper",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitb",
+            "label": "HexDigitB",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitblower",
+            "label": "HexDigitBLower",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitbupper",
+            "label": "HexDigitBUpper",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitc",
+            "label": "HexDigitC",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitclower",
+            "label": "HexDigitCLower",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitcupper",
+            "label": "HexDigitCUpper",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitd",
+            "label": "HexDigitD",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitdlower",
+            "label": "HexDigitDLower",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitdupper",
+            "label": "HexDigitDUpper",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigite",
+            "label": "HexDigitE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitelower",
+            "label": "HexDigitELower",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigiteupper",
+            "label": "HexDigitEUpper",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitf",
+            "label": "HexDigitF",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitflower",
+            "label": "HexDigitFLower",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hexdigitfupper",
+            "label": "HexDigitFUpper",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hyphenminus",
+            "label": "HyphenMinus",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.informationseparatorfour",
+            "label": "InformationSeparatorFour",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.informationseparatorone",
+            "label": "InformationSeparatorOne",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.informationseparatorthree",
+            "label": "InformationSeparatorThree",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.informationseparatortwo",
+            "label": "InformationSeparatorTwo",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.interlinearannotationanchor",
+            "label": "InterlinearAnnotationAnchor",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.interlinearannotationseparator",
+            "label": "InterlinearAnnotationSeparator",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.interlinearannotationterminator",
+            "label": "InterlinearAnnotationTerminator",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletter",
+            "label": "LatinCapitalLetter",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitallettera",
+            "label": "LatinCapitalLetterA",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterb",
+            "label": "LatinCapitalLetterB",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterc",
+            "label": "LatinCapitalLetterC",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterd",
+            "label": "LatinCapitalLetterD",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitallettere",
+            "label": "LatinCapitalLetterE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterf",
+            "label": "LatinCapitalLetterF",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterg",
+            "label": "LatinCapitalLetterG",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterh",
+            "label": "LatinCapitalLetterH",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletteri",
+            "label": "LatinCapitalLetterI",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterj",
+            "label": "LatinCapitalLetterJ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterk",
+            "label": "LatinCapitalLetterK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterl",
+            "label": "LatinCapitalLetterL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterm",
+            "label": "LatinCapitalLetterM",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitallettern",
+            "label": "LatinCapitalLetterN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitallettero",
+            "label": "LatinCapitalLetterO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterp",
+            "label": "LatinCapitalLetterP",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterq",
+            "label": "LatinCapitalLetterQ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterr",
+            "label": "LatinCapitalLetterR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletters",
+            "label": "LatinCapitalLetterS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitallettert",
+            "label": "LatinCapitalLetterT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletteru",
+            "label": "LatinCapitalLetterU",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterv",
+            "label": "LatinCapitalLetterV",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterw",
+            "label": "LatinCapitalLetterW",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterx",
+            "label": "LatinCapitalLetterX",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitallettery",
+            "label": "LatinCapitalLetterY",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latincapitalletterz",
+            "label": "LatinCapitalLetterZ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletter",
+            "label": "LatinLetter",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinlettera",
+            "label": "LatinLetterA",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterb",
+            "label": "LatinLetterB",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterc",
+            "label": "LatinLetterC",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterd",
+            "label": "LatinLetterD",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinlettere",
+            "label": "LatinLetterE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterf",
+            "label": "LatinLetterF",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterg",
+            "label": "LatinLetterG",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterh",
+            "label": "LatinLetterH",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletteri",
+            "label": "LatinLetterI",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterj",
+            "label": "LatinLetterJ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterk",
+            "label": "LatinLetterK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterl",
+            "label": "LatinLetterL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterm",
+            "label": "LatinLetterM",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinlettern",
+            "label": "LatinLetterN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinlettero",
+            "label": "LatinLetterO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterp",
+            "label": "LatinLetterP",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterq",
+            "label": "LatinLetterQ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterr",
+            "label": "LatinLetterR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletters",
+            "label": "LatinLetterS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinlettert",
+            "label": "LatinLetterT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletteru",
+            "label": "LatinLetterU",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterv",
+            "label": "LatinLetterV",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterw",
+            "label": "LatinLetterW",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterx",
+            "label": "LatinLetterX",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinlettery",
+            "label": "LatinLetterY",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinletterz",
+            "label": "LatinLetterZ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletter",
+            "label": "LatinSmallLetter",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmalllettera",
+            "label": "LatinSmallLetterA",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterb",
+            "label": "LatinSmallLetterB",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterc",
+            "label": "LatinSmallLetterC",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterd",
+            "label": "LatinSmallLetterD",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmalllettere",
+            "label": "LatinSmallLetterE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterf",
+            "label": "LatinSmallLetterF",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterg",
+            "label": "LatinSmallLetterG",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterh",
+            "label": "LatinSmallLetterH",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletteri",
+            "label": "LatinSmallLetterI",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterj",
+            "label": "LatinSmallLetterJ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterk",
+            "label": "LatinSmallLetterK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterl",
+            "label": "LatinSmallLetterL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterm",
+            "label": "LatinSmallLetterM",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmalllettern",
+            "label": "LatinSmallLetterN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmalllettero",
+            "label": "LatinSmallLetterO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterp",
+            "label": "LatinSmallLetterP",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterq",
+            "label": "LatinSmallLetterQ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterr",
+            "label": "LatinSmallLetterR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletters",
+            "label": "LatinSmallLetterS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmalllettert",
+            "label": "LatinSmallLetterT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletteru",
+            "label": "LatinSmallLetterU",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterv",
+            "label": "LatinSmallLetterV",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterw",
+            "label": "LatinSmallLetterW",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterx",
+            "label": "LatinSmallLetterX",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmalllettery",
+            "label": "LatinSmallLetterY",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latinsmallletterz",
+            "label": "LatinSmallLetterZ",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.leftcurlybracket",
+            "label": "LeftCurlyBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.leftparenthesis",
+            "label": "LeftParenthesis",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.leftsquarebracket",
+            "label": "LeftSquareBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.lessthansign",
+            "label": "LessThanSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.linefeed",
+            "label": "LineFeed",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.linetabulation",
+            "label": "LineTabulation",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.lowline",
+            "label": "LowLine",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.negativeacknowledge",
+            "label": "NegativeAcknowledge",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.null",
+            "label": "Null",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.numbersign",
+            "label": "NumberSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.objectreplacementcharacter",
+            "label": "ObjectReplacementCharacter",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.octdigit",
+            "label": "OctDigit",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.percentsign",
+            "label": "PercentSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.plussign",
+            "label": "PlusSign",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.questionmark",
+            "label": "QuestionMark",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.quotationmark",
+            "label": "QuotationMark",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.replacementcharacter",
+            "label": "ReplacementCharacter",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.reversesolidus",
+            "label": "ReverseSolidus",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.rightcurlybracket",
+            "label": "RightCurlyBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.rightparenthesis",
+            "label": "RightParenthesis",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.rightsquarebracket",
+            "label": "RightSquareBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.roundbracket",
+            "label": "RoundBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.roundbracketl",
+            "label": "RoundBracketL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.roundbracketr",
+            "label": "RoundBracketR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.semicolon",
+            "label": "Semicolon",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.shiftin",
+            "label": "ShiftIn",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.shiftout",
+            "label": "ShiftOut",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.solidus",
+            "label": "Solidus",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.space",
+            "label": "Space",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.squarebracket",
+            "label": "SquareBracket",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.squarebracketl",
+            "label": "SquareBracketL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.squarebracketr",
+            "label": "SquareBracketR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.startofheading",
+            "label": "StartOfHeading",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.startoftext",
+            "label": "StartOfText",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.substitute",
+            "label": "Substitute",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.surrogateend",
+            "label": "SurrogateEnd",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.surrogatestart",
+            "label": "SurrogateStart",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.synchronousidle",
+            "label": "SynchronousIdle",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.tilde",
+            "label": "Tilde",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.verticalline",
+            "label": "VerticalLine",
+            "type": "doc"
+          }
+        ],
+        "label": "Type Aliases",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/unicode.acknowledge",
+            "label": "ACKNOWLEDGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.ampersand",
+            "label": "AMPERSAND",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.angle_bracket_l",
+            "label": "ANGLE_BRACKET_L",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.angle_bracket_r",
+            "label": "ANGLE_BRACKET_R",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.apostrophe",
+            "label": "APOSTROPHE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.asterisk",
+            "label": "ASTERISK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.backspace",
+            "label": "BACKSPACE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.bell",
+            "label": "BELL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.cancel",
+            "label": "CANCEL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.carriage_return",
+            "label": "CARRIAGE_RETURN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.character_tabulation",
+            "label": "CHARACTER_TABULATION",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.circumflex_accent",
+            "label": "CIRCUMFLEX_ACCENT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.code_point_ascii_limit",
+            "label": "CODE_POINT_ASCII_LIMIT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.code_point_bmp_limit",
+            "label": "CODE_POINT_BMP_LIMIT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.code_point_limit",
+            "label": "CODE_POINT_LIMIT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.colon",
+            "label": "COLON",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.comma",
+            "label": "COMMA",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.commercial_at",
+            "label": "COMMERCIAL_AT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.curly_bracket_l",
+            "label": "CURLY_BRACKET_L",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.curly_bracket_r",
+            "label": "CURLY_BRACKET_R",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.data_link_escape",
+            "label": "DATA_LINK_ESCAPE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.delete",
+            "label": "DELETE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.device_control_four",
+            "label": "DEVICE_CONTROL_FOUR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.device_control_one",
+            "label": "DEVICE_CONTROL_ONE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.device_control_three",
+            "label": "DEVICE_CONTROL_THREE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.device_control_two",
+            "label": "DEVICE_CONTROL_TWO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_0",
+            "label": "DIGIT_0",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_1",
+            "label": "DIGIT_1",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_2",
+            "label": "DIGIT_2",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_3",
+            "label": "DIGIT_3",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_4",
+            "label": "DIGIT_4",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_5",
+            "label": "DIGIT_5",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_6",
+            "label": "DIGIT_6",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_7",
+            "label": "DIGIT_7",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_8",
+            "label": "DIGIT_8",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_9",
+            "label": "DIGIT_9",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_eight",
+            "label": "DIGIT_EIGHT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_five",
+            "label": "DIGIT_FIVE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_four",
+            "label": "DIGIT_FOUR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_nine",
+            "label": "DIGIT_NINE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_one",
+            "label": "DIGIT_ONE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_seven",
+            "label": "DIGIT_SEVEN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_six",
+            "label": "DIGIT_SIX",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_three",
+            "label": "DIGIT_THREE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_two",
+            "label": "DIGIT_TWO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.digit_zero",
+            "label": "DIGIT_ZERO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.dollar_sign",
+            "label": "DOLLAR_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.end_of_medium",
+            "label": "END_OF_MEDIUM",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.end_of_text",
+            "label": "END_OF_TEXT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.end_of_transmission",
+            "label": "END_OF_TRANSMISSION",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.end_of_transmission_block",
+            "label": "END_OF_TRANSMISSION_BLOCK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.enquiry",
+            "label": "ENQUIRY",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.equals_sign",
+            "label": "EQUALS_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.escape",
+            "label": "ESCAPE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.exclamation_mark",
+            "label": "EXCLAMATION_MARK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.form_feed",
+            "label": "FORM_FEED",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.full_stop",
+            "label": "FULL_STOP",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.grave_accent",
+            "label": "GRAVE_ACCENT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.greater_than_sign",
+            "label": "GREATER_THAN_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_a_lower",
+            "label": "HEX_DIGIT_A_LOWER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_a_upper",
+            "label": "HEX_DIGIT_A_UPPER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_b_lower",
+            "label": "HEX_DIGIT_B_LOWER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_b_upper",
+            "label": "HEX_DIGIT_B_UPPER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_c_lower",
+            "label": "HEX_DIGIT_C_LOWER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_c_upper",
+            "label": "HEX_DIGIT_C_UPPER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_d_lower",
+            "label": "HEX_DIGIT_D_LOWER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_d_upper",
+            "label": "HEX_DIGIT_D_UPPER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_e_lower",
+            "label": "HEX_DIGIT_E_LOWER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_e_upper",
+            "label": "HEX_DIGIT_E_UPPER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_f_lower",
+            "label": "HEX_DIGIT_F_LOWER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hex_digit_f_upper",
+            "label": "HEX_DIGIT_F_UPPER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.hyphen_minus",
+            "label": "HYPHEN_MINUS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.information_separator_four",
+            "label": "INFORMATION_SEPARATOR_FOUR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.information_separator_one",
+            "label": "INFORMATION_SEPARATOR_ONE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.information_separator_three",
+            "label": "INFORMATION_SEPARATOR_THREE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.information_separator_two",
+            "label": "INFORMATION_SEPARATOR_TWO",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.interlinear_annotation_anchor",
+            "label": "INTERLINEAR_ANNOTATION_ANCHOR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.interlinear_annotation_separator",
+            "label": "INTERLINEAR_ANNOTATION_SEPARATOR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.interlinear_annotation_terminator",
+            "label": "INTERLINEAR_ANNOTATION_TERMINATOR",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_a",
+            "label": "LATIN_CAPITAL_LETTER_A",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_b",
+            "label": "LATIN_CAPITAL_LETTER_B",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_c",
+            "label": "LATIN_CAPITAL_LETTER_C",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_d",
+            "label": "LATIN_CAPITAL_LETTER_D",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_e",
+            "label": "LATIN_CAPITAL_LETTER_E",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_f",
+            "label": "LATIN_CAPITAL_LETTER_F",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_g",
+            "label": "LATIN_CAPITAL_LETTER_G",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_h",
+            "label": "LATIN_CAPITAL_LETTER_H",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_i",
+            "label": "LATIN_CAPITAL_LETTER_I",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_j",
+            "label": "LATIN_CAPITAL_LETTER_J",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_k",
+            "label": "LATIN_CAPITAL_LETTER_K",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_l",
+            "label": "LATIN_CAPITAL_LETTER_L",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_m",
+            "label": "LATIN_CAPITAL_LETTER_M",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_n",
+            "label": "LATIN_CAPITAL_LETTER_N",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_o",
+            "label": "LATIN_CAPITAL_LETTER_O",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_p",
+            "label": "LATIN_CAPITAL_LETTER_P",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_q",
+            "label": "LATIN_CAPITAL_LETTER_Q",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_r",
+            "label": "LATIN_CAPITAL_LETTER_R",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_s",
+            "label": "LATIN_CAPITAL_LETTER_S",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_t",
+            "label": "LATIN_CAPITAL_LETTER_T",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_u",
+            "label": "LATIN_CAPITAL_LETTER_U",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_v",
+            "label": "LATIN_CAPITAL_LETTER_V",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_w",
+            "label": "LATIN_CAPITAL_LETTER_W",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_x",
+            "label": "LATIN_CAPITAL_LETTER_X",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_y",
+            "label": "LATIN_CAPITAL_LETTER_Y",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_capital_letter_z",
+            "label": "LATIN_CAPITAL_LETTER_Z",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_a",
+            "label": "LATIN_SMALL_LETTER_A",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_b",
+            "label": "LATIN_SMALL_LETTER_B",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_c",
+            "label": "LATIN_SMALL_LETTER_C",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_d",
+            "label": "LATIN_SMALL_LETTER_D",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_e",
+            "label": "LATIN_SMALL_LETTER_E",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_f",
+            "label": "LATIN_SMALL_LETTER_F",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_g",
+            "label": "LATIN_SMALL_LETTER_G",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_h",
+            "label": "LATIN_SMALL_LETTER_H",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_i",
+            "label": "LATIN_SMALL_LETTER_I",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_j",
+            "label": "LATIN_SMALL_LETTER_J",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_k",
+            "label": "LATIN_SMALL_LETTER_K",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_l",
+            "label": "LATIN_SMALL_LETTER_L",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_m",
+            "label": "LATIN_SMALL_LETTER_M",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_n",
+            "label": "LATIN_SMALL_LETTER_N",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_o",
+            "label": "LATIN_SMALL_LETTER_O",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_p",
+            "label": "LATIN_SMALL_LETTER_P",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_q",
+            "label": "LATIN_SMALL_LETTER_Q",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_r",
+            "label": "LATIN_SMALL_LETTER_R",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_s",
+            "label": "LATIN_SMALL_LETTER_S",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_t",
+            "label": "LATIN_SMALL_LETTER_T",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_u",
+            "label": "LATIN_SMALL_LETTER_U",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_v",
+            "label": "LATIN_SMALL_LETTER_V",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_w",
+            "label": "LATIN_SMALL_LETTER_W",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_x",
+            "label": "LATIN_SMALL_LETTER_X",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_y",
+            "label": "LATIN_SMALL_LETTER_Y",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.latin_small_letter_z",
+            "label": "LATIN_SMALL_LETTER_Z",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.left_curly_bracket",
+            "label": "LEFT_CURLY_BRACKET",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.left_parenthesis",
+            "label": "LEFT_PARENTHESIS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.left_square_bracket",
+            "label": "LEFT_SQUARE_BRACKET",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.less_than_sign",
+            "label": "LESS_THAN_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.line_feed",
+            "label": "LINE_FEED",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.line_tabulation",
+            "label": "LINE_TABULATION",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.low_line",
+            "label": "LOW_LINE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.negative_acknowledge",
+            "label": "NEGATIVE_ACKNOWLEDGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.null",
+            "label": "NULL",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.number_sign",
+            "label": "NUMBER_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.object_replacement_character",
+            "label": "OBJECT_REPLACEMENT_CHARACTER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.percent_sign",
+            "label": "PERCENT_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.plus_sign",
+            "label": "PLUS_SIGN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.question_mark",
+            "label": "QUESTION_MARK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.quotation_mark",
+            "label": "QUOTATION_MARK",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.replacement_character",
+            "label": "REPLACEMENT_CHARACTER",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.reverse_solidus",
+            "label": "REVERSE_SOLIDUS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.right_curly_bracket",
+            "label": "RIGHT_CURLY_BRACKET",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.right_parenthesis",
+            "label": "RIGHT_PARENTHESIS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.right_square_bracket",
+            "label": "RIGHT_SQUARE_BRACKET",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.round_bracket_l",
+            "label": "ROUND_BRACKET_L",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.round_bracket_r",
+            "label": "ROUND_BRACKET_R",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.semicolon",
+            "label": "SEMICOLON",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.shift_in",
+            "label": "SHIFT_IN",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.shift_out",
+            "label": "SHIFT_OUT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.solidus",
+            "label": "SOLIDUS",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.space",
+            "label": "SPACE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.square_bracket_l",
+            "label": "SQUARE_BRACKET_L",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.square_bracket_r",
+            "label": "SQUARE_BRACKET_R",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.start_of_heading",
+            "label": "START_OF_HEADING",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.start_of_text",
+            "label": "START_OF_TEXT",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.substitute",
+            "label": "SUBSTITUTE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.surrogate_end",
+            "label": "SURROGATE_END",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.surrogate_start",
+            "label": "SURROGATE_START",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.synchronous_idle",
+            "label": "SYNCHRONOUS_IDLE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.tilde",
+            "label": "TILDE",
+            "type": "doc"
+          },
+          {
+            "id": "api/unicode.vertical_line",
+            "label": "VERTICAL_LINE",
+            "type": "doc"
+          }
+        ],
+        "label": "Variables",
+        "type": "category"
+      }
+    ],
+    "label": "@positron/unicode",
+    "link": {
+      "id": "api/unicode",
+      "type": "doc"
+    },
+    "type": "category"
+  },
+  {
+    "items": [
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "id": "api/utils.assertexception._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              }
+            ],
+            "label": "AssertException",
+            "link": {
+              "id": "api/utils.assertexception",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/utils.exception._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              },
+              {
+                "id": "api/utils.exception.name",
+                "label": "name",
+                "type": "doc"
+              }
+            ],
+            "label": "Exception",
+            "link": {
+              "id": "api/utils.exception",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/utils.neverexception._constructor_",
+                "label": "constructor",
+                "type": "doc"
+              }
+            ],
+            "label": "NeverException",
+            "link": {
+              "id": "api/utils.neverexception",
+              "type": "doc"
+            },
+            "type": "category"
+          }
+        ],
+        "label": "Classes",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "id": "api/utils.indexed.length",
+                "label": "length",
+                "type": "doc"
+              }
+            ],
+            "label": "Indexed",
+            "link": {
+              "id": "api/utils.indexed",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/utils.iterablecollection.entries",
+                "label": "entries()",
+                "type": "doc"
+              },
+              {
+                "id": "api/utils.iterablecollection.foreach",
+                "label": "forEach()",
+                "type": "doc"
+              },
+              {
+                "id": "api/utils.iterablecollection.keys",
+                "label": "keys()",
+                "type": "doc"
+              },
+              {
+                "id": "api/utils.iterablecollection.values",
+                "label": "values()",
+                "type": "doc"
+              }
+            ],
+            "label": "IterableCollection",
+            "link": {
+              "id": "api/utils.iterablecollection",
+              "type": "doc"
+            },
+            "type": "category"
+          },
+          {
+            "items": [
+              {
+                "id": "api/utils.setlike.has",
+                "label": "has()",
+                "type": "doc"
+              },
+              {
+                "id": "api/utils.setlike.keys",
+                "label": "keys()",
+                "type": "doc"
+              },
+              {
+                "id": "api/utils.setlike.size",
+                "label": "size",
+                "type": "doc"
+              }
+            ],
+            "label": "SetLike",
+            "link": {
+              "id": "api/utils.setlike",
+              "type": "doc"
+            },
+            "type": "category"
+          }
+        ],
+        "label": "Interfaces",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/utils.assert",
+            "label": "assert()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assert_1",
+            "label": "assert()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assertequal",
+            "label": "assertEqual()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assertsame",
+            "label": "assertSame()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assertsamezero",
+            "label": "assertSameZero()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.capitalize",
+            "label": "capitalize()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.debug",
+            "label": "debug()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.error",
+            "label": "error()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.getownkeys",
+            "label": "getOwnKeys()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.getownnamedkeys",
+            "label": "getOwnNamedKeys()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.getownsymbolkeys",
+            "label": "getOwnSymbolKeys()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.haskey",
+            "label": "hasKey()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.hasownkey",
+            "label": "hasOwnKey()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isarray",
+            "label": "isArray()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isarraylike",
+            "label": "isArrayLike()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isarrayof",
+            "label": "isArrayOf()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isbigint",
+            "label": "isBigint()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isboolean",
+            "label": "isBoolean()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isequal",
+            "label": "isEqual()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isfalse",
+            "label": "isFalse()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isfalsy",
+            "label": "isFalsy()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isfinitenumber",
+            "label": "isFiniteNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isfunction",
+            "label": "isFunction()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isidentifier",
+            "label": "isIdentifier()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isidentifierstring",
+            "label": "isIdentifierString()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindex",
+            "label": "isIndex()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexed",
+            "label": "isIndexed()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexedlength",
+            "label": "isIndexedLength()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexkey",
+            "label": "isIndexKey()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexkeylike",
+            "label": "isIndexKeyLike()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexkeyof",
+            "label": "isIndexKeyOf()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexnumber",
+            "label": "isIndexNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexof",
+            "label": "isIndexOf()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isintegernumber",
+            "label": "isIntegerNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isiterable",
+            "label": "isIterable()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isiterableiterator",
+            "label": "isIterableIterator()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isiterator",
+            "label": "isIterator()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.iskey",
+            "label": "isKey()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.iskeyof",
+            "label": "isKeyOf()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnonemptyarray",
+            "label": "isNonEmptyArray()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnonfalsy",
+            "label": "isNonFalsy()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnonnullable",
+            "label": "isNonNullable()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnonnullish",
+            "label": "isNonNullish()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnonoptional",
+            "label": "isNonOptional()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnull",
+            "label": "isNull()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnulllike",
+            "label": "isNullLike()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnumber",
+            "label": "isNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnumeric",
+            "label": "isNumeric()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnumericlike",
+            "label": "isNumericLike()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isobject",
+            "label": "isObject()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isownkeyof",
+            "label": "isOwnKeyOf()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isprimitive",
+            "label": "isPrimitive()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isreference",
+            "label": "isReference()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.issafeintegernumber",
+            "label": "isSafeIntegerNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.issame",
+            "label": "isSame()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.issameinstance",
+            "label": "isSameInstance()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.issamezero",
+            "label": "isSameZero()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isstring",
+            "label": "isString()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isstringlike",
+            "label": "isStringLike()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.issymbol",
+            "label": "isSymbol()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.istrue",
+            "label": "isTrue()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isundefined",
+            "label": "isUndefined()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.lowercase",
+            "label": "lowercase()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.never",
+            "label": "never()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.omit",
+            "label": "omit()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.pick",
+            "label": "pick()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.stringify",
+            "label": "stringify()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.template",
+            "label": "template()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.tobigint",
+            "label": "toBigint()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.tofinitenumber",
+            "label": "toFiniteNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.toidentifier",
+            "label": "toIdentifier()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.tointegernumber",
+            "label": "toIntegerNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.tonumber",
+            "label": "toNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.tosafeintegernumber",
+            "label": "toSafeIntegerNumber()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typeof",
+            "label": "typeOf()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.uncapitalize",
+            "label": "uncapitalize()",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.uppercase",
+            "label": "uppercase()",
+            "type": "doc"
+          }
+        ],
+        "label": "Functions",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/utils.abstract",
+            "label": "Abstract",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.any",
+            "label": "Any",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assertmessage",
+            "label": "AssertMessage",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.callable",
+            "label": "Callable",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.callableoverloads",
+            "label": "CallableOverloads",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.emptyobject",
+            "label": "EmptyObject",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.errorclass",
+            "label": "ErrorClass",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.errorclassparams",
+            "label": "ErrorClassParams",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.errorlike",
+            "label": "ErrorLike",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.errormessage",
+            "label": "ErrorMessage",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.excludenominal",
+            "label": "ExcludeNominal",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.extractall",
+            "label": "ExtractAll",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.extractone",
+            "label": "ExtractOne",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.falsyliteral",
+            "label": "FalsyLiteral",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.identifier",
+            "label": "Identifier",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.indexkeylike",
+            "label": "IndexKeyLike",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.instantiable",
+            "label": "Instantiable",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.intersection",
+            "label": "Intersection",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isany",
+            "label": "IsAny",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isanylike",
+            "label": "IsAnyLike",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isbigintliteral",
+            "label": "IsBigintLiteral",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isindexkey",
+            "label": "IsIndexKey",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnever",
+            "label": "IsNever",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isnumberliteral",
+            "label": "IsNumberLiteral",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isoptionalkey",
+            "label": "IsOptionalKey",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isoverloadedcallable",
+            "label": "IsOverloadedCallable",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isoverloadednewable",
+            "label": "IsOverloadedNewable",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isstringliteral",
+            "label": "IsStringLiteral",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isunion",
+            "label": "IsUnion",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.isuniquesymbol",
+            "label": "IsUniqueSymbol",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.keyof",
+            "label": "KeyOf",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.newable",
+            "label": "Newable",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.newableoverloads",
+            "label": "NewableOverloads",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nominal",
+            "label": "Nominal",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nonabstract",
+            "label": "NonAbstract",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nonfalsy",
+            "label": "NonFalsy",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nonnullish",
+            "label": "NonNullish",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nonoptional",
+            "label": "NonOptional",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nullable",
+            "label": "Nullable",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nullish",
+            "label": "Nullish",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.nulllike",
+            "label": "NullLike",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.numbernegativeinfinity",
+            "label": "NumberNegativeInfinity",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.numberpositiveinfinity",
+            "label": "NumberPositiveInfinity",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.numeric",
+            "label": "Numeric",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.numericlike",
+            "label": "NumericLike",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.optional",
+            "label": "Optional",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.partialoptional",
+            "label": "PartialOptional",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.predicate",
+            "label": "Predicate",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.primitive",
+            "label": "Primitive",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.reference",
+            "label": "Reference",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.requirednonoptional",
+            "label": "RequiredNonOptional",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.stringlike",
+            "label": "StringLike",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.tagfunction",
+            "label": "TagFunction",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.type",
+            "label": "Type",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typebigint",
+            "label": "TypeBigint",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typeboolean",
+            "label": "TypeBoolean",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typefunction",
+            "label": "TypeFunction",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typeguard",
+            "label": "TypeGuard",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typenull",
+            "label": "TypeNull",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typenumber",
+            "label": "TypeNumber",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typeobject",
+            "label": "TypeObject",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typestring",
+            "label": "TypeString",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typesymbol",
+            "label": "TypeSymbol",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.typeundefined",
+            "label": "TypeUndefined",
+            "type": "doc"
+          }
+        ],
+        "label": "Type Aliases",
+        "type": "category"
+      },
+      {
+        "items": [
+          {
+            "id": "api/utils.assert_equal_message",
+            "label": "ASSERT_EQUAL_MESSAGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assert_exception",
+            "label": "ASSERT_EXCEPTION",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assert_message",
+            "label": "ASSERT_MESSAGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assert_same_message",
+            "label": "ASSERT_SAME_MESSAGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.assert_same_zero_message",
+            "label": "ASSERT_SAME_ZERO_MESSAGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.identifier_name_regexp",
+            "label": "IDENTIFIER_NAME_REGEXP",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.max_indexed_length",
+            "label": "MAX_INDEXED_LENGTH",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.never_exception",
+            "label": "NEVER_EXCEPTION",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.never_message",
+            "label": "NEVER_MESSAGE",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.not_identifiers",
+            "label": "NOT_IDENTIFIERS",
+            "type": "doc"
+          },
+          {
+            "id": "api/utils.type",
+            "label": "TYPE",
+            "type": "doc"
+          }
+        ],
+        "label": "Variables",
+        "type": "category"
+      }
+    ],
+    "label": "@positron/utils",
+    "link": {
+      "id": "api/utils",
       "type": "doc"
     },
     "type": "category"

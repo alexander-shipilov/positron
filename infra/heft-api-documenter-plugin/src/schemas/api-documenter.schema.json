@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema",
+  "$schema": "http://json-schema.org/draft-04/schema#",
   "title": "API Documenter Configuration",
   "type": "object",
   "additionalProperties": false,
@@ -38,16 +38,16 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["packageName", "pluginName"],
+        "required": ["packageName", "enabledFeatureNames"],
         "properties": {
           "packageName": {
             "type": "string"
           },
-          "pluginName": {
-            "type": "string"
-          },
-          "options": {
-            "type": "object"
+          "enabledFeatureNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

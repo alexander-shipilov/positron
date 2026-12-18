@@ -1,18 +1,36 @@
-# `@positron/api-documenter`
+# `@positron/heft-api-documenter-plugin`
 
-Configuration-driven wrapper around `@microsoft/api-documenter` for
-customizing Markdown API documentation generation without manual subclassing.
+Heft task plugin and runner that loads `.api.json` doc models from Rush
+workspace projects and generates Markdown documentation via
+`@microsoft/api-documenter`.
 
 ## Usage
 
-```ts
-import { MarkdownFeature } from "@positron/api-documenter-config-plugin";
+Register the plugin in `config/heft.json`:
 
-const feature = MarkdownFeature.definition("custom-markdown", {
-  onBeforeWritePage: (page) => `${page.content}\n`,
-});
-
-export const apiDocumenterPluginManifest = {
-  features: [feature],
-};
+```json
+{
+  "phasesByName": {
+    "docs": {
+      "tasksByName": {
+        "api-documenter": {
+          "taskPlugin": {
+            "pluginPackage": "@positron/heft-api-documenter-plugin",
+            "pluginName": "api-documenter-plugin",
+            "options": {
+              "outputFolder": "docs",
+              "scope": "targetWithDependencies",
+              "cleanByPackagePrefix": true,
+              "writeRootIndex": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
 ```
+
+Additional settings (such as native `@microsoft/api-documenter` `plugins` with
+`packageName` and `enabledFeatureNames`) can be configured in
+`config/api-documenter.json`.

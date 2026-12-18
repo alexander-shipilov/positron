@@ -3,11 +3,13 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "_phase:docs": "heft run --only docs",
     "_phase:build": "npm run build",
     "_phase:test": "",
     "build": "docusaurus build",
     "clear": "docusaurus clear",
     "deploy": "docusaurus deploy",
+    "docs": "heft docs",
     "docusaurus": "docusaurus",
     "serve": "docusaurus serve",
     "start": "docusaurus start",
@@ -17,24 +19,31 @@
     "write-translations": "docusaurus write-translations"
   },
   "dependencies": {
+    "@positron/data-structures": "workspace:*",
+    "@positron/intrinsic": "workspace:*",
+    "@positron/term-set": "workspace:*",
+    "@positron/unicode": "workspace:*",
+    "@positron/utils": "workspace:*"
+  },
+  "devDependencies": {
     "@docusaurus/core": "3.10.2",
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
-    "@mdx-js/react": "^3.1.1",
-    "@positron/api-documenter-docusaurus-plugin": "workspace:*",
-    "clsx": "^2.1.1",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@microsoft/api-documenter": "~7.30.18",
     "@positron/eslint-config-react": "workspace:*",
+    "@positron/api-documenter-docusaurus-plugin": "workspace:*",
+    "@positron/heft-api-documenter-plugin": "workspace:*",
+    "@mdx-js/react": "^3.1.1",
+    "@rushstack/heft": "^1.3.3",
     "@types/react": "^19.3.0",
+    "clsx": "^2.1.1",
     "eslint": "^10.13.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^6.0.3"
   },
   "browserslist": {

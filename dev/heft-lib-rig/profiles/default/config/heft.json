@@ -24,7 +24,7 @@
             "pluginPackage": "@positron/heft-api-documenter-plugin",
             "pluginName": "api-documenter-plugin",
             "options": {
-              "outputFolder": "../../docs",
+              "outputFolder": "docs",
               "scope": "targetWithDependencies",
               "cleanByPackagePrefix": true,
               "writeRootIndex": false

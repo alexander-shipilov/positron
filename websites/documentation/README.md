@@ -1,20 +1,32 @@
-# `@positron/docs-website`
+# `@positron/documentation-website`
 
-Documentation website built with [Docusaurus](https://docusaurus.io)
-and powered by `@positron/api-documenter`.
+Documentation website built with Docusaurus and populated by
+`@positron/heft-api-documenter-plugin` together with
+`@positron/api-documenter-docusaurus-plugin`.
+
+## API Docs Generation
+
+Generate `.api.json` models and Markdown API pages (plus `sidebars.api.json`)
+for packages listed in `dependencies`:
+
+```bash
+rush docs
+```
+
+To regenerate only the website phase after packages are already built:
+
+```bash
+rush docs --only @positron/documentation-website
+```
 
 ## Local Development
 
 ```bash
-# Build API packages (if not built yet)
-rush build
-
-# Start local dev server (generates Docusaurus API docs via @positron/api-documenter plugin)
-pnpm --dir web/docs start
+pnpm --dir websites/documentation start
 ```
 
 ## Build
 
 ```bash
-pnpm --dir web/docs build
+pnpm --dir websites/documentation build
 ```
