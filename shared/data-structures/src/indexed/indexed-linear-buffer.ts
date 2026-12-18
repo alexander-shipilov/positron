@@ -54,13 +54,6 @@ export abstract class IndexedLinearBuffer<
   }
 
   /**
-   * {@inheritDoc LinearBuffer.discardFrom}
-   */
-  public discardFrom(index: number): void {
-    this.#size = this.assertIndex(index, this.#size);
-  }
-
-  /**
    * {@inheritDoc BufferLike.read}
    */
   public read(index: number): TValue {

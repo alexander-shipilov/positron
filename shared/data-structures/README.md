@@ -8,8 +8,8 @@ stream readers with multi-item lookahead.
 The `BufferLike` interface extends `Sized<number>` and provides read-only
 random access (`read(index)`) over active elements. Two branches extend it:
 
-- `LinearBuffer` — sequential append (`write(value)`), random-access update
-  (`update(index, value)`), and tail rollback (`discardFrom(index)`).
+- `LinearBuffer` — sequential append (`write(value)`) and random-access
+  update (`update(index, value)`).
 - `RingBuffer` — extends `BufferLike` and `Queue` with random-access update
   (`update(index, value)`) and `clear()`.
 
@@ -54,15 +54,12 @@ const linearBuffer = new NumericLinearBuffer(Uint32Array, ArrayBuffer, {
 });
 
 linearBuffer.write(10); // 0 (returns written index)
-const rollback = linearBuffer.write(20); // 1
+linearBuffer.write(20); // 1
 linearBuffer.size; // 2
 
 linearBuffer.read(0); // 10
 linearBuffer.update(0, 42);
 linearBuffer.read(0); // 42
-
-linearBuffer.discardFrom(rollback);
-linearBuffer.size; // 1
 
 const legacyLinear = new LegacyNumericLinearBuffer(Uint32Array, {
   size: 16,
@@ -85,30 +82,6 @@ const arrayLinear = new ArrayLinearBuffer<string>({
 const arrayRing = new ArrayRingBuffer<string>({
   size: 16,
   growthStrategy: growth(exponential(1.5)),
-});
-```
-
-### Contract Testing
-
-Use `testLinearBuffer` and `testRingBuffer` to verify custom `LinearBuffer`
-and `RingBuffer` implementations against their respective contracts:
-
-```ts
-import { describe } from "@jest/globals";
-import { testLinearBuffer, testRingBuffer } from "@positron/data-structures";
-
-describe("CustomLinearBuffer", () => {
-  testLinearBuffer(
-    () => new CustomLinearBuffer(),
-    (count) => Array.from({ length: count }, (_, index) => index),
-  );
-});
-
-describe("CustomRingBuffer", () => {
-  testRingBuffer(
-    () => new CustomRingBuffer(),
-    (count) => Array.from({ length: count }, (_, index) => index),
-  );
 });
 ```
 

@@ -49,65 +49,6 @@ export function testLinearBuffer<TValue>(
       });
     });
 
-    describe(".discardFrom(index)", () => {
-      it("should discard elements starting at `index`, reduce `.size`, and \
-          overwrite discarded slots on subsequent `.write(value)` calls", () => {
-        const [a, b, c, d] = createItems(4);
-        const buffer = createBuffer();
-
-        buffer.write(a);
-        const rollback = buffer.write(b);
-        buffer.write(c);
-
-        buffer.discardFrom(rollback);
-
-        expect(buffer.size).toBe(1);
-        expect(buffer.read(0)).toBe(a);
-        expect(() => buffer.read(1)).toThrow(RangeError);
-
-        expect(buffer.write(d)).toBe(1);
-        expect(buffer.size).toBe(2);
-        expect(buffer.read(1)).toBe(d);
-      });
-
-      it("should discard all elements when `index` is `0`", () => {
-        const [a, b] = createItems(2);
-        const buffer = createBuffer();
-
-        const start = buffer.write(a);
-        buffer.write(b);
-
-        buffer.discardFrom(start);
-
-        expect(buffer.size).toBe(0);
-        expect(() => buffer.read(0)).toThrow(RangeError);
-      });
-
-      it("should throw a `RangeError` if `index` is out of bounds", () => {
-        const [a] = createItems(1);
-        const buffer = createBuffer();
-
-        expect(() => {
-          buffer.discardFrom(0);
-        }).toThrow(RangeError);
-
-        buffer.write(a);
-
-        expect(() => {
-          buffer.discardFrom(-1);
-        }).toThrow(RangeError);
-        expect(() => {
-          buffer.discardFrom(1);
-        }).toThrow(RangeError);
-        expect(() => {
-          buffer.discardFrom(1.5);
-        }).toThrow(RangeError);
-        expect(() => {
-          buffer.discardFrom(Number.NaN);
-        }).toThrow(RangeError);
-      });
-    });
-
     describe(".read(index)", () => {
       it("should return the written value at `index`", () => {
         const items = createItems(3);
